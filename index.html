@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenCard360 – Your complete Green Card tracking companion</title>
+<meta name="description" content="GreenCard360: Your complete Green Card tracking companion. Paste your USCIS case JSON and see your I-485 timeline, stage pipeline, decoded event codes and appointments. Everything stays in your browser.">
+<meta property="og:title" content="GreenCard360"><meta property="og:description" content="Your complete Green Card tracking companion"><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* GreenCard360 design system: neutral surfaces, colour only for status and intent */
+:root{--bg:#fafafa;--panel:#fff;--sub:#f4f4f5;--ink:#18181b;--mute:#71717a;--line:#e4e4e7;--ac:#2563eb;--ink-on:#fff;
+--ok:#15803d;--warn:#b45309;--bad:#dc2626;--vio:#7c3aed;--org:#ea580c;--teal:#0d9488;--pink:#c026d3;
+--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',monospace;
+--r:12px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0b0b0d;--panel:#141416;--sub:#1b1b1e;--ink:#f4f4f5;--mute:#a1a1aa;--line:#27272a;--ac:#60a5fa;--ink-on:#0b0b0d;
+--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--vio:#a78bfa;--org:#fb923c;--teal:#2dd4bf;--pink:#e879f9;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:256px minmax(0,1fr) 320px;min-height:100vh}
+/* rail */
+.rail{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{border-radius:9px;flex:none;width:34px;height:34px}.bt{display:flex;flex-direction:column;min-width:0}
+.bn{font-weight:650;font-size:16px;letter-spacing:-.2px;line-height:1.15}.tg{font-size:11.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+.lbl{font-size:12px;color:var(--mute);margin-top:2px}
+.ci{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;margin-bottom:2px}
+.ci:hover{background:var(--sub)}.ci.on{background:var(--sub);border-color:var(--line)}
+.ci b{display:block;font:500 13px var(--mono)}.ci small{color:var(--mute);font-size:12px}.ct{flex:1;min-width:0}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--c,var(--mute));flex:none}
+.bdg{background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;font-weight:600}
+.rnote{color:var(--mute);font-size:12px;line-height:1.4}.foot{margin-top:auto;display:grid;gap:8px}
+.rail select,.rail .sm{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}
+.rail .row{display:flex;gap:6px;flex-wrap:wrap}.rail .sm{cursor:pointer;flex:1}.rail .sm:hover{background:var(--sub)}
+.clock{font:12px var(--mono);color:var(--mute)}
+.seg,.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--sub);border-radius:9px;padding:3px}
+.seg button,.seg2 button{border:0;background:none;padding:6px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--mute)}
+.seg button.on,.seg2 button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0002}
+main{padding:28px 32px;min-width:0}.insp{padding:28px 24px 28px 0;position:sticky;top:0;height:100vh;overflow:auto}
+/* buttons: ink = primary, tonal colour = intent */
+.btn,.add{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 13px;cursor:pointer;font-weight:500;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--sub);border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}.btn.sm{padding:5px 11px;font-size:13px}
+.btn.pri,.add{background:var(--ink);border-color:var(--ink);color:var(--ink-on)}.btn.pri:hover,.add:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg));border-color:transparent}
+.add{padding:10px;font-size:14px}
+.btn.info,#rf,#aicp{--c:var(--ac)}.btn.ok,#apc{--c:var(--ok)}.btn.warn{--c:var(--warn)}.btn.bad,#del{--c:var(--bad)}
+:is(.btn.info,.btn.ok,.btn.warn,.btn.bad,#rf,#aicp,#apc,#del){background:color-mix(in srgb,var(--c) 10%,var(--panel));border-color:color-mix(in srgb,var(--c) 28%,transparent);color:var(--c)}
+:is(.btn.info,.btn.ok,.btn.warn,.btn.bad,#rf,#aicp,#apc,#del):hover{background:color-mix(in srgb,var(--c) 18%,var(--panel));border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ph h2{margin:0;font-size:14px;font-weight:600}
+.pb{padding:16px 18px}.meta{color:var(--mute);font-size:13px}.mono{font-family:var(--mono);font-size:12px}.code{font:500 12.5px var(--mono)}
+.eyebrow{font-size:12.5px;color:var(--mute)}.big{font:500 30px var(--mono);margin:2px 0 6px;color:var(--c,var(--ink))}
+/* hero: flat header, no gradient */
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;color:var(--ink)}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}.hero .top{margin-bottom:0}
+.rc{font:500 28px var(--mono);letter-spacing:.5px;margin:0}.rcw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eye{background:var(--sub);border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 7px;cursor:pointer;display:grid;place-items:center}.eye:hover{color:var(--ink)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.apk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px}.apk em{font-style:normal;color:var(--mute)}.apk button{padding:3px 10px}
+.apk button.on{background:var(--ink);color:var(--ink-on);border-color:var(--ink)}
+.appt{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--vio) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--vio) 25%,transparent);border-radius:12px;padding:12px 16px;margin-top:18px;flex-wrap:wrap}
+.appt svg{color:var(--vio)}.appt b{display:block}.appt .btn{margin-left:auto}
+/* tags & chips: one tinted style, colour = status */
+.tag,.chip,.chip2,.fb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-weight:500;white-space:nowrap;
+background:color-mix(in srgb,var(--c,var(--cc,var(--mute))) 11%,transparent);color:var(--c,var(--cc,var(--mute)));border:1px solid color-mix(in srgb,var(--c,var(--cc,var(--mute))) 22%,transparent)}
+.tag{padding:2px 10px;font-size:12.5px}.chip{padding:1px 9px;font-size:12px}
+.chip2{padding:2px 10px;font-size:12.5px;white-space:normal;text-align:left;max-width:64%;line-height:1.35}.chip2::before,.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.fb{font:500 11.5px var(--mono);padding:1px 8px;border-radius:7px}
+.chip.ok{--c:var(--ok)}.chip.wait{--c:var(--warn)}.chip.info{--c:var(--ac)}.chip.mute{--c:var(--mute)}.chip.bad{--c:var(--bad)}
+.t-ok{--cc:var(--ok)}.t-warn{--cc:var(--warn)}.t-bad{--cc:var(--bad)}.t-vio{--cc:var(--vio)}.t-mute{--cc:var(--mute)}.t-info{--cc:var(--ac)}.t-teal{--cc:var(--teal)}.t-pink{--cc:var(--pink)}
+.k-received{--c:var(--ac)}.k-bio{--c:var(--org)}.k-rfe{--c:var(--warn)}.k-interview{--c:var(--vio)}.k-approved,.k-partial{--c:var(--ok)}.k-adverse{--c:var(--bad)}.k-closed,.k-x{--c:var(--mute)}
+.ico{display:none}
+/* stage pipeline: coloured top bars */
+.pipe{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(110px,1fr);gap:8px;margin-top:22px;overflow-x:auto;padding-bottom:2px}
+.stg{padding:10px 2px 0;border-top:3px solid var(--line);color:var(--mute)}.stg b{display:block;font-size:13.5px;font-weight:600}.stg span{font-size:12px}
+.stg.on{border-color:var(--sc,var(--ac));color:var(--ink)}.stg.cur b::after{content:"Current";margin-left:8px;font-size:10.5px;font-weight:600;color:var(--sc,var(--ac));background:color-mix(in srgb,var(--sc,var(--ac)) 12%,transparent);border-radius:99px;padding:1px 7px;vertical-align:1px}
+.s-filed{--sc:var(--ac)}.s-receipt{--sc:var(--teal)}.s-biometrics{--sc:var(--org)}.s-evidence{--sc:var(--warn)}.s-interview{--sc:var(--vio)}.s-decision{--sc:var(--ok)}
+/* tabs */
+.tabs{display:flex;gap:2px;margin:0 0 16px;background:var(--sub);border-radius:11px;padding:3px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{background:none;border:0;border-radius:8px;padding:7px 15px;cursor:pointer;color:var(--mute);font-weight:500;white-space:nowrap}.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px #0002}
+#main[data-tab=o] :is(.p-t,.p-d,.p-f,.p-a),#main[data-tab=t] :is(.p-o,.p-d,.p-f,.p-a),#main[data-tab=d] :is(.p-o,.p-t,.p-f,.p-a),#main[data-tab=f] :is(.p-o,.p-t,.p-d,.p-a),#main[data-tab=a] :is(.p-o,.p-t,.p-d,.p-f){display:none}
+/* metrics, lists, tables */
+.mt{display:grid;grid-template-columns:repeat(4,1fr)}.mt div{padding:16px 18px;border-left:1px solid var(--line)}.mt div:first-child{border-left:0}
+.mt b{display:block;font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.5px}.mt span{font-size:12.5px;color:var(--mute)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g2 .panel{margin-bottom:0}
+.kvr{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 18px;border-top:1px solid var(--line);font-size:13.5px}.kvr>span:first-child{color:var(--mute);flex:none;max-width:40%}.kvr b{text-align:right;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:8px 18px}td{padding:9px 18px;border-top:1px solid var(--line)}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.on{background:var(--sub)}
+input[type=text],input[type=date],textarea,select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;width:100%}textarea{resize:vertical;min-height:90px;font:13px/1.4 var(--mono)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;margin:12px 0}dt{color:var(--mute)}dd{margin:0;word-break:break-word}
+.ncard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}.nt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.nap{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+/* timeline lanes */
+.tlw{overflow-x:auto}.plot{min-width:760px;padding-right:26px}
+.lane{display:grid;grid-template-columns:104px 1fr;min-height:60px;border-top:1px solid var(--line)}.lane:first-child{border-top:0}.ln{font-size:12.5px;color:var(--mute);padding:17px 0 0 18px}
+.track{position:relative;min-height:60px}.track::after{content:"";position:absolute;right:14px;top:0;bottom:0;border-right:2px solid var(--line)}
+.mk{position:absolute;left:calc(14px + (100% - 28px)*var(--f));top:16px;transform:translateX(-7px);background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px;z-index:2}
+.mk i{width:12px;height:12px;border-radius:50%;background:var(--c,var(--ac));box-shadow:0 0 0 3px var(--panel);transition:transform .15s}
+.mk span{font:500 12px var(--mono);background:var(--panel)}.mk.lo{top:36px}.mk:hover i,.mk.on i{transform:scale(1.35)}.mk.on span{font-weight:600}
+.mk.nw span::after{content:"new";margin-left:5px;font:600 10px var(--sans);color:#fff;background:var(--bad);border-radius:8px;padding:1px 5px}
+.wt{position:absolute;left:calc(14px + (100% - 28px)*var(--f));right:14px;top:22px;border-top:2px dashed var(--c,var(--mute));opacity:.5}
+.pend{position:absolute;left:14px;top:17px;font-size:13px;color:var(--mute);font-style:normal}
+.ax .track{min-height:32px}.ax span{position:absolute;top:8px;left:calc(14px + (100% - 28px)*var(--f));transform:translateX(-50%);font-size:11.5px;color:var(--mute);white-space:nowrap}.ax .track::after{display:none}
+/* full timeline */
+.ftl{list-style:none;margin:0;padding:0}.ftl li{display:grid;grid-template-columns:118px 14px 1fr;gap:0 16px;position:relative;padding-bottom:14px}
+.ftl li::before{content:"";position:absolute;left:141px;top:30px;bottom:-15px;width:1px;background:var(--line)}.ftl li:last-child::before{display:none}
+.fd{text-align:right;padding-top:12px}.fd b{display:block;font:600 13px var(--mono)}.fd span{font:12px var(--mono);color:var(--mute)}
+.fdot{width:12px;height:12px;border-radius:50%;background:var(--cc);margin-top:16px;box-shadow:0 0 0 4px var(--panel);position:relative;z-index:1}
+.ftl li.fut .fdot{background:var(--panel);border:2px dashed var(--cc)}
+.fcard{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel)}.fh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:4px}.fh b{font-size:14.5px}
+.fcard p{margin:6px 0;color:var(--mute);font-size:13.5px}.fcard small{display:block;color:var(--mute);font:11.5px var(--mono)}
+/* side panels */
+.sp{padding:0;overflow:hidden}.sp .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:15px 18px 0}.sp .sh h3{margin:2px 0 0;font-size:15px;font-weight:600}.sp .sb{padding:12px 18px 16px}
+.vbnote{display:flex;gap:9px;margin:12px 18px 0;padding:9px 12px;border-radius:9px;font-size:12.5px;line-height:1.45;background:color-mix(in srgb,var(--ac) 8%,transparent)}.vbnote.warn{background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.vbf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.vbf label,.fxsel label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}.vbf .full{grid-column:1/-1}.vbf select,.vbf input[type=date]{padding:6px 9px;font-size:13.5px}
+.vbr{border:1px solid var(--line);border-radius:10px;overflow:hidden}.vbr .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.vbr .row:first-child{border-top:0}
+.vbr .rl{font-size:12.5px;color:var(--mute)}.vbr .rv{font:500 14px var(--mono);margin-top:1px}.vbgap{font-size:13px;margin:10px 0 0}.vbhint{font-size:13px;color:var(--mute);margin:2px 0 0}
+.vbw{margin:12px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--mute)}.vbw li{position:relative;padding-left:14px;margin-top:5px}.vbw li:before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--warn)}.vbw b{color:var(--ink);font-weight:600}
+.lnk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px}.lnk a{color:var(--ac);text-decoration:none;font-weight:500}.lnk a:hover{text-decoration:underline}
+.snap{font-size:11.5px;color:var(--mute);margin-top:8px}.vbgo{margin:10px 0 2px}.vberr{color:var(--bad);font-size:12px}.vberr:empty{display:none}.sp details.ed summary{font-size:12.5px;color:var(--ac)}
+.ckg{border-top:1px solid var(--line);padding:9px 0}.ckg:first-of-type{border-top:0;padding-top:0}.ckg summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;font-size:13.5px}.ckg summary::-webkit-details-marker{display:none}
+.ckg summary:before{content:"▸";color:var(--mute);font-size:11px;transition:transform .15s}.ckg[open] summary:before{transform:rotate(90deg)}.ckn{margin-left:auto;font-size:12px;color:var(--mute)}
+.ckl{list-style:none;margin:8px 0 0;padding:0}.ckl li{margin-top:7px}.ckl label{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;cursor:pointer}.ckl input{margin-top:3px;accent-color:var(--ok);flex:none}
+.ql{list-style:none;margin:0;padding:0}.ql li{border-top:1px solid var(--line)}.ql li:first-child{border-top:0}.ql a{display:flex;justify-content:space-between;padding:9px 0;font-size:13.5px;color:var(--ink);text-decoration:none}.ql a:hover{color:var(--ac)}.ql span{color:var(--mute)}
+/* forecast */
+.fxh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fxsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:16px 18px 0}
+.fxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px}.fxc{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fxc .k{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.fxc .big{font-size:24px;font-weight:600;margin:6px 0 2px}.fxc .was,.fxrng{font-size:12.5px;color:var(--mute)}.fxrng{margin-top:8px}
+.fxbar{display:flex;height:6px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:var(--line)}.fxbar i{display:block}.fxbar .h{background:var(--mute)}.fxbar .a{background:var(--ok)}.fxbar .r{background:var(--bad)}.fxleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.fxyou{margin:0 18px 14px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ac) 8%,transparent);line-height:1.5}.fxwhy{margin:0;padding:0 18px 16px 38px;font-size:13.5px;line-height:1.6}.fxsub{padding:0 18px 6px;font-weight:600;font-size:13.5px}.fxtxt{padding:14px 18px 4px;font-size:13.5px;line-height:1.6}
+tr.fxon td{background:color-mix(in srgb,var(--ac) 8%,transparent)}tr.fxcat td{font-weight:600;font-size:12.5px;color:var(--mute);background:var(--sub)}
+.evh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:18px;border-bottom:1px solid var(--line)}.evh .big{font-size:28px;margin:2px 0 4px}
+.evg{display:grid;grid-template-columns:1fr 1fr}.evg>div+div{border-left:1px solid var(--line)}.evs{margin:0;padding:14px 18px 6px;font-size:12.5px;font-weight:600;color:var(--mute);border-top:1px solid var(--line)}.evg .evs{border-top:0}
+.evj{margin:0 18px 14px;padding:12px;background:var(--sub);border-radius:8px;font:12px/1.5 var(--mono);overflow:auto;max-height:240px}.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:860px){.evg{grid-template-columns:1fr}.evg>div+div{border-left:0}}
+/* onboarding, dialogs, misc */
+.onb{max-width:560px;margin:10vh auto 0}.onb h1{font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-1px}.onb p{color:var(--mute);font-size:16px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;width:min(620px,94vw);box-shadow:0 24px 60px -20px #0006}dialog::backdrop{background:#0008}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:16px}.db{padding:18px 20px;display:grid;gap:12px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--mute)}.drop:hover,.drop.on{border-color:var(--ac);color:var(--ink)}
+.err{color:var(--bad);font-size:13.5px;min-height:18px}details{font-size:13.5px;color:var(--mute)}summary{cursor:pointer;color:var(--ink);font-weight:500}
+.fine{font-size:12px;color:var(--mute);margin:18px 0 0}.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ink-on);padding:8px 16px;border-radius:99px;z-index:50;font-size:13.5px}
+#shd{width:min(1000px,96vw)}.shg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px}.sho{display:grid;gap:10px;align-content:start}.sho label{font-size:13.5px}.sho .row2{margin-top:0}
+.sw{display:flex;gap:10px}.sw button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b))}.sw button.on{border-color:var(--ink)}
+.spv{display:grid;place-items:start center;background:var(--sub);border-radius:12px;padding:12px}.spv canvas{max-width:100%;max-height:68vh;width:auto;height:auto;border-radius:8px}
+.priv .pii{filter:blur(8px);user-select:none}.priv #vbd:focus{filter:none}
+@media(max-width:1180px){.app{grid-template-columns:240px minmax(0,1fr)}.insp{grid-column:1/-1;position:static;height:auto;padding:0 32px 28px}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.rnote,.clock,.tg{display:none}#list{display:flex;gap:6px;overflow-x:auto}.ci{width:auto;flex:none}main{padding:18px 14px}.insp{padding:0 14px 20px}.mt{grid-template-columns:repeat(2,1fr)}.mt div:nth-child(3){border-left:0}.rc{font-size:20px}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){.shg{grid-template-columns:1fr}}@media(max-width:720px){.fxg{grid-template-columns:1fr}}
+@media(max-width:560px){.ftl li{grid-template-columns:1fr}.ftl li::before,.fdot{display:none}.fd{text-align:left;padding:0 0 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="Cases">
+  <div class="brand"><img src="data:image/png;base64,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" width="44" height="44" alt="GreenCard360 logo"><div class="bt"><span class="bn">GreenCard360</span><span class="tg">Your complete Green Card tracking companion</span></div></div>
+  <div class="seg" role="group" aria-label="Color theme"><button data-t="light">☀ Day</button><button data-t="dark">☾ Night</button></div>
+  <button class="add" id="add">+ Add case</button>
+  <div class="lbl">Your cases</div><div id="list"></div>
+  <div class="foot">
+    <select id="tz" aria-label="Display timezone"></select>
+    <div class="row"><button class="sm" id="pv" title="Blur names and receipt numbers before taking screenshots">Privacy</button><button class="sm" id="demo">Sample</button><button class="sm" id="export">Export</button></div>
+    <div class="clock" id="clock"></div>
+    <div class="rnote">Saved only in this browser. Nothing is uploaded.</div>
+  </div>
+</nav>
+<main id="main"></main>
+<aside class="insp" id="insp" aria-label="Visa bulletin, changes and event details"></aside>
+</div>
+<dialog id="shd"><div class="dh"><h2>Share your timeline</h2><button class="btn sm" id="shx">Close</button></div>
+<div class="db"><div class="shg"><div class="sho">
+<div class="seg2" id="sm"><button data-v="card">Summary card</button><button data-v="full">Full timeline</button></div>
+<div class="sw" id="sw"><button data-v="daylight" style="--a:#ffffff;--b:#c9c7f5" aria-label="Daylight style"></button><button data-v="sky" style="--a:#f5f9ff;--b:#93b8ff" aria-label="Sky style"></button><button data-v="sunrise" style="--a:#fffaf2;--b:#ffc9a0" aria-label="Sunrise style"></button><button data-v="midnight" style="--a:#0b1220;--b:#7391ff" aria-label="Midnight style"></button></div>
+<label><input type="checkbox" id="od"> Show real dates (off: Day 0, Day 9…)</label><label><input type="checkbox" id="oc"> Show event codes</label><label><input type="checkbox" id="of"> Show form type</label><label><input type="checkbox" id="opd"> Show category, country and priority date</label><p class="meta" id="pdn" style="margin:0;display:none"></p>
+<input type="text" id="otg" maxlength="32" placeholder="Optional tag, e.g. EB-2 · Texas" aria-label="Optional tag">
+<select id="osz" aria-label="Card shape"><option value="p">Portrait 4:5 (Reddit, Instagram)</option><option value="w">Wide 16:9 (X, Discord)</option></select>
+<p class="meta" style="margin:0">Your name and receipt number are never drawn on the image.</p>
+<div class="row2"><button class="btn pri" id="sdl">Download PNG</button><button class="btn" id="scp">Copy image</button><button class="btn" id="ssh">Share…</button></div>
+<div class="row2"><button class="btn" id="sct">Copy Reddit text</button><a class="btn" id="srd" target="_blank" rel="noopener" href="#" style="text-decoration:none">Open Reddit</a></div>
+</div><div class="spv"><canvas id="scv" width="1080" height="1350"></canvas></div></div></div></dialog>
+<dialog id="dlg">
+  <div class="dh"><h2>Add or refresh a case</h2><button class="btn sm" id="x" aria-label="Close">Close</button></div>
+  <div class="db">
+    <div class="drop" id="drop" tabindex="0">Click to upload a JSON file, or drag it here</div>
+    <textarea id="txt" placeholder='Or paste the JSON here, e.g. {"data":{"receiptNumber":"IOE…","events":[…]}}' aria-label="USCIS case JSON"></textarea>
+    <label class="meta"><input type="checkbox" id="auto" checked> Analyze automatically when I paste</label>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row2" style="margin:0"><button class="btn pri" id="go">Analyze case</button><button class="btn" id="clr">Clear</button><input type="file" id="file" accept=".json,.txt,application/json" hidden></div>
+    <details open><summary>Where do I get the JSON?</summary>
+      <div class="row2"><input type="text" id="rn" placeholder="Receipt number, e.g. IOE0912345678" aria-label="Receipt number" style="flex:1;min-width:200px;width:auto"><a class="btn pri" id="open" target="_blank" rel="noopener" href="#" style="text-decoration:none">Open USCIS API</a><button class="btn" id="mk">Copy link</button></div>
+      <ol><li>Sign in at myaccount.uscis.gov in this browser.</li><li>Enter your receipt number above and open the link in a new tab.</li><li>Press Ctrl+A, then Ctrl+C, to copy everything.</li><li>Paste it into the box above.</li></ol>
+    </details>
+  </div>
+</dialog>
+<script>
+const CONFIG={siteUrl:''};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={cases:{},labels:{},tz:'auto',sel:null,theme:'',apk:{}},pick=null,flt='',tab='o';
+try{const r=localStorage.getItem('greenCard360')||localStorage.getItem('caseLedger');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+delete S.stage; /* stage overrides have no editor in GreenCard360; old saved overrides mislabelled events (e.g. a receipt shown as Decision) */
+const save=()=>{try{localStorage.setItem('greenCard360',JSON.stringify(S))}catch(e){}};
+const NIEM='AI|Terminated case reopened;AFEA|Rejected: nothing signed, incorrect fee, not current form, or improper application;AFFA|Rejected: filed too early;AFZZ|Rejected: other;AGA|Reopened or reconsidered on service motion without appeal;AH|Reopened by court remand;AMA|Credit card verification suspense;AMB|Credit card payment approved;CD|Case relocated, received from State Department for review;DA|Approved, notice ordered;DAEA|Split decision, notice ordered;DB|Approved and certified, notice ordered;DC|Approved in part, notice ordered;DD|Approved in part and certified, notice ordered;DI|Approval reaffirmed after DOS return, notice ordered;ERA0|Court appeal filed;ES0|Deny other;EW0|Automatically revoke;EX|System closure;EZ|Administrative close;FA|Case returned for additional evidence, notice ordered;FB0|Request evidence;FBA|Initial evidence request notice ordered;FBB|Additional evidence request notice ordered;FBC|Initial and additional evidence requested, notice ordered;FC|Intent to revoke notice ordered;FD|Intent to rescind notice ordered;FE|Intent to deny notice ordered;FF0|Sent to Benefit Fraud Unit (BFU);FF1|Sent to Fraud Detection Unit (FDU) for analysis;FH|Placed in interview queue;FXA|Withdrawn;HA|Response to request notice received;HCC0|Returned from Benefit Fraud Unit with results;HJ0|File received;HK0|Confirmed DAU results received;IAA|Receipt notice sent;IAB|Modified receipt notice 1 sent;IBA|Fee suspense receipt notice sent;IC|Rejection notice sent;ICA|Fingerprint fee deficiency notice sent;ID|Resubmission acknowledgment notice sent;IK|Request for additional evidence sent;IKF|Initial evidence reminder emailed;IKP|Premium processing clock stopped, request for evidence sent;IM|Interview notice sent;IMAF|Fingerprint appointment notice sent;IO|Reopening notice sent;LAA|Card request sent to ICPS print server;MCB|Citizenship certificate produced;PAB|Premium processing clock stopped;QAD|FBI name check result: duplicate;TA|Pre-adjudicated, under review';
+const BUILTIN=Object.fromEntries(NIEM.split(';').map(s=>s.split('|')));
+BUILTIN.IAF='Receipt notice generated and emailed (community-described; not on the NIEM list)';
+const fv=(c,re,x)=>{const f=(c.flat||[]).filter(([p,v])=>re.test(p.split('.').pop())&&!(x&&x.test(p))&&v!=='');f.sort((a,b)=>a[0].split('.').length-b[0].split('.').length);return f.length?f[0][1]:null};
+const tf=v=>v===true||String(v).toLowerCase()==='true';
+const getAppt=c=>{const f=(c.flat||[]).filter(([p,v])=>/appoint/i.test(p.split('.').pop())&&/\d{4}-\d\d-\d\d|\d{1,2}\/\d{1,2}\/\d{2,4}/.test(v)&&!isNaN(Date.parse(v))).map(([p,v])=>({t:Date.parse(v),p}));f.sort((a,b)=>b.t-a.t);return f[0]||null};
+const apKind=c=>{const o=(S.apk||{})[c.receipt];if(o==='bio'||o==='int')return o;const j=JSON.stringify(c.notices||[]);if(/biometric|fingerprint/i.test(j))return'bio';if(/interview/i.test(j))return'int';return c.events.some(e=>['Biometrics','Interview'].includes(laneOf(e.code)))?'int':'bio'};
+const apLab=c=>apKind(c)==='bio'?'Fingerprint':'Interview';
+const filedT=c=>{const v=Date.parse(fv(c,/^submissionDate$/i)||'');return isNaN(v)?null:v};
+const fmtU=t=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',year:'numeric',month:'short',day:'numeric'}).format(t);
+const rel=t=>{const d=Math.round((t-Date.now())/864e5);return d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':Math.abs(d)+(Math.abs(d)===1?' day ago':' days ago')};
+function flags(c){const r=[],a=fv(c,/acked.*adjud/i),m=fv(c,/acked.*cms/i),pr=fv(c,/premium/i),g=fv(c,/group.?status/i),ac=fv(c,/action.?required/i),rfe=c.events.filter(e=>kind(e.code)==='rfe').length;
+  r.push(['Case status',c.closed?'Closed':'Open & active',c.closed?'mute':'ok']);
+  if(a!==null||m!==null){const x=tf(a),y=tf(m);r.push(['Adjudicator status',x&&y?'Acknowledged by adjudicator & CMS':x?'Acknowledged by adjudicator':y?'Acknowledged by CMS':'Not yet acknowledged',x||y?'warn':'mute'])}
+  if(pr!==null)r.push(['Processing type',tf(pr)?'Premium processing':'Standard processing',tf(pr)?'vio':'mute']);
+  if(g!==null){const bl=/^(true|false)$/i.test(g);r.push(['Group status',bl?(tf(g)?'Yes':'No'):g,bl&&!tf(g)?'mute':'warn'])}
+  const need=ac!==null?tf(ac):rfe>0;r.push(['Action required',ac!==null?(need?'Action needed':'No action needed'):(rfe?'Check your notices':'None seen in data'),need?'bad':'ok']);
+  r.push(['Evidence requests',rfe?rfe+' on file':'None seen',rfe?'warn':'ok']);return r}
+const kind=code=>{const d=(BUILTIN[code]||'').toLowerCase();if(!d)return'';if(/in part|split/.test(d))return'partial';if(/^approv/.test(d))return'approved';if(/^deny|reject|revoke|rescind|intent to deny/.test(d))return'adverse';if(/evidence/.test(d))return'rfe';if(/interview/.test(d))return'interview';if(/fingerprint/.test(d))return'bio';if(/receipt notice/.test(d))return'received';if(/clos|withdrawn/.test(d))return'closed';return''};
+const LAB={approved:'Approval event',partial:'Partial approval or split decision',adverse:'Rejection, denial or revocation event',rfe:'Evidence request',interview:'Interview step',bio:'Fingerprint step',received:'Case received',closed:'Closure or withdrawal'};
+const LANE={received:'Receipt',bio:'Biometrics',rfe:'Evidence',interview:'Interview',approved:'Decision',partial:'Decision',adverse:'Decision',closed:'Decision','':'Other'};
+const LANES=['Receipt','Biometrics','Evidence','Interview','Decision','Other'];
+const LK={Receipt:'received',Biometrics:'bio',Evidence:'rfe',Interview:'interview'};
+const laneOf=code=>(S.stage||{})[code]||LANE[kind(code)],kc2=code=>kind(code)||LK[(S.stage||{})[code]]||'';
+const docLane=t=>(S.stage||{})['DOC:'+t]||(/interview/i.test(t)?'Interview':/biometric|fingerprint/i.test(t)?'Biometrics':/appointment/i.test(t)?'Interview':/receipt|acceptance|notice of action|797/i.test(t)?'Receipt':/evidence|rfe/i.test(t)?'Evidence':/approv|denial|decision/i.test(t)?'Decision':'Other');
+const docMarks=c=>{const o=(c.docs||[]).filter(d=>/uscis/i.test(d.src)).map(d=>({t:d.t,type:d.type,lane:docLane(d.type)}));(c.notices||[]).forEach(x=>{const t=Date.parse(x.generatedDate||x.generationDate||x.docketedDate||x.originalMailDate);if(!isNaN(t)&&/interview/i.test(JSON.stringify(x)))o.push({t,type:'Interview notice',lane:'Interview'})});const u=Date.parse(fv(c,/^updatedAtTimestamp$/i,/event|notice|document/i)||''),ev=c.events;if(!isNaN(u)&&ev.length&&u-ev[ev.length-1].t>6e4)o.push({t:u,type:'Record updated',lane:'Other'});return o};
+const TZS=[['auto','Auto (this device)'],['America/New_York','Eastern'],['America/Chicago','Central'],['America/Denver','Mountain'],['America/Phoenix','Arizona'],['America/Los_Angeles','Pacific'],['America/Anchorage','Alaska'],['Pacific/Honolulu','Hawaii'],['America/Puerto_Rico','Puerto Rico'],['Pacific/Guam','Guam'],['Pacific/Pago_Pago','American Samoa'],['UTC','UTC']];
+const G=[['Auto',[0]],['Continental US',[1,2,3,4,5]],['Non-continental US',[6,7]],['US territories',[8,9,10]],['Other',[11]]];
+$('#tz').innerHTML=G.map(([g,ix])=>`<optgroup label="${g}">${ix.map(i=>`<option value="${TZS[i][0]}">${TZS[i][1]}</option>`).join('')}</optgroup>`).join('');$('#tz').value=S.tz;
+const zone=()=>S.tz==='auto'?undefined:S.tz;
+const fmt=(t,time=true)=>new Intl.DateTimeFormat('en-US',{timeZone:zone(),year:'numeric',month:'short',day:'numeric',...(time?{hour:'numeric',minute:'2-digit',timeZoneName:'short'}:{})}).format(new Date(t));
+const days=ms=>Math.floor(ms/864e5),toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
+function parse(text){const j=JSON.parse(text),d=(j&&typeof j.data==='object'&&j.data)?j.data:j;
+  const find=k=>{let r=null;(function w(x){if(r||!x||typeof x!=='object')return;if(Array.isArray(x)){if(x[0]&&typeof x[0]==='object'&&!Array.isArray(x[0])&&k(x[0]))r=x;else x.forEach(w)}else Object.values(x).forEach(w)})(d);return r||[]};
+  const events=find(e=>'eventCode' in e).map(e=>({code:String(e.eventCode),t:Date.parse(e.eventTimestamp||e.eventDateTime||e.createdAtTimestamp||e.updatedAtTimestamp),raw:e})).filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
+  const notices=find(e=>'noticeType' in e||'generatedDate' in e||'docketedDate' in e||'actionType' in e||'generationDate' in e),details={};
+  Object.entries(d||{}).forEach(([k,v])=>{if(v===null||typeof v!=='object')details[k]=v});
+  const rk=Object.keys(details).find(k=>/receipt/i.test(k)),receipt=String(details.receiptNumber||(rk&&details[rk])||'').trim();
+  if(!receipt||!events.length)throw new Error('No receipt number or events found. Copy the full response from the USCIS case link.');
+  return{receipt,form:details.formType||details.caseType||'',closed:!!details.closed,events,notices,details,docs:find(e=>'fileName' in e&&'type' in e).map(e=>({type:String(e.type),name:String(e.fileName),t:Date.parse(e.createDate),src:String(e.sourceType||'')})).filter(e=>!isNaN(e.t)),flat:(()=>{const o=[];(function w(x,p){if(x&&typeof x==='object')Object.entries(x).forEach(([k,v])=>w(v,p?p+'.'+k:k));else if(o.length<600)o.push([p,x===null?'':String(x)])})(d,'');return o})(),hits:(()=>{const h=[];(function w(x,p){if(x&&typeof x==='object')Object.entries(x).forEach(([k,v])=>w(v,p?p+'.'+k:k));else if(/interview/i.test(p)||/interview/i.test(String(x)))h.push({k:p,v:String(x)})})(d,'');return h})()}}
+function ingest(text){const p=parse(text),old=S.cases[p.receipt],key=e=>e.code+'|'+e.t,seen=new Set((old?old.events:[]).map(key));
+  const fresh=old?p.events.filter(e=>!seen.has(key(e))).map(key):[];
+  S.cases[p.receipt]={...p,checked:Date.now(),firstSeen:old?old.firstSeen:Date.now(),notes:old?old.notes||'':'',newKeys:old?(fresh.length?fresh:old.newKeys||[]):[],hadPrev:!!old};
+  S.sel=p.receipt;pick=null;save();return p}
+function stats(c){const ev=c.events,now=Date.now(),sub=Date.parse(c.details.submissionDate||c.details.receiptDate||'')||ev[0].t,
+  gaps=ev.slice(1).map((e,i)=>({d:days(e.t-ev[i].t),a:ev[i],b:e})),longest=gaps.reduce((m,g)=>g.d>(m?m.d:-1)?g:m,null);
+  return{age:days(now-sub),since:days(now-ev[ev.length-1].t),gaps,longest}}
+function narrative(c,st){const l=c.events[c.events.length-1],m=S.labels[l.code]||BUILTIN[l.code]||'',n=(c.newKeys||[]).length;
+  let s=`Case ${c.receipt}${c.form?` (${c.form})`:''} has ${c.events.length} recorded events, starting ${fmt(c.events[0].t,false)}. The latest, ${l.code}, was ${st.since===0?'today':st.since+' day'+(st.since===1?'':'s')+' ago'}${m?`: ${m}`:''}.`;
+  if(st.longest&&st.longest.d>0)s+=` The longest quiet stretch was ${st.longest.d} days, between ${st.longest.a.code} and ${st.longest.b.code}.`;
+  const u=fv(c,/^updatedAtTimestamp$/i,/event|notice|document/i),ut=Date.parse(u||''),ap0=getAppt(c);if(!isNaN(ut)&&ut-l.t>6e4)s+=` The case record was updated ${fmt(ut,false)}, after the latest event, with no new event code. USCIS does not say why.`;if(ap0)s+=` ${apKind(c)==='bio'?'A fingerprint (biometrics)':'An interview'} appointment is scheduled for ${fmt(ap0.t)}.`;
+  if(c.closed)s+=' USCIS marks this case as closed.';if(n)s+=` ${n} new event${n>1?'s':''} since your last check.`;return s}
+function renderRail(){const ids=Object.keys(S.cases);
+  $('#list').innerHTML=ids.length?ids.map(id=>{const c=S.cases[id],l=c.events[c.events.length-1],n=(c.newKeys||[]).length;return`<button class="ci ${id===S.sel?'on':''}" data-id="${esc(id)}"><span class="pip k-${kind(l.code)||'x'}"></span><span class="ct"><b class="pii">${esc(id)}</b><small>${esc(c.form||'Case')} · ${days(Date.now()-l.t)}d since last event</small></span>${n?`<span class="bdg">${n}</span>`:''}</button>`}).join(''):'<p class="rm">No cases yet.</p>';
+  document.querySelectorAll('.ci').forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;pick=null;save();render()})}
+function lanes(c){const ev=c.events,n=ev.length,t0=ev[0].t,T=Math.max(1,Math.max(Date.now(),ev[n-1].t)-t0),nw=new Set(c.newKeys||[]),lastL=laneOf(ev[n-1].code),dm=docMarks(c);
+  const used=LANES.filter(l=>l==='Receipt'||l==='Decision'||ev.some(e=>laneOf(e.code)===l)||dm.some(x=>x.lane===l));let h='';
+  used.forEach(l=>{let prev=-1,mk='';ev.forEach((e,i)=>{if(laneOf(e.code)!==l)return;const f=(e.t-t0)/T,lo=prev>=0&&f-prev<.09;prev=f;
+    mk+=`<button class="mk k-${kc2(e.code)||'x'} ${lo?'lo':''} ${i===pick?'on':''} ${nw.has(e.code+'|'+e.t)?'nw':''}" data-i="${i}" style="--f:${f}" aria-label="${esc(e.code)}, ${fmt(e.t,false)}"><i></i><span>${esc(e.code)}</span></button>`});
+    dm.filter(x=>x.lane===l).forEach((x,j)=>{mk+=`<button class="mk k-${LK[x.lane]||'x'} ${j%2?'lo':''}" style="--f:${Math.min(1,Math.max(0,(x.t-t0)/T))}" title="${esc(x.type)}, ${fmt(x.t,false)}" aria-label="${esc(x.type)}, ${fmt(x.t,false)}"><i style="border-radius:3px;transform:rotate(45deg)"></i><span>${esc(x.type.split(' ')[0])}</span></button>`});
+    const wt=l===lastL?`<div class="wt k-${kind(ev[n-1].code)||'x'}" style="--f:${(ev[n-1].t-t0)/T}"></div>`:'';
+    h+=`<div class="lane"><div class="ln">${l}</div><div class="track">${wt}${mk}${!mk&&l==='Decision'?'<em class="pend">No decision event yet</em>':''}</div></div>`});
+  const tk=[0,1,2,3,4].map(k=>`<span style="--f:${k/4}">${k===4?'Today':new Intl.DateTimeFormat('en-US',{timeZone:zone(),month:'short',day:'numeric',year:'numeric'}).format(t0+T*k/4)}</span>`).join('');
+  return`<div class="tlw"><div class="plot">${h}<div class="lane ax"><div class="ln"></div><div class="track">${tk}</div></div></div></div>`}
+function fullTL(c,raw){
+  const ev=c.events,n=ev.length,st=stats(c),it=[],sb=filedT(c),chn=fv(c,/channel/i);
+  const TN={Filing:'info',Receipt:'teal',Biometrics:'warn',Evidence:'warn',Interview:'vio',Upcoming:'vio',Decision:'ok',Submission:'mute',Update:'pink',Other:'mute'},CV={info:'--ac',teal:'--teal',warn:'--warn',vio:'--vio',ok:'--ok',mute:'--mute',pink:'--pink',bad:'--bad'};
+  const tm=t=>new Intl.DateTimeFormat('en-US',{timeZone:zone(),hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(t);
+  if(sb)it.push({t:sb,utc:1,title:'Application filed',lab:'Filing',code:'FILED',desc:`${c.form||'The application'} was submitted${chn?' via '+chn:''} and entered into USCIS systems. The filing date is a fixed date, shown in UTC.`,meta:'Source: submissionDate field'});
+  ev.forEach((e,i)=>{const d=BUILTIN[e.code],nt=S.labels[e.code];it.push({t:e.t,title:d?d.replace(/ \(community-described.*\)$/,''):'Event '+e.code,lab:laneOf(e.code),code:e.code,bad:kind(e.code)==='adverse',desc:(d?`USCIS recorded event code ${e.code}.${/community-described/.test(d)?' Note: community-described, not on the NIEM list.':''}`:`Event code ${e.code} is not in the built-in list.`)+(nt?` Your note: ${nt}`:d?'':' Add your own note on the Timeline tab.'),meta:`Event ${i+1} of ${n}${i?' · +'+st.gaps[i-1].d+' days after the previous event':''}`})});
+  (c.docs||[]).filter(d=>/uscis/i.test(d.src)).forEach(d=>it.push({t:d.t,title:d.type,lab:docLane(d.type),code:'DOCUMENT',desc:'USCIS generated this document in your online account.',meta:'Source: documents list · '+d.name}));
+  const grp={};(c.docs||[]).filter(d=>!/uscis/i.test(d.src)).forEach(d=>{const k=new Date(d.t).toISOString().slice(0,10);(grp[k]=grp[k]||[]).push(d)});
+  Object.values(grp).forEach(a=>{const ty=[...new Set(a.map(d=>d.type))];it.push({t:Math.max(...a.map(d=>d.t)),title:'Documents uploaded by applicant',lab:'Submission',code:a.length+(a.length>1?' FILES':' FILE'),desc:`${a.length} file${a.length>1?'s were':' was'} added to the case (types: ${ty.join(', ')}).`,meta:'Source: documents list'})});
+  const up=docMarks(c).find(x=>x.type==='Record updated');if(up)it.push({t:up.t,title:'Case record updated',lab:'Update',code:'UPDATED',desc:'The case record was updated after the latest event, with no new event code. USCIS does not say what changed or why.',meta:'Source: updatedAtTimestamp field'});
+  const ap=getAppt(c);if(ap)it.push({t:ap.t,title:apLab(c)+' appointment',lab:'Upcoming',code:ap.t>Date.now()?'UPCOMING':'PAST',fut:ap.t>Date.now(),desc:`A ${apKind(c)==='bio'?'fingerprint (biometrics)':'interview'} appointment is set for ${fmt(ap.t)}. ${(S.apk||{})[c.receipt]?'You marked this type yourself.':'USCIS data does not state the type, so this is a best guess; you can change it on the appointment banner.'} Confirm on your notice.`,meta:'Source: '+ap.p});
+  it.sort((a,b)=>b.t-a.t);if(raw)return{it,TN,CV};
+  return`<div class="panel p-f"><div class="ph"><h2>Full timeline</h2><span class="meta">${it.length} entries, newest first</span><button class="btn sm pri" id="fexp">Export as image</button></div><div class="pb"><ol class="ftl">${it.map(x=>{const tn=x.bad?'bad':TN[x.lab]||'mute';return`<li class="${x.fut?'fut':''}" style="--cc:var(${CV[tn]})"><div class="fd"><b>${x.utc?fmtU(x.t):fmt(x.t,false)}</b><span>${x.utc?'UTC':tm(x.t)}</span></div><i class="fdot"></i><div class="fcard"><div class="fh"><b>${esc(x.title)}</b><span class="fb">${esc(x.code)}</span></div><span class="chip2">${esc(x.fut?'Upcoming':x.lab)}</span><p>${esc(x.desc)}</p><small class="pii">${esc(x.meta)}</small></div></li>`}).join('')}</ol></div></div>`}
+function pipe(c,intEv,hasInt){const ev=c.events,ks=l=>l==='Filed'?(filedT(c)?[{t:filedT(c)}]:[]):ev.filter(e=>laneOf(e.code)===l),bioAp=!!getAppt(c)&&apKind(c)==='bio',found=l=>l==='Interview'?!!hasInt:l==='Biometrics'?(ks(l).length>0||bioAp):ks(l).length>0;
+  const shown=[['Filed','Filed'],['Receipt','Receipt'],['Biometrics','Fingerprints'],['Evidence','Evidence'],['Interview','Interview'],['Decision','Decision']].filter(([l])=>l!=='Evidence'||found(l));
+  let cur=-1;shown.forEach(([l],i)=>{if(found(l))cur=i});
+  return`<div class="pipe" aria-label="Case stages">${shown.map(([l,nm],i)=>{const f=found(l),a=(l==='Interview'?intEv.concat(docMarks(c).filter(x=>x.lane==='Interview')):ks(l)).slice().sort((p,q)=>p.t-q.t);return`<div class="stg s-${l.toLowerCase()} ${f?'on':''} ${i===cur?'cur':''}" style="--i:${i}"><b>${nm}</b><span>${(l==='Interview'&&hasInt&&getAppt(c)&&apKind(c)==='int')?'Appt '+fmt(getAppt(c).t,false):(l==='Biometrics'&&bioAp&&!a.length)?'Appt '+fmt(getAppt(c).t,false):a.length?(l==='Filed'?fmtU(a[0].t):fmt(a[a.length-1].t,false)):f?'see details below':'not seen yet'}</span></div>`}).join('')}</div>`}
+function evCard(c,st,i){const ev=c.events,e=ev[i];if(!e)return'';
+  const d=BUILTIN[e.code],nt=S.labels[e.code],k=kind(e.code),ln=laneOf(e.code),isNew=(c.newKeys||[]).includes(e.code+'|'+e.t),t0=filedT(c)||ev[0].t,prev=ev[i-1],next=ev[i+1];
+  const r=(a,b,cl)=>b===''||b==null?'':`<div class="kvr"><span>${a}</span><b class="${cl||''}">${b}</b></div>`;
+  const near=(c.notices||[]).filter(x=>{const t=Date.parse(x.generatedDate||x.generationDate||x.docketedDate||x.originalMailDate||'');return!isNaN(t)&&Math.abs(t-e.t)<1.5*864e5}).map(x=>esc(x.noticeType||x.actionType||x.formType||'Notice'));
+  const dc=(c.docs||[]).filter(x=>Math.abs(x.t-e.t)<864e5).map(x=>esc(x.type));
+  const same=ev.filter((x,j)=>j!==i&&x.t===e.t).map(x=>esc(x.code));
+  const raw=e.raw&&typeof e.raw==='object'?e.raw:null,prim=raw?Object.entries(raw).filter(([a,v])=>v!==null&&typeof v!=='object'&&v!==''):[];
+  const gp=prev?days(e.t-prev.t):null,gn=next?days(next.t-e.t):days(Date.now()-e.t);
+  const desc=d?esc(d.replace(/ \(community-described.*\)$/,'')):'No built-in meaning for this code yet';
+  return`<div class="panel p-t" id="evd"><div class="evh"><div><div class="eyebrow">Selected event ${i+1} of ${ev.length}</div><div class="big">${esc(e.code)}</div><div style="font-size:15px;font-weight:500">${desc}</div></div>
+  <div class="row2" style="margin:0;justify-content:flex-end">${k?`<span class="tag k-${k}">${LAB[k]}</span>`:''}<span class="tag t-mute">${esc(ln||'Other')} lane</span>${isNew?'<span class="tag t-bad">New since last check</span>':''}${d&&/community-described/.test(d)?'<span class="tag t-warn">Community-described</span>':''}</div></div>
+  <div class="evg"><div><h3 class="evs">When</h3>${r('Date and time',fmt(e.t))}${r('UTC',`<span class="mono">${new Date(e.t).toISOString()}</span>`)}${r('Day of your case','Day '+Math.max(0,days(e.t-t0)))}${r(prev?'Since '+esc(prev.code):'Position',prev?gp+' day'+(gp===1?'':'s')+' earlier':'First event')}${r(next?'Until '+esc(next.code):'Since this event',next?gn+' day'+(gn===1?'':'s')+' later':gn+' day'+(gn===1?'':'s')+' ago (latest)')}</div>
+  <div><h3 class="evs">Context</h3>${r('Event code',`<span class="code">${esc(e.code)}</span>`)}${r('Stage lane',esc(ln||'Other'))}${r('Your note',nt?esc(nt):'')}${r('Same timestamp',same.join(', '))}${r('Notices nearby',near.join(', '))}${r('Documents nearby',[...new Set(dc)].join(', '))}</div></div>
+  ${prim.length?`<h3 class="evs">Fields from USCIS</h3>${prim.map(([a,v])=>r(esc(a),`<span class="mono pii">${esc(v)}</span>`)).join('')}`:`<p class="meta" style="padding:12px 18px">${raw?'This event carried no extra fields.':'Raw fields were not saved for this case. Paste a fresh copy of your USCIS JSON to see them.'}</p>`}
+  ${raw?`<details style="padding:4px 18px 8px"><summary>Raw JSON for this event</summary><pre class="evj pii" style="margin:8px 0 0">${esc(JSON.stringify(raw,null,2))}</pre></details>`:''}
+  <div class="row2" style="margin:0;padding:12px 18px;border-top:1px solid var(--line)"><button class="btn sm" data-go="${i-1}" ${prev?'':'disabled'}>Previous event</button><button class="btn sm" data-go="${i+1}" ${next?'':'disabled'}>Next event</button></div></div>`}
+function renderMain(){const c=S.cases[S.sel],m=$('#main');
+  if(!c){m.innerHTML=`<div class="onb"><h1>See your USCIS case as a timeline, not a wall of codes.</h1><p>Paste the JSON from your USCIS account. Events land on lanes for receipt, biometrics, evidence, interview and decision, with plain-English meanings. Everything stays in your browser.</p><div class="row2"><button class="btn pri" id="o1">+ Add your case</button><button class="btn" id="o2">See a sample</button></div><ol class="how"><li>Add a case with the button on the left.</li><li>Pick any event to read what it means.</li><li>Paste a fresh copy later to see what changed.</li></ol></div>`;$('#o1').onclick=openDlg;$('#o2').onclick=demo;return}
+  const st=stats(c),ev=c.events,n=ev.length;if(pick==null||pick>=n)pick=n-1;
+  let kc=null;for(let i=n-1;i>=0;i--)if(kind(ev[i].code)){kc=ev[i];break}
+  const nn=(c.newKeys||[]).length,k=kc?kind(kc.code):'';
+  const intEv=ev.filter(e=>laneOf(e.code)==='Interview'),hits=c.hits||[],apt=docMarks(c).filter(x=>x.lane==='Interview'),hasInt=intEv.length||hits.length||apt.length||(!!getAppt(c)&&apKind(c)==='int');
+  const docs=(c.docs||[]).slice().sort((a,b)=>b.t-a.t),dpan=docs.length?`<div class="panel p-d"><div class="ph"><h2>Documents on file</h2><span class="meta">${docs.filter(d=>/uscis/i.test(d.src)).length} from USCIS · ${docs.filter(d=>!/uscis/i.test(d.src)).length} provided by applicant</span></div><div style="max-height:320px;overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th></tr></thead><tbody>${docs.map(d=>`<tr style="cursor:default"><td>${fmt(d.t,false)}</td><td>${esc(d.type)}</td><td>${esc(d.src)}</td></tr>`).join('')}</tbody></table></div></div>`:'';
+  const ap=getAppt(c),updT=Date.parse(fv(c,/^updatedAtTimestamp$/i,/event|notice|document/i)||''),fl=flags(c),nm=fv(c,/^(applicant|beneficiary|petitioner|customer|full)_?name$/i),fn=fv(c,/^form_?(name|description|title)$/i),ch=fv(c,/channel/i),sb=filedT(c);
+  const info=[['Receipt number',`<span class="code" style="color:var(--warn)">${esc(c.receipt)}</span>`,'pii'],['Form type',esc(c.form||'')],['Form name',esc(fn||'')],['Applicant name',esc(nm||''),'pii'],['Filed',sb?fmtU(sb)+' UTC':''],['Last updated',isNaN(updT)?'':fmt(updT)],['Filing channel',esc(ch||'')]].filter(r=>r[1]);
+  const statPan=`<div class="g2 p-o"><div class="panel"><div class="ph"><h2><span class="ico">▤</span>Application information</h2></div>${info.map(r=>`<div class="kvr"><span>${r[0]}</span><b class="${r[2]||''}">${r[1]}</b></div>`).join('')}</div><div class="panel"><div class="ph"><h2><span class="ico">✓</span>Case flags &amp; status</h2></div>${fl.map(r=>`<div class="kvr"><span>${r[0]}</span><span class="chip2 t-${r[2]}">${esc(r[1])}</span></div>`).join('')}</div></div>`;
+  const nl=c.notices.length?c.notices:(ap?[{noticeType:'Appointment scheduled'}]:[]);
+  const nt2=nl.length?`<div class="panel p-o" style="margin-top:16px"><div class="ph"><h2>Official notices</h2></div><div class="pb">${nl.map(x=>{const e=Object.entries(x),gen=Date.parse(x.generatedDate||x.generationDate||x.docketedDate||x.originalMailDate||''),ae=e.find(([k,v])=>/appoint/i.test(k)&&typeof v!=='object'&&!isNaN(Date.parse(v))),at=ae?Date.parse(ae[1]):(c.notices.length?null:ap&&ap.t),lid=(e.find(([k])=>/letter/i.test(k))||[])[1];
+    return`<div class="ncard"><div class="nt"><b>${esc(x.noticeType||x.actionType||x.formType||'Notice')}</b>${isNaN(gen)?'':`<span class="meta">Generated ${fmt(gen)}</span>`}</div>${at?`<div class="nap"><b>Appointment: ${fmt(at)}</b><span class="chip2 t-info">${rel(at)}</span></div>`:''}<div class="meta mono"><span class="pii">Receipt ${esc(c.receipt)}</span>${lid?` · Letter ID ${esc(lid)}`:''}</div></div>`}).join('')}</div></div>`:'';
+  const apb=ap?`<div class="appt"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>${apKind(c)==='bio'?'Fingerprint appointment':'Interview appointment'} scheduled · ${rel(ap.t)}</b><div>${fmt(ap.t)}</div><div class="apk" role="group" aria-label="Appointment type"><span>Type:</span><button class="btn sm ${apKind(c)==='bio'?'on':''}" data-apk="bio">Fingerprints</button><button class="btn sm ${apKind(c)==='int'?'on':''}" data-apk="int">Interview</button><em>${(S.apk||{})[c.receipt]?'Set by you':'Best guess. Check your notice.'}</em></div></div><button class="btn sm" id="apc">Add to calendar</button></div>`:'';
+  const apan=`<div class="panel p-d"><div class="ph"><h2>All fields in your data</h2><input type="text" id="ff" placeholder="Search fields" style="max-width:220px" aria-label="Search fields"></div><div style="max-height:380px;overflow:auto"><table><tbody>${(c.flat||[]).map(([p,v])=>`<tr class="fr" style="cursor:default"><td class="code">${esc(p)}</td><td class="pii">${esc(v)}</td></tr>`).join('')||'<tr><td>Paste this case again to load every field.</td></tr>'}</tbody></table></div></div>`;
+  const ipan=`<div class="panel p-o" style="border-left:4px solid var(--vio)"><div class="ph"><h2>Interview &amp; appointment status</h2><span class="tag k-interview">${hasInt?'Appointment or interview found':ap?'No interview yet':'Nothing found yet'}</span></div><div class="pb">${hasInt?apt.map(x=>`<div style="margin-bottom:8px"><b>${esc(x.type)}</b> · ${fmt(x.t)}<div class="meta">USCIS does not say here whether this is your interview or a fingerprint visit. Open the PDF in your online account to confirm the date, time and place.</div></div>`).join('')+intEv.map(e=>`<div style="margin-bottom:6px"><b class="code">${esc(e.code)}</b> · ${fmt(e.t)} · ${esc(BUILTIN[e.code]||'Marked as an interview step by you')}</div>`).join('')+(hits.length?`<div class="meta" style="margin-top:8px">Fields in your data that mention an interview:</div><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>${hits.slice(0,8).map(x=>`<tr><td class="code">${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</tbody></table>`:''):`<p class="meta" style="margin:0">${ap?`Your ${fmt(ap.t)} appointment is treated as a fingerprint visit, not an interview. `:''}No event or notice in this data mentions an interview. If yours is scheduled, it may be filed under a code that is not in the built-in list. USCIS sometimes shows appointments only in your online account or on paper notices.</p>`}</div></div>`;
+  const rows=ev.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<tr data-i="${i}" class="${i===pick?'on':''}"><td>${fmt(e.t,false)}</td><td class="code">${esc(e.code)}</td><td>${esc(S.labels[e.code]||BUILTIN[e.code]||'No built-in meaning')}</td><td>${i?'+'+st.gaps[i-1].d+'d':'–'}</td></tr>`).join('');
+  const nt=c.notices.map(x=>`<div style="margin-bottom:10px"><b>${esc(x.noticeType||x.actionType||x.formType||'Notice')}</b><dl>${Object.entries(x).filter(([a,v])=>v&&typeof v!=='object').slice(0,8).map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
+  const dl=Object.entries(c.details).filter(([a,v])=>v!==''&&v!==null).slice(0,16).map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(v)}</dd>`).join('');
+  m.innerHTML=`<section class="hero"><div class="top"><div><div class="rcw"><h1 class="rc pii">${esc(c.receipt)}</h1><button class="eye" id="eye" aria-label="Show or hide receipt number"></button></div><div class="meta">${esc(c.form||'USCIS case')} · refreshed ${fmt(c.checked)}${c.closed?' · marked closed':''}</div></div><div class="row2" style="margin:0">${k?`<span class="tag k-${k}">${LAB[k]}</span>`:''}${ap?`<span class="tag">${apKind(c)==='bio'?'Fingerprint appointment':'Interview appointment'}</span>`:hasInt?'<span class="tag">Appointment found</span>':''}${nn?`<span class="tag k-adverse">${nn} new since last check</span>`:''}<button class="btn sm" id="shb">Share timeline</button><button class="btn sm" id="rf">Refresh</button><button class="btn sm" id="del">Remove</button></div></div>${apb}${pipe(c,intEv,hasInt)}</section>
+  <div class="tabs" role="tablist"><button role="tab" data-k="o" class="${tab==='o'?'on':''}">Overview</button><button role="tab" data-k="t" class="${tab==='t'?'on':''}">Timeline &amp; activity</button><button role="tab" data-k="f" class="${tab==='f'?'on':''}">Full timeline</button><button role="tab" data-k="d" class="${tab==='d'?'on':''}">Documents &amp; data</button><button role="tab" data-k="a" class="${tab==='a'?'on':''}">AI forecast</button></div>
+  <div class="panel p-o"><div class="mt"><div><b>${st.age}</b><span>days since filing</span></div><div><b>${st.since}</b><span>days since last event</span></div><div><b>${st.longest?st.longest.d:0}</b><span>longest gap, days</span></div><div><b>${n}</b><span>events</span></div></div></div>
+  ${ipan}
+  <div class="panel p-t"><div class="ph"><h2>Timeline by stage</h2><span class="meta">Select a marker to inspect it. The dashed line is time since your last event.</span></div>${lanes(c)}</div>
+  ${evCard(c,st,pick)}
+  <div class="panel p-t"><div class="ph"><h2>Activity</h2><input type="text" id="flt" placeholder="Filter by code or meaning" style="max-width:240px" value="${esc(flt)}" aria-label="Filter events"></div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Code</th><th>Meaning</th><th>Gap</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  ${statPan}${nt2}${fullTL(c)}${dpan}${apan}${aiPan(c)}
+  <p class="fine">GreenCard360 is independent of USCIS and DHS and does not provide legal advice. Always follow your official USCIS notices and consult a qualified immigration attorney. All rights reserved; the design cannot be forked or reproduced.</p>`;
+  document.querySelectorAll('.mk[data-i],tr[data-i]').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;render();const x=$('#evd');if(x)x.scrollIntoView({behavior:'smooth',block:'nearest'})});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{pick=+b.dataset.go;render()});
+  const apf=()=>{const q=$('#flt').value.toLowerCase();flt=$('#flt').value;document.querySelectorAll('tr[data-i]').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};$('#flt').oninput=apf;apf();
+  aiBind(c);
+  m.dataset.tab=tab;document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;m.dataset.tab=tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b))});
+  document.querySelectorAll('[data-apk]').forEach(b=>b.onclick=()=>{S.apk=S.apk||{};S.apk[c.receipt]=b.dataset.apk;save();render()});
+  if($('#apc'))$('#apc').onclick=()=>{const z=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GreenCard360//EN','BEGIN:VEVENT','UID:'+Date.now()+'@greencard360','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(ap.t),'DTEND:'+z(ap.t+36e5),'SUMMARY:USCIS '+(apKind(c)==='bio'?'fingerprint (biometrics) appointment':'interview appointment'),'DESCRIPTION:Confirm the date, time and place on your official USCIS notice.','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:USCIS appointment tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));l.download='uscis-appointment.ics';l.click();toast('Appointment saved to calendar file')};
+  if($('#ff'))$('#ff').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.fr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
+  if($('#eye'))$('#eye').onclick=()=>setHide(!(S.hide!==false));
+  if($('#shb'))$('#shb').onclick=openShare;if($('#fexp'))$('#fexp').onclick=()=>{S.shr.mode='full';openShare()};
+  $('#rf').onclick=openDlg;$('#del').onclick=()=>{if($('#del').dataset.s){delete S.cases[S.sel];S.sel=Object.keys(S.cases)[0]||null;pick=null;save();render()}else{$('#del').dataset.s=1;$('#del').textContent='Confirm remove'}}}
+/* ===== VISA BULLETIN SNAPSHOT — FALLBACK SNAPSHOT, refreshed automatically when hosted (source: travel.state.gov and uscis.gov/visabulletininfo) =====
+   Dates are ISO (YYYY-MM-DD). 'C' = Current. null = not in this snapshot (the card tells the user to check the bulletin).
+   Country keys: ROW = all other countries, CN = China mainland-born, IN = India, MX = Mexico, PH = Philippines. */
+const VB={month:'December 2026',asOf:'2026-12-19',next:'January 2027',nextPublished:false,live:false,warn:true,uscisChart:'Dates for Filing',uscisNote:'USCIS directed employment-based adjustment filers to the Dates for Filing chart for December 2026. Its January choice was not posted when this snapshot was made.',
+  fad:{EB1:{ROW:'C',CN:'2023-08-01',IN:'2023-02-01',MX:'C',PH:'C'},EB2:{ROW:'2025-04-01',CN:'2021-10-01',IN:'2013-11-01',MX:'2025-04-01',PH:'2025-04-01'},EB3:{ROW:'2024-06-15',CN:'2022-01-22',IN:'2014-01-22',MX:'2024-06-15',PH:'2023-08-15'}},
+  dff:{EB1:{ROW:'C',CN:'2024-07-01',IN:'2024-07-01',MX:'C',PH:'C'},EB2:{ROW:'2026-03-15',CN:'2023-01-01',IN:'2015-01-15',MX:'2026-03-15',PH:'2026-03-15'},EB3:{ROW:'2024-08-01',CN:'2024-04-01',IN:'2015-01-15',MX:'2024-08-01',PH:'2024-01-01'}},
+  watch:[],fc:{}};
+/* Built-in snapshot above is only a fallback. When hosted, loadBulletin() replaces it with data/visa-bulletin.json, which a scheduled GitHub Action refreshes as soon as a new bulletin is posted. */
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],mIdx=s=>{const[m,y]=s.split(' ');return+y*12+MN.indexOf(m)},mName=i=>MN[i%12]+' '+Math.floor(i/12);
+const mkWatch=()=>VB.warn?['<b>State Department warning:</b> the '+VB.month+' bulletin says retrogression (dates moving backward) may be necessary in the coming months to stay within annual limits.','<b>Forecasts are unofficial</b>, including the AI forecast tab.']:['<b>Forecasts are unofficial</b>, including the AI forecast tab. The '+VB.month+' bulletin did not repeat the warning about retrogression.'];
+VB.watch=mkWatch();
+async function loadBulletin(){if(location.protocol==='file:')return;
+  try{const r=await fetch('data/visa-bulletin.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),c=j.current;
+    if(!c||!c.fad||!c.dff||mIdx(c.month)<mIdx(VB.month))return;
+    Object.assign(VB,{month:c.month,asOf:c.asOf,next:mName(mIdx(c.month)+1),nextPublished:false,live:true,warn:c.warn!==false,uscisChart:c.uscisChart||VB.uscisChart,uscisNote:c.uscisNote||VB.uscisNote,fad:c.fad,dff:c.dff});
+    Object.keys(j.moves||{}).forEach(k=>MOVE[k]=j.moves[k]);VB.watch=mkWatch();render()}catch(e){}}
+const CATS=[['EB1','EB-1 (incl. EB-1C)'],['EB2','EB-2'],['EB3','EB-3']],CTYS=[['ROW','All other countries'],['CN','China (mainland-born)'],['IN','India'],['MX','Mexico'],['PH','Philippines']];
+const VBL={bulletin:'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html',chart:'https://www.uscis.gov/visabulletininfo',status:'https://egov.uscis.gov/',times:'https://egov.uscis.gov/processing-times/'};
+const isoU=s=>Date.parse(s+'T00:00:00Z'),fmtI=s=>fmtU(isoU(s));
+function monthsBetween(a,b){const x=new Date(isoU(a)),y=new Date(isoU(b));return(y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth())}
+const span=m=>{const y=Math.floor(m/12),r=m%12;return[y?y+(y===1?' year':' years'):'',r?r+(r===1?' month':' months'):''].filter(Boolean).join(' ')||'under a month'};
+function vbCheck(cut,pd){if(cut===undefined||cut===null)return{k:'na',chip:'<span class="chip mute">Not in snapshot</span>',v:'Check the bulletin'};
+  if(cut==='C')return{k:'ok',chip:'<span class="chip ok">Current</span>',v:'Current'};
+  if(!pd)return{k:'nopd',chip:'<span class="chip mute">Add date</span>',v:fmtI(cut)};
+  return isoU(pd)<isoU(cut)?{k:'ok',chip:'<span class="chip ok">Your date is current</span>',v:fmtI(cut)}:{k:'wait',chip:'<span class="chip wait">Not yet current</span>',v:fmtI(cut)}}
+function vbRes(v){
+  let res='';
+  if(v.cat&&v.cty){const fa=vbCheck(VB.fad[v.cat][v.cty],v.pd),df=vbCheck(VB.dff[v.cat][v.cty],v.pd);
+    let gap='';
+    if(v.pd){const cut=VB.fad[v.cat][v.cty];
+      if(cut==='C')gap='Your category is <b>current</b> for approval, so visa numbers are available now for your country.';
+      else if(cut){const m=monthsBetween(cut,v.pd);gap=fa.k==='ok'?`Your priority date <b class="pii">${fmtI(v.pd)}</b> is earlier than the cutoff, so a visa number can be assigned once USCIS completes your case.`:`Your priority date <b class="pii">${fmtI(v.pd)}</b> is about <b>${span(Math.max(m,0))}</b> after the approval cutoff. The cutoff has to pass your date before approval.`}}
+    else gap='<span class="vbhint">Add your priority date to see where you stand.</span>';
+    res=`<div class="vbr"><div class="row"><div><div class="rl">Approval cutoff (Final Action Dates)</div><div class="rv">${fa.v}</div></div>${fa.chip}</div><div class="row"><div><div class="rl">Filing cutoff (Dates for Filing)</div><div class="rv">${df.v}</div></div>${df.chip}</div></div><p class="vbgap">${gap}</p>${VB.fc[v.cat+'|'+v.cty]?`<p class="vbhint" style="margin-top:8px">${esc(VB.fc[v.cat+'|'+v.cty])}</p>`:''}`}
+  else res='<p class="vbhint">Choose your category and country of birth to compare your priority date with the latest cutoffs.</p>';
+  return res}
+function vbCard(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]={cat:'',cty:'',pd:''}),stale=Math.floor((Date.now()-isoU(VB.asOf))/864e5);
+  const opt=(arr,cur,ph)=>`<option value="">${ph}</option>`+arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
+  return`<div class="panel sp"><div class="sh"><div><div class="eyebrow">Visa Bulletin</div><h3>${VB.month} bulletin</h3></div><span class="chip ${VB.nextPublished?'wait':'info'}">${VB.nextPublished?VB.next+' is out':'Latest published'}</span></div>
+  <div class="vbnote ${stale>35?'warn':''}"><div>${stale>35?`<b>This snapshot is ${stale} days old.</b> A newer bulletin has probably been published. Check the official bulletin before relying on these dates.`:`<b>${VB.next} bulletin:</b> ${VB.nextPublished?'published. Open the official bulletin for the new cutoffs.':'not confirmed as published in the sources checked on '+fmtI(VB.asOf)+'. It usually appears in the second half of the month.'}`}</div></div>
+  <div class="sb"><div class="vbf"><div><label for="vbc">Category</label><select id="vbc">${opt(CATS,v.cat,'Select…')}</select></div><div><label for="vbt">Country of birth</label><select id="vbt">${opt(CTYS,v.cty,'Select…')}</select></div>${subSel('vbs',v,true)}<div class="full"><label for="vbd">Your priority date (on your I-797 approval notice)</label><input type="date" id="vbd" class="pii" min="1950-01-01" max="2100-12-31" value="${esc(v.pd)}"><div class="vberr" id="vbe" role="alert"></div></div></div><div id="vbres">${vbRes(v)}</div>
+  <ul class="vbw">${VB.watch.map(w=>`<li>${w}</li>`).join('')}<li><b>Which chart USCIS uses:</b> ${esc(VB.uscisNote)}</li></ul>
+  <div class="vbgo"><button class="btn sm" id="vbgo">See ${VB.next} forecast</button></div>
+  <div class="lnk"><a href="${VBL.bulletin}" target="_blank" rel="noopener">Official bulletin</a><a href="${VBL.chart}" target="_blank" rel="noopener">USCIS chart choice</a><a href="${VBL.times}" target="_blank" rel="noopener">Processing times</a></div>
+  <div class="snap">Snapshot of the ${VB.month} bulletin, checked ${fmtI(VB.asOf)}. Educational only. Confirm with your attorney.</div></div></div>`}
+const CK={bio:['Appointment notice (the paper or PDF notice)','Government photo ID (passport, driver license)','Any other item your notice lists'],
+  int:['Appointment notice','Passport and any other travel documents','Government photo ID','Original I-94 record and current status documents','Work permit and Advance Parole cards, if issued','Copies of your I-485 filing and all USCIS notices','Birth certificate and marriage certificate (originals), if relevant to your case','Medical exam Form I-693, if your notice asks for it','Evidence of ongoing eligibility, such as a current employer letter or pay stubs']};
+function ckCard(c){S.ck=S.ck||{};const m=S.ck[c.receipt]=S.ck[c.receipt]||{},grp=(id,t,arr,open)=>{const done=arr.filter((_,i)=>m[id+i]).length;return`<details class="ckg" ${open?'open':''}><summary>${t}<span class="ckn">${done} of ${arr.length}</span></summary><ul class="ckl">${arr.map((x,i)=>`<li><label><input type="checkbox" data-k="${id+i}" ${m[id+i]?'checked':''}><span>${x}</span></label></li>`).join('')}</ul></details>`};
+  return`<div class="panel sp"><div class="sh"><div><div class="eyebrow">Be ready</div><h3>Appointment checklist</h3></div></div><div class="sb">${grp('b','Biometrics appointment',CK.bio,false)}${grp('i','Green card interview',CK.int,false)}<p class="vbhint" style="margin-top:10px">A general list. Your appointment notice states exactly what to bring, so follow the notice first.</p></div></div>`}
+function qlCard(){const L=[['Check case status',VBL.status],['Processing times',VBL.times],['Change of address (AR-11)','https://egov.uscis.gov/coa/displayCOAForm.do'],['Case outside normal processing time','https://egov.uscis.gov/e-request/Intro.do'],['Contact USCIS','https://www.uscis.gov/contactcenter']];
+  return`<div class="panel sp"><div class="sh"><div><div class="eyebrow">Shortcuts</div><h3>Useful USCIS links</h3></div></div><div class="sb"><ul class="ql">${L.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}<span aria-hidden="true">↗</span></a></li>`).join('')}</ul><p class="vbhint" style="margin-top:10px">You must tell USCIS within 10 days of moving. Use the AR-11 link above.</p></div></div>`}
+
+/* ===== AI FORECAST: next-bulletin estimate. Runs in the browser from the VB snapshot above, nothing is sent anywhere. ===== */
+const MOVE={'EB2|ROW':[3,0],'EB2|MX':[3,0],'EB2|PH':[3,0],'EB3|ROW':[1,0],'EB3|MX':[1,0]}; /* months moved in the Nov and Dec 2026 bulletins, per public reporting */
+const FSTEP={ROW:[30,90],MX:[30,90],PH:[30,90],CN:[20,60],IN:[15,60]}; /* typical [advance, retrogress] size in days */
+const SUBS={EB1:[['EB1A','EB-1A'],['EB1B','EB-1B'],['EB1C','EB-1C']],EB2:[['EB2PERM','EB-2 PERM'],['EB2NIW','EB-2 NIW']]},CSHORT={ROW:'Rest of world',CN:'China',IN:'India',MX:'Mexico',PH:'Philippines'};
+const subSel=(id,v,full)=>SUBS[v.cat]?`<div${full?' class="full"':''}><label for="${id}">Type (optional)</label><select id="${id}"><option value="">Not specified</option>${SUBS[v.cat].map(([k,l])=>`<option value="${k}" ${k===v.sub?'selected':''}>${l}</option>`).join('')}</select></div>`:'';
+function caseInfo(c){const v=(S.vb||{})[c.receipt];if(!v||!v.cat)return null;const s=(SUBS[v.cat]||[]).find(a=>a[0]===v.sub),cat=s?s[1]:v.cat.replace('EB','EB-');
+  return{line:cat+(v.cty?' · '+CSHORT[v.cty]:''),pd:v.pd?fmtI(v.pd):''}}
+const addD=(iso,d)=>new Date(isoU(iso)+d*864e5).toISOString().slice(0,10),dv=x=>x==='C'?'Current':fmtI(x);
+function fcScen(kind,cat,cty){
+  const cut=VB[kind][cat][cty];if(cut===null||cut===undefined)return null;
+  const why=[VB.warn?'The '+VB.month+' bulletin warns that retrogression may be necessary in coming months.':'The '+VB.month+' bulletin did not repeat the retrogression warning.'];
+  if(cut==='C'){const p=VB.warn?(kind==='fad'?{h:.86,a:0,r:.14}:{h:.9,a:0,r:.1}):{h:.95,a:0,r:.05};why.push('Already current, so the only move is backward if demand outruns the annual limit.');return{cut,cur:true,p,d:{h:'C',a:'C',r:'C'},mode:'h',why}}
+  let h=kind==='fad'?.58:.62,a=kind==='fad'?.17:.22,r=kind==='fad'?.25:.16;if(!VB.warn){r-=.10;h+=.06;a+=.04}
+  if(cty==='IN'||cty==='CN'){h+=.15;a-=.05;r-=.10;why.push('Heavily oversubscribed country, so dates here tend to move in small steps or not at all.')}
+  const mv=MOVE[cat+'|'+cty]||[0,0],sg=mv[0]+mv[1];
+  if(sg>=3){r+=.10;a-=.08;h-=.02;why.push('This date moved '+sg+' months in the last two bulletins. The State Department says the push was to use up FY 2027 numbers, so the pace may cool.')}
+  else if(sg===0)why.push('No movement in the latest bulletin, which is the most common pattern month to month.')
+  else if(sg>0)why.push('This date moved '+sg+' month'+(sg===1?'':'s')+' recently, a modest pace.');
+  const o=VB[kind==='fad'?'dff':'fad'][cat][cty];let gap=null;
+  if(o==='C')gap=36;else if(o){gap=kind==='fad'?monthsBetween(cut,o):monthsBetween(o,cut)}
+  if(gap!==null&&kind==='fad'){
+    if(gap>=12){a-=.04;h+=.04;why.push('The filing chart is about '+span(gap)+' ahead, so a large pool of filed cases is already waiting for numbers.')}
+    else if(gap>=0&&gap<=3){a+=.05;h-=.05;why.push('The filing chart is barely ahead of final action, which means little queued demand and more room to advance.')}}
+  if(kind==='dff')why.push('The filing chart is looser than final action, so it moves more often but also gets pulled back when USCIS backlogs build.');
+  h=Math.max(h,.03);a=Math.max(a,.03);r=Math.max(r,.03);const t=h+a+r;h/=t;a/=t;r/=t;
+  const[ad,rt]=FSTEP[cty]||[30,90];
+  const d={h:cut,a:addD(cut,ad),r:addD(cut,-rt)},mode=h>=a&&h>=r?'h':a>=r?'a':'r';
+  return{cut,cur:false,p:{h,a,r},d,mode,why}}
+const pc=x=>Math.round(x*100)+'%';
+function fcChance(s,pd){if(!s||!pd)return null;let t=0;['h','a','r'].forEach(k=>{const dd=s.d[k];if(dd==='C'||isoU(pd)<isoU(dd))t+=s.p[k]});return t}
+function fcChip(s){if(!s)return'<span class="chip mute">Not in snapshot</span>';
+  if(s.mode==='a')return'<span class="chip ok">Likely advance</span>';if(s.mode==='r')return'<span class="chip bad">Likely retrogress</span>';
+  return s.p.r>=.22?'<span class="chip wait">Hold, retrogression risk</span>':'<span class="chip info">Likely hold</span>'}
+function fcConf(s){const m=Math.max(s.p.h,s.p.a,s.p.r);return m>=.65?'High':m>=.5?'Moderate':'Low'}
+function fcCard(label,kind,s){
+  if(!s)return`<div class="fxc"><div class="k"><span>${label}</span><span class="chip mute">Not in snapshot</span></div><div class="big">No data</div><div class="was">This cutoff is not in the snapshot. Check the official bulletin.</div></div>`;
+  const pm=s.p[s.mode],mk={h:'Hold',a:'Advance',r:'Retrogress'};
+  return`<div class="fxc"><div class="k"><span>${label}</span>${fcChip(s)}</div><div class="big">${dv(s.d[s.mode])}</div><div class="was">Now ${dv(s.cut)} in ${VB.month}. ${s.cur?'':'Most likely outcome: '+mk[s.mode].toLowerCase()+' ('+pc(pm)+'). Confidence: '+fcConf(s).toLowerCase()+'.'}</div>
+  <div class="fxbar" role="img" aria-label="Hold ${pc(s.p.h)}, advance ${pc(s.p.a)}, retrogress ${pc(s.p.r)}"><i class="h" style="width:${s.p.h*100}%"></i><i class="a" style="width:${s.p.a*100}%"></i><i class="r" style="width:${s.p.r*100}%"></i></div>
+  <div class="fxleg"><span>Hold ${pc(s.p.h)}</span><span>Advance ${pc(s.p.a)}</span><span>Retrogress ${pc(s.p.r)}</span></div>
+  ${s.cur?'':`<div class="fxrng">Plausible range: ${dv(s.d.r)} to ${dv(s.d.a)}</div>`}</div>`}
+function aiPan(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]={cat:'',cty:'',pd:''});
+  const opt=(arr,cur,ph)=>`<option value="">${ph}</option>`+arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
+  const sel=v.cat&&v.cty,F=sel?fcScen('fad',v.cat,v.cty):null,D=sel?fcScen('dff',v.cat,v.cty):null;
+  let you='';
+  if(sel&&v.pd){const cf=fcChance(F,v.pd),cd=fcChance(D,v.pd),bit=(n,x)=>x===null?`${n}: not in snapshot`:`${n}: about <b>${pc(x)}</b>`;
+    you=`<div class="fxyou">With your priority date <b class="pii">${fmtI(v.pd)}</b>, the model puts your chance of being current in the ${VB.next} bulletin at these levels. ${bit('Final Action Dates (approval)',cf)}. ${bit('Dates for Filing',cd)}. ${VB.uscisChart==='Final Action Dates'?'USCIS pointed adjustment filers to the Final Action Dates chart in the latest bulletin.':'USCIS pointed adjustment filers to the Dates for Filing chart in the latest bulletin.'}</div>`}
+  else if(sel)you='<div class="fxyou">Add your priority date to see your own chance of becoming current.</div>';
+  const head=sel?`<div class="fxg">${fcCard('Final Action Date (approval)','fad',F)}${fcCard('Date for Filing','dff',D)}</div>${you}
+    ${F?`<div class="fxsub">Why the model leans this way</div><ul class="fxwhy">${F.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`
+    :'<div class="fxtxt">Choose your category and country of birth to see the predicted Final Action Date and Date for Filing for the next bulletin. The full table below covers every category.</div>';
+  let rows='';
+  CATS.forEach(([ck,cl])=>{rows+=`<tr class="fxcat"><td colspan="4">${cl}</td></tr>`;
+    CTYS.forEach(([yk,yl])=>{const f=fcScen('fad',ck,yk),d=fcScen('dff',ck,yk);
+      rows+=`<tr class="${v.cat===ck&&v.cty===yk?'fxon':''}"><td>${yl}</td><td>${f?dv(f.cut)+' to <b>'+dv(f.d[f.mode])+'</b>':'<span class="meta">Not in snapshot</span>'}</td><td>${d?dv(d.cut)+' to <b>'+dv(d.d[d.mode])+'</b>':'<span class="meta">Not in snapshot</span>'}</td><td>${f?fcChip(f):''}</td></tr>`})});
+  return`<div class="panel p-a"><div class="ph"><div><h2>AI forecast: ${VB.next} bulletin</h2><div class="meta">Built on the ${VB.month} bulletin, USCIS chart guidance and State Department notes, as of ${fmtI(VB.asOf)}.</div></div><div class="fxh"><span class="chip ${VB.live?'ok':'mute'}" title="${VB.live?'Loaded from data/visa-bulletin.json, refreshed automatically':'Built-in snapshot. Host the site to get automatic updates.'}">${VB.live?'Auto-updated':'Built-in snapshot'}</span><span class="chip info">Model estimate</span><button class="btn sm" id="aicp">Copy summary</button></div></div>
+  <div class="fxsel"><div><label for="aic">Category</label><select id="aic">${opt(CATS,v.cat,'Select…')}</select></div><div><label for="ait">Country of birth</label><select id="ait">${opt(CTYS,v.cty,'Select…')}</select></div>${subSel('ais',v,false)}<div><label for="aid">Your priority date</label><input type="date" id="aid" class="pii" min="1950-01-01" max="2100-12-31" value="${esc(v.pd)}"></div></div>
+  ${head}</div>
+  <div class="panel p-a"><div class="ph"><h2>All categories</h2><span class="meta">Current cutoff to most likely ${VB.next} cutoff</span></div><div style="overflow-x:auto"><table><thead><tr><th>Country</th><th>Final Action Date</th><th>Date for Filing</th><th>Outlook</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="panel p-a"><div class="ph"><h2>How this forecast works</h2></div><div class="fxtxt"><p style="margin:0 0 8px">For each category and country the model starts from the latest published cutoffs and weighs five signals: the State Department's retrogression warning, how far each date moved in the last two bulletins, how far the filing chart sits ahead of final action (a measure of queued demand), whether the country is heavily oversubscribed, and which chart USCIS told adjustment filers to use. These become hold, advance and retrogress odds, and the most likely outcome becomes the predicted date. The plausible range shows the size of a typical advance or retrogression for that country.</p><p style="margin:0 0 8px">It is a rule-weighted estimate that runs in your browser, not a model trained on years of bulletins, and the weights are judgment calls. Other public forecasts use different methods and will disagree in places. The official ${VB.next} bulletin normally appears in the second half of the month and replaces everything here.</p><p style="margin:0 0 14px" class="meta">Unofficial and educational. It is not legal advice and not a prediction made by USCIS or the State Department. Confirm with the official bulletin and a licensed immigration attorney.</p></div></div>`}
+function aiBind(c){const v=S.vb[c.receipt],g=id=>document.getElementById(id);
+  const tb=[...document.querySelectorAll('.tabs button')],sync=()=>tb.forEach(x=>{const on=x.classList.contains('on');x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
+  tb.forEach((b,i)=>{b.addEventListener('click',()=>{S.tab=b.dataset.k;save();setTimeout(sync,0)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tb[(i+d+tb.length)%tb.length];n.click();n.focus();e.preventDefault()}})});sync();
+  if(!g('aic'))return;
+  g('aicp').onclick=()=>{const F=v.cat&&v.cty?fcScen('fad',v.cat,v.cty):null,D=v.cat&&v.cty?fcScen('dff',v.cat,v.cty):null,nm=k=>k.s?dv(k.s.d[k.s.mode])+' ('+({h:'hold',a:'advance',r:'retrogress'})[k.s.mode]+', '+pc(k.s.p[k.s.mode])+')':'not in snapshot';
+    const t=v.cat&&v.cty?`${VB.next} visa bulletin forecast, ${(CATS.find(a=>a[0]===v.cat)||[,v.cat])[1]}, ${(CTYS.find(a=>a[0]===v.cty)||[,v.cty])[1]}\nFinal Action Date: now ${F?dv(F.cut):'n/a'}, most likely ${nm({s:F})}\nDate for Filing: now ${D?dv(D.cut):'n/a'}, most likely ${nm({s:D})}\nModel estimate from the ${VB.month} bulletin. Unofficial.`:`Pick a category and country first.`;
+    navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Forecast summary copied'),()=>toast('Copy is not supported here'))};
+  g('aic').onchange=e=>{v.cat=e.target.value;v.sub='';save();render()};if(g('ais'))g('ais').onchange=e=>{v.sub=e.target.value;save();render()};g('ait').onchange=e=>{v.cty=e.target.value;save();render()};
+  g('aid').onchange=e=>{const x=e.target.value;if(x&&isoU(x)>Date.now()){toast('That priority date is in the future');e.target.value=v.pd||'';return}if(!x||/^\d{4}-\d\d-\d\d$/.test(x)&&+x.slice(0,4)>=1950&&+x.slice(0,4)<=2100){v.pd=x;save();render()}}}
+function renderInsp(){const c=S.cases[S.sel],a=$('#insp');if(!c){a.innerHTML='';return}
+  a.innerHTML=vbCard(c)+ckCard(c)+qlCard();
+  const vv=S.vb[c.receipt],sv=f=>e=>{vv[f]=e.target.value;if(f==='cat')vv.sub='';save();render()};
+  $('#vbgo').onclick=()=>{tab='a';S.tab='a';save();render();window.scrollTo({top:0,behavior:'smooth'})};if($('#vbs'))$('#vbs').onchange=sv('sub');$('#vbc').onchange=sv('cat');$('#vbt').onchange=sv('cty');const okD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&+s.slice(0,4)>=1950&&+s.slice(0,4)<=2100;
+  $('#vbd').addEventListener('input',e=>{const val=e.target.value;if(!val){vv.pd='';save();$('#vbres').innerHTML=vbRes(vv);return}if(okD(val)){vv.pd=val;save();$('#vbres').innerHTML=vbRes(vv)}});
+  const fixPicker=(el,saved)=>{el.addEventListener('mousedown',e=>{const r=el.getBoundingClientRect();if(e.clientX>r.right-36&&el.value&&!okD(el.value))el.value=''});
+    el.addEventListener('blur',()=>{if(!okD(el.value)&&el.value!==saved())el.value=saved()})};
+  fixPicker($('#vbd'),()=>vv.pd||'');
+  a.querySelectorAll('.ckl input').forEach(b=>b.onchange=()=>{S.ck[c.receipt][b.dataset.k]=b.checked;save();const g=b.closest('details'),t=g.querySelectorAll('input'),n=[...t].filter(x=>x.checked).length;g.querySelector('.ckn').textContent=n+' of '+t.length})}
+const render=()=>{renderRail();renderMain();renderInsp();setHide(S.hide!==false)};
+const dlg=$('#dlg');function openDlg(){$('#err').textContent='';dlg.showModal();$('#txt').focus()}
+function run(t){$('#err').textContent='';try{ingest(t);$('#txt').value='';dlg.close();render()}catch(e){$('#err').textContent=e instanceof SyntaxError?'That is not valid JSON. Copy everything, from the first { to the last }.':e.message}}
+function demo(){const b=Date.now()-120*864e5,iso=d=>new Date(b+d*864e5).toISOString();ingest(JSON.stringify({data:{receiptNumber:'IOE0000000000',formType:'I-485',closed:false,submissionDate:iso(0).slice(0,10),events:[{eventCode:'IAA',createdAtTimestamp:iso(0)},{eventCode:'IMAF',createdAtTimestamp:iso(18)},{eventCode:'IK',createdAtTimestamp:iso(52)},{eventCode:'HA',createdAtTimestamp:iso(70)},{eventCode:'IM',createdAtTimestamp:iso(96)}],notices:[{noticeType:'Receipt notice',generatedDate:iso(3)}]}}));render()}
+$('#add').onclick=openDlg;$('#x').onclick=()=>dlg.close();$('#go').onclick=()=>run($('#txt').value);$('#clr').onclick=()=>{$('#txt').value='';$('#err').textContent=''};$('#demo').onclick=demo;
+$('#txt').addEventListener('paste',()=>{if($('#auto').checked)setTimeout(()=>{const v=$('#txt').value.trim();if(v.endsWith('}'))run(v)},60)});
+const rd=f=>{if(!f)return;const r=new FileReader();r.onload=()=>run(String(r.result));r.readAsText(f)},dz=$('#drop');
+dz.onclick=()=>$('#file').click();dz.onkeydown=e=>{if(e.key==='Enter')$('#file').click()};$('#file').onchange=e=>rd(e.target.files[0]);
+['dragover','dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.toggle('on',n==='dragover');if(n==='drop')rd(e.dataTransfer.files[0])}));
+$('#rn').oninput=()=>{const r=$('#rn').value.trim().toUpperCase();$('#open').href=/^[A-Z]{3}\d{10}$/.test(r)?'https://my.uscis.gov/account/case-service/api/cases/'+r:'#'};
+$('#mk').onclick=()=>{const r=$('#rn').value.trim().toUpperCase();if(!/^[A-Z]{3}\d{10}$/.test(r)){$('#err').textContent='Receipt numbers are 3 letters followed by 10 digits.';return}navigator.clipboard&&navigator.clipboard.writeText('https://my.uscis.gov/account/case-service/api/cases/'+r).then(()=>toast('Link copied'),()=>{})};
+$('#tz').onchange=e=>{S.tz=e.target.value;save();render()};
+const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+setTheme(S.theme||'light');
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;setTheme(S.theme);save()});
+$('#export').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(S.cases,null,2)).then(()=>toast('All cases copied'),()=>{});
+const tick=()=>{$('#clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:zone(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).format(new Date())};tick();setInterval(tick,1000);
+const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const setHide=v=>{S.hide=v;save();document.body.classList.toggle('priv',v);const e=$('#eye');if(e){e.innerHTML=v?EYEOFF:EYE;e.setAttribute('aria-pressed',v);e.title=v?'Receipt number hidden. Click to show':'Click to hide the receipt number'}};
+$('#pv').onclick=()=>setHide(!(S.hide!==false));
+const SHD=$('#shd');S.shr=Object.assign({mode:'card',theme:'daylight',dates:false,codes:true,form:true,pd:true,tag:'',size:'p'},S.shr);
+const THM={daylight:{bg:['#ffffff','#f4f4fa','#e9e9f8'],ink:'#0f1115',mute:'#626878',card:'#ffffff',line:'#e3e4ec',ac:'#4f46e5',ac2:'#8b5cf6',glow:'2a'},sky:{bg:['#f5f9ff','#d9e7ff'],ink:'#10213a',mute:'#52647c',card:'#ffffff',line:'#d3e0f3',ac:'#2563eb',ac2:'#60a5fa',glow:'33'},sunrise:{bg:['#fffaf2','#ffe8d5'],ink:'#2b1b12',mute:'#7a6354',card:'#ffffff',line:'#f0dccb',ac:'#d9822b',ac2:'#f4c95d',glow:'33'},midnight:{bg:['#0b1220','#18264a'],ink:'#eaf0ff',mute:'#9fb0d0',card:'#ffffff14',line:'#ffffff2e',ac:'#7391ff',ac2:'#a78bfa'}};
+const LOGO=new Image();LOGO.src='data:image/png;base64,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';
+const TC={info:'#2563eb',teal:'#0d9488',warn:'#d97706',vio:'#7c3aed',ok:'#15803d',mute:'#a1a1aa',pink:'#c026d3',bad:'#dc2626'};
+if(!THM[S.shr.theme]||S.shr.theme==='aurora'||S.shr.theme==='paper')S.shr.theme='daylight';
+function stg(c){const ev=c.events,k=l=>ev.some(e=>laneOf(e.code)===l),dm=docMarks(c),ap=!!getAppt(c)&&apKind(c)==='int',bp=!!getAppt(c)&&apKind(c)==='bio';return[['Filed',true,'info'],['Receipt',k('Receipt')||dm.some(x=>x.lane==='Receipt'),'teal'],['Fingerprints',k('Biometrics')||bp,'warn',1],['Evidence',k('Evidence'),'warn',1],['Interview',k('Interview')||ap||dm.some(x=>x.lane==='Interview'),'vio'],['Decision',k('Decision'),'ok']].filter(s=>!s[3]||s[1])}
+function redditText(c){const o=S.shr,sg=stg(c),st=stats(c),em={Filed:'🟦',Receipt:'🟩',Fingerprints:'🟧',Evidence:'🟨',Interview:'🟪',Decision:'✅'},ap=getAppt(c);
+  return`${o.form&&c.form?c.form+' ':''}USCIS timeline · Day ${st.age}\n${sg.map(s=>(s[1]?em[s[0]]:'⬜')+' '+s[0]).join(' ➜ ')}\nEvents: ${c.events.length} · Last event: ${st.since} day${st.since===1?'':'s'} ago${ap?'\nAppointment scheduled':''}${o.pd&&caseInfo(c)?'\n'+caseInfo(c).line+(caseInfo(c).pd?' · PD '+caseInfo(c).pd:''):''}${o.tag?'\n'+o.tag:''}\nTracked privately with GreenCard360: ${CONFIG.siteUrl||location.href.split('#')[0]}`}
+async function drawShare(c){
+  const o=S.shr,T=THM[o.theme]||THM.daylight,cv=$('#scv'),st=stats(c),sg=stg(c),P=o.size==='p',F=o.mode==='full',SANS='"Geist",system-ui,sans-serif',MONO='"Geist Mono",ui-monospace,monospace';
+  try{await Promise.all(['700 40px "Geist"','500 24px "Geist Mono"'].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await LOGO.decode()}catch(e){}
+  const{it,TN}=fullTL(c,true),A=it.slice().sort((a,b)=>a.t-b.t),t0=filedT(c)||c.events[0].t,rowH=100,W=(F||P)?1080:1200,H=F?460+A.length*rowH+120:(P?1350:675),pad=64;
+  const L=F?{sub:150,day:262,fs:92,sy:316,sh:56}:P?{sub:170,day:350,fs:140,sy:440,sh:68,ty:570,ly:900}:{sub:150,day:252,fs:92,sy:305,sh:54,ly:520};
+  cv.width=W;cv.height=H;const x=cv.getContext('2d'),dn=t=>Math.max(0,days(t-t0)),sd=t=>new Intl.DateTimeFormat('en-US',{timeZone:zone(),month:'short',day:'numeric'}).format(t);
+  const g=x.createLinearGradient(0,0,W,H);T.bg.forEach((k,i)=>g.addColorStop(i/(T.bg.length-1),k));x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W*.85,0,0,W*.85,0,W*.75);rg.addColorStop(0,T.ac+(T.glow||'55'));rg.addColorStop(1,T.ac+'00');x.fillStyle=rg;x.fillRect(0,0,W,H);const ab=x.createLinearGradient(0,0,W,0);ab.addColorStop(0,T.ac);ab.addColorStop(1,T.ac2||T.ac);x.fillStyle=ab;x.fillRect(0,0,W,10);
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const fit=(s,mw)=>{while(s.length>3&&x.measureText(s).width>mw)s=s.slice(0,-2);return s};
+  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle=T.ink;x.font='700 32px '+SANS;const lg=LOGO.complete&&LOGO.naturalWidth;if(lg){x.save();rr(pad,46,52,52,14);x.clip();x.drawImage(LOGO,pad,46,52,52);x.restore()}x.fillText('GreenCard360',pad+(lg?68:0),86);
+  if(o.tag){x.font='500 24px '+MONO;const tw=x.measureText(o.tag).width+40;rr(W-pad-tw,52,tw,46,23);x.fillStyle=T.card;x.fill();x.strokeStyle=T.line;x.lineWidth=2;x.stroke();x.fillStyle=T.ink;x.fillText(o.tag,W-pad-tw+20,84)}
+  x.fillStyle=T.mute;x.font='500 30px '+SANS;x.fillText((o.form&&c.form?c.form+' · ':'')+(F?'Full timeline':'My USCIS wait'),pad,L.sub);
+  x.fillStyle=T.ink;x.font='700 '+L.fs+'px '+SANS;x.fillText('Day '+st.age,pad,L.day);
+  const ci=o.pd?caseInfo(c):null;if(ci){x.textAlign='right';x.fillStyle=T.ink;x.font='700 '+(P&&!F?44:36)+'px '+SANS;x.fillText(fit(ci.line,W-2*pad-(P&&!F?560:360)),W-pad,L.day-(P&&!F?70:50));
+    if(ci.pd){x.fillStyle=T.mute;x.font='500 '+(P&&!F?30:26)+'px '+SANS;x.fillText('Priority date '+ci.pd,W-pad,L.day-(P&&!F?20:10))}x.textAlign='left'}
+  const n=sg.length,gp=10,sw=(W-2*pad-gp*(n-1))/n;let cur=-1;sg.forEach((s,i)=>{if(s[1])cur=i});
+  sg.forEach((s,i)=>{const a=pad+i*(sw+gp);rr(a,L.sy,sw,L.sh,L.sh/2);if(s[1]){x.fillStyle=TC[s[2]];x.fill()}else{x.setLineDash([8,8]);x.strokeStyle=T.mute+'99';x.lineWidth=3;x.stroke();x.setLineDash([])}
+    if(i===cur){rr(a-5,L.sy-5,sw+10,L.sh+10,(L.sh+10)/2);x.strokeStyle=T.ink;x.lineWidth=3;x.stroke()}
+    x.textAlign='center';x.fillStyle=s[1]?(s[2]==='warn'?'#3b2600':'#fff'):T.mute;x.font='600 '+(P&&!F?26:22)+'px '+SANS;x.fillText(fit(s[0],sw-16),a+sw/2,L.sy+L.sh/2+8);x.textAlign='left'});
+  if(!F){
+    if(P){const tw=(W-2*pad-40)/3;[[st.age,'days since filing'],[c.events.length,'events'],[st.since,'days since last event']].forEach(([v,l],i)=>{const a=pad+i*(tw+20);rr(a,L.ty,tw,170,22);x.fillStyle=T.card;x.fill();x.strokeStyle=T.line;x.lineWidth=2;x.stroke();x.fillStyle=T.ink;x.font='700 66px '+SANS;x.fillText(String(v),a+24,L.ty+88);x.fillStyle=T.mute;x.font='500 22px '+SANS;x.fillText(fit(l,tw-40),a+24,L.ty+132)})}
+    const lx0=pad+30,lx1=W-pad-30,span=Math.max(Date.now(),...A.map(i=>i.t))-t0||1,px=t=>lx0+(t-t0)/span*(lx1-lx0);
+    x.strokeStyle=T.line;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(lx0,L.ly);x.lineTo(lx1,L.ly);x.stroke();
+    A.forEach((m,i)=>{const tn=m.bad?'bad':TN[m.lab]||'mute',X=px(m.t),up=i%2===0;x.beginPath();x.arc(X,L.ly,m.fut?11:13,0,7);if(m.fut){x.fillStyle=T.bg[0];x.fill();x.setLineDash([5,4]);x.strokeStyle=TC[tn];x.lineWidth=3;x.stroke();x.setLineDash([])}else{x.fillStyle=TC[tn];x.fill()}
+      x.textAlign='center';x.fillStyle=T.ink;x.font='600 22px '+MONO;x.fillText(o.dates?sd(m.t):'D'+dn(m.t),X,L.ly+(up?-30:46));if(o.codes&&m.code.length<8){x.fillStyle=T.mute;x.font='500 18px '+MONO;x.fillText(m.code,X,L.ly+(up?-56:70))}x.textAlign='left'});
+    const tX=px(Date.now());x.strokeStyle=T.ink;x.lineWidth=3;x.beginPath();x.moveTo(tX,L.ly-20);x.lineTo(tX,L.ly+20);x.stroke();
+  }else{
+    const lx=pad+150,y0=430;x.strokeStyle=T.line;x.lineWidth=4;x.beginPath();x.moveTo(lx,y0+34);x.lineTo(lx,y0+(A.length-1)*rowH+34);x.stroke();
+    A.forEach((m,i)=>{const y=y0+i*rowH,tn=m.bad?'bad':TN[m.lab]||'mute',col=TC[tn],cx=lx+32,cw=W-pad-cx;
+      x.textAlign='right';x.fillStyle=T.ink;x.font='600 26px '+MONO;x.fillText(o.dates?sd(m.t):'Day '+dn(m.t),pad+120,y+42);x.textAlign='left';
+      x.beginPath();x.arc(lx,y+34,11,0,7);if(m.fut){x.fillStyle=T.bg[0];x.fill();x.setLineDash([4,4]);x.strokeStyle=col;x.lineWidth=3;x.stroke();x.setLineDash([])}else{x.fillStyle=col;x.fill()}
+      rr(cx,y,cw,rowH-16,18);x.fillStyle=T.card;x.fill();x.strokeStyle=T.line;x.lineWidth=2;x.stroke();x.fillStyle=col;rr(cx,y,8,rowH-16,4);x.fill();
+      let bw=0;if(o.codes){x.font='600 21px '+MONO;bw=x.measureText(m.code).width+28;rr(cx+cw-bw-18,y+20,bw,40,12);x.fillStyle=col+'22';x.fill();x.strokeStyle=col;x.lineWidth=2;x.stroke();x.fillStyle=col;x.fillText(m.code,cx+cw-bw-4,y+47)}
+      x.fillStyle=T.ink;x.font='600 28px '+SANS;x.fillText(fit(m.title,cw-60-bw-30),cx+28,y+36);x.fillStyle=col;x.font='500 21px '+SANS;x.fillText(m.fut?'Upcoming':m.lab,cx+28,y+66)});
+  }
+  x.fillStyle=T.mute;x.font='500 22px '+SANS;x.fillText('🛡 No name or receipt number shown',pad,H-50);x.textAlign='right';x.fillText(fit((CONFIG.siteUrl||(location.protocol==='file:'?'GreenCard360':location.host+location.pathname)).replace(/^https?:\/\//,''),420),W-pad,H-50);x.textAlign='left'}
+function syncShare(){const o=S.shr,c=S.cases[S.sel];$('#od').checked=o.dates;$('#oc').checked=o.codes;$('#of').checked=o.form;$('#opd').checked=o.pd;{const pn=$('#pdn'),miss=o.pd&&c&&!caseInfo(c);if(pn){pn.style.display=miss?'block':'none';pn.textContent=miss?'Category, country and priority date are not saved for this case yet. Enter them in the Visa Bulletin card on the Overview tab, then reopen Share.':''}}$('#otg').value=o.tag;$('#osz').value=o.size;$('#osz').disabled=o.mode==='full';
+  document.querySelectorAll('#sm button').forEach(b=>b.classList.toggle('on',b.dataset.v===o.mode));document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.v===o.theme));
+  if(c)$('#srd').href='https://www.reddit.com/submit?title='+encodeURIComponent(`${o.form&&c.form?c.form+' ':''}timeline, day ${stats(c).age}`)}
+const shRedraw=()=>{const c=S.cases[S.sel];if(c)drawShare(c)};
+function openShare(){if(!S.cases[S.sel])return;syncShare();SHD.showModal();shRedraw()}
+const shChg=()=>{const o=S.shr;o.dates=$('#od').checked;o.codes=$('#oc').checked;o.form=$('#of').checked;o.pd=$('#opd').checked;o.tag=$('#otg').value;o.size=$('#osz').value;save();syncShare();shRedraw()};
+['#od','#oc','#of','#opd','#osz'].forEach(s=>$(s).onchange=shChg);$('#otg').oninput=shChg;$('#shx').onclick=()=>SHD.close();
+document.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{S.shr.mode=b.dataset.v;save();syncShare();shRedraw()});
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{S.shr.theme=b.dataset.v;save();syncShare();shRedraw()});
+const cvBlob=()=>new Promise(r=>$('#scv').toBlob(r,'image/png'));
+$('#sdl').onclick=async()=>{const b=await cvBlob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='uscis-timeline.png';a.click();toast('Image saved')};
+$('#scp').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':cvBlob()})]);toast('Image copied. Paste it into your post')}catch(e){toast('Copy is not supported here. Use Download.')}};
+$('#ssh').onclick=async()=>{try{const b=await cvBlob(),f=new File([b],'uscis-timeline.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:redditText(S.cases[S.sel])});else toast('Sharing is not supported here. Use Download.')}catch(e){}};
+$('#sct').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(redditText(S.cases[S.sel])).then(()=>toast('Post text copied'),()=>{});
+if(S.tab&&'otfda'.includes(S.tab))tab=S.tab;render();loadBulletin();
+</script>
+</body>
+</html>
