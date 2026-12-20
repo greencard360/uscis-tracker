@@ -443,7 +443,8 @@ function vbRes(v){
     res=`<div class="vbr"><div class="row"><div><div class="rl">Approval cutoff (Final Action Dates)</div><div class="rv">${fa.v}</div></div>${fa.chip}</div><div class="row"><div><div class="rl">Filing cutoff (Dates for Filing)</div><div class="rv">${df.v}</div></div>${df.chip}</div></div><p class="vbgap">${gap}</p>${VB.fc[v.cat+'|'+v.cty]?`<p class="vbhint" style="margin-top:8px">${esc(VB.fc[v.cat+'|'+v.cty])}</p>`:''}`}
   else res='<p class="vbhint">Choose your category and country of birth to compare your priority date with the latest cutoffs.</p>';
   return res}
-function vbCard(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]={cat:'',cty:'',pd:''}),stale=Math.floor((Date.now()-isoU(VB.asOf))/864e5);
+const VBDEF=()=>({cat:'EB1',cty:'IN',sub:'EB1C',pd:'2024-01-01'});
+function vbCard(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]=VBDEF()),stale=Math.floor((Date.now()-isoU(VB.asOf))/864e5);
   const opt=(arr,cur,ph)=>`<option value="">${ph}</option>`+arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
   return`<div class="panel sp vbcard"><div class="sh vbh"><div class="vbi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M9 15.2l2 2 4-4"/></svg></div><div class="vbt"><h3>Visa Bulletin</h3><div class="vbq">Is your priority date current?</div><div class="vbm"><b>${VB.month}</b><span class="chip ${VB.nextPublished?'wait':'info'}">${VB.nextPublished?VB.next+' is out':'Latest published'}</span></div></div></div>
   <div class="vbnote ${stale>35?'warn':''}"><div>${stale>35?`<b>This snapshot is ${stale} days old.</b> A newer bulletin has probably been published. Check the official bulletin before relying on these dates.`:`<b>${VB.next} bulletin:</b> ${VB.nextPublished?'published. Open the official bulletin for the new cutoffs.':'not confirmed as published in the sources checked on '+fmtI(VB.asOf)+'. It usually appears in the second half of the month.'}`}</div></div>
@@ -500,7 +501,7 @@ function fcCard(label,kind,s){
   <div class="fxbar" role="img" aria-label="Hold ${pc(s.p.h)}, advance ${pc(s.p.a)}, retrogress ${pc(s.p.r)}"><i class="h" style="width:${s.p.h*100}%"></i><i class="a" style="width:${s.p.a*100}%"></i><i class="r" style="width:${s.p.r*100}%"></i></div>
   <div class="fxleg"><span>Hold ${pc(s.p.h)}</span><span>Advance ${pc(s.p.a)}</span><span>Retrogress ${pc(s.p.r)}</span></div>
   ${s.cur?'':`<div class="fxrng">Plausible range: ${dv(s.d.r)} to ${dv(s.d.a)}</div>`}</div>`}
-function aiPan(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]={cat:'',cty:'',pd:''});
+function aiPan(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]=VBDEF());
   const opt=(arr,cur,ph)=>`<option value="">${ph}</option>`+arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
   const sel=v.cat&&v.cty,F=sel?fcScen('fad',v.cat,v.cty):null,D=sel?fcScen('dff',v.cat,v.cty):null;
   let you='';
