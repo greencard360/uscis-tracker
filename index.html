@@ -172,7 +172,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);c
 @media(max-width:760px){.shg{grid-template-columns:1fr}}@media(max-width:720px){.fxg{grid-template-columns:1fr}}
 @media(max-width:560px){.ftl li{grid-template-columns:1fr}.ftl li::before,.fdot{display:none}.fd{text-align:left;padding:0 0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.chnav{overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.chnav .chs{width:max-content}.chnav button{white-space:nowrap}
+.chnav{overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.chnav .chs{width:max-content}.chnav button{white-space:nowrap}@media(min-width:760px){.chnav{overflow:visible}.chnav .chs{width:auto;flex-wrap:wrap}}
 .hm{border-collapse:collapse;width:100%;font-size:11px}.hm th,.hm td{padding:6px 2px;text-align:center;white-space:nowrap}.hm th:first-child{text-align:left;padding-right:6px}.hm td.mute{color:var(--mute)}.hm tr.av td{font-weight:600}
 .cohr{display:grid;grid-template-columns:84px 1fr 124px;gap:8px;align-items:center;padding:4px 0;font-size:13px}.cohr>div{background:var(--sub);border-radius:6px;height:12px}.cohr i{display:block;height:100%;background:var(--ac);border-radius:6px}.cohr.me{font-weight:600}.cohr b{font-weight:500;text-align:right;font-size:12px}
 </style>
@@ -371,7 +371,7 @@ function chDraw0o(){const el=$('#chx');if(!el)return;if(!CH.tried){CH.tried=true
   [['chm','m',v=>v],['chr','r',v=>+v]].forEach(([a,k,f])=>el.querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>{chS[k]=f(b.dataset[a]);chDraw()}))}
 /* ===== MORE CHARTS 1-9: chV1..chV9, each returns [title, description, bodyHTML]. Delete any you do not want from CVN and the chV function. ===== */
 chS.v='0';chS.cm='c';
-const CVN=[['0','Overview'],['1','1 · My case'],['2','2 · Velocity'],['3','3 · Seasonality'],['4','4 · Cohorts'],['5','5 · Compare'],['6','6 · Filing window'],['7','7 · Backlog gap'],['8','8 · Retrogressions'],['9','9 · Backtest']],CVR={2:1,5:1,6:1,7:1,8:1},
+const CVN=[['0','Overview'],['1','My case'],['2','Velocity'],['3','Seasonality'],['4','Cohorts'],['5','Compare'],['6','Filing window'],['7','Backlog gap'],['8','Retrogressions'],['9','Backtest']],CVR={2:1,5:1,6:1,7:1,8:1},
 chY=ms=>1970+ms/YMS,chMo=ms=>ms/(YMS/12),chMine=()=>{const c=S.cases[S.sel],v=c&&S.vb&&S.vb[c.receipt];return v&&v.pd||'2024-01-01'},
 pth=(a,X,Y)=>{let d='',o=0;a.forEach((v,j)=>{if(v==null||v!==v){o=0;return}d+=(o?'L':'M')+X(j).toFixed(1)+' '+Y(v).toFixed(1);o=1});return d},
 chMv2=all=>all.map((r,j)=>{const p=all[j-1];return p&&p.f!=null&&r.f!=null&&!r.fc&&!p.fc?chMo(r.f-p.f):null}),
