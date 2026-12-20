@@ -44,6 +44,11 @@ def parse_history(html):
     if len(bad) > 3: raise ValueError(f"too many unreadable cutoffs: {bad[:4]}")
     return charts[0], (charts[1] if len(charts) > 1 else None)
 
+def from_mirror(entry):
+    f, d = entry
+    row = lambda t: {c: [t[c][y] for y in u.CTYS] for c in ("EB1", "EB2", "EB3")}
+    return {"f": row(f), **({"d": row(d)} if d else {})}
+
 def seed():
     """Start from what the repo already knows (data/visa-bulletin.json)."""
     months = {}
@@ -56,14 +61,15 @@ def seed():
     for h in d.get("history", []) + [d["current"]]: put(h["month"], h["fad"], h["dff"])
     return months
 
-def run(today=None, fetch=u.fetch, pause=0.8, start=START, out=OUT):
+def run(today=None, fetch=u.fetch, pause=0.8, start=START, out=OUT, mirror=None):
     today = today or datetime.date.today()
     data = {"months": {}, "skipped": {}}
     if out.exists():
         try: data = json.loads(out.read_text())
         except ValueError: pass
     months, skipped = data.get("months", {}), data.get("skipped", {})
-    before = json.dumps([months, skipped], sort_keys=True)
+    mir = set(data.get("mirror", []))
+    before = json.dumps([months, skipped, sorted(mir)], sort_keys=True)
     for k, v in seed().items(): months.setdefault(k, v)
     first = u.month_index(start)
     months = {k: v for k, v in months.items() if u.month_index(label_of(k)) >= first}
@@ -82,18 +88,26 @@ def run(today=None, fetch=u.fetch, pause=0.8, start=START, out=OUT):
         if not html:
             fails += 1
             if ok == 0 and fails >= 4:
-                sys.exit("Could not reach travel.state.gov (4 months in a row). Nothing written.")
+                print("travel.state.gov refused 4 downloads in a row (it blocks automated requests from cloud servers). Using the public-domain mirror instead."); break
             if i < last: skipped[key] = "page not found"
             continue
         ok += 1
         try: f, d = parse_history(html)
         except ValueError as e: skipped[key] = f"not parseable: {e}"; print(f"{label_of(key)}: {e}"); continue
-        months[key] = {"f": f, **({"d": d} if d else {})}; skipped.pop(key, None); added += 1
+        months[key] = {"f": f, **({"d": d} if d else {})}; skipped.pop(key, None); mir.discard(key); added += 1
+    need = [ym(i) for i in range(first, last + 1) if ym(i) not in months]
+    if need:  # months travel.state.gov would not give us: read the CC0 copy of the same bulletins
+        m = (mirror or u.load_mirror)()
+        for key in need:
+            if key in m: months[key] = from_mirror(m[key]); skipped.pop(key, None); mir.add(key); added += 1
+        if not m and ok == 0 and fails >= 4: sys.exit("Could not reach travel.state.gov or the public-domain mirror. Nothing written.")
+    mir &= set(months)
     for k in [k for k in skipped if k in months]: skipped.pop(k)
-    if out.exists() and before == json.dumps([months, skipped], sort_keys=True):
+    if out.exists() and before == json.dumps([months, skipped, sorted(mir)], sort_keys=True):
         print(f"History: {len(months)} months on file, nothing new."); return data
     data = {"source": "U.S. Department of State, monthly Visa Bulletin (travel.state.gov)", "countries": u.CTYS,
-            "updated": today.isoformat(), "months": dict(sorted(months.items())), "skipped": dict(sorted(skipped.items()))}
+            "updated": today.isoformat(), "months": dict(sorted(months.items())), "skipped": dict(sorted(skipped.items())),
+            "mirror": sorted(mir)}
     out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print(f"History: {len(months)} months on file, {added} added, {len(skipped)} unavailable.")
     return data

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Keeps data/visa-bulletin.json current. Run by .github/workflows/update-visa-bulletin.yml.
 
-Looks for the bulletin for the month after the one on file at travel.state.gov. If it is
-published, parses the employment-based Final Action and Dates for Filing charts, works out
+Looks for the bulletin for the month after the one on file at travel.state.gov. travel.state.gov
+sits behind Cloudflare and refuses downloads from cloud servers such as GitHub's, so when the page
+cannot be fetched the same bulletin is read from a public-domain (CC0) copy of the State
+Department's bulletins (see load_mirror). If it is published, parses the employment-based Final Action and Dates for Filing charts, works out
 how far each date moved, checks which chart USCIS chose, and rewrites the JSON that the
 AI forecast tab reads. Exits quietly (no change) when nothing new is published."""
-import json, re, sys, urllib.request, urllib.error, datetime
+import csv, io, json, re, sys, urllib.request, urllib.error, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -24,12 +26,37 @@ def bulletin_url(label):
     fy = y + 1 if MONTHS.index(m) >= 9 else y
     return f"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/{fy}/visa-bulletin-for-{m.lower()}-{y}.html"
 
+MIRROR = "https://raw.githubusercontent.com/armanckeser/visa-bulletin-data/main/data/"
+
 def fetch(url):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
             return r.read().decode("utf-8", "replace")
     except (urllib.error.URLError, TimeoutError, OSError):
         return None
+
+def load_mirror():
+    """{'YYYY-MM': (final_action, dates_for_filing or None)} for EB-1/2/3, read from a CC0 copy of the
+    State Department bulletins that GitHub's servers can reach. Months with missing cells are left out."""
+    text = fetch(MIRROR + "visa_bulletin.csv")
+    if not text: return {}
+    raw = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r["kind"] != "employment" or r["category"] not in ("EB1", "EB2", "EB3") or r["country"] not in CTYS: continue
+        ch = {"final_action": "f", "dates_for_filing": "d"}.get(r["chart"])
+        if not ch: continue
+        v = "C" if r["status"] == "current" else None if r["status"] == "unavailable" else (r["date"] or None)
+        raw.setdefault(r["bulletin"], {"f": {}, "d": {}})[ch].setdefault(r["category"], {})[r["country"]] = v
+    def full(t):
+        ok = all(len(t.get(c, {})) == len(CTYS) for c in ("EB1", "EB2", "EB3"))
+        return {c: {y: t[c][y] for y in CTYS} for c in ("EB1", "EB2", "EB3")} if ok else None
+    return {k: (full(d["f"]), full(d["d"])) for k, d in raw.items() if full(d["f"])}
+
+def mirror_uscis(key):
+    """Which chart USCIS chose for employment-based filing that month, from the same copy."""
+    try: v = json.loads(fetch(MIRROR + "uscis_chart.json") or "{}").get(key, {}).get("employment")
+    except ValueError: v = None
+    return {"final_action": "Final Action Dates", "dates_for_filing": "Dates for Filing"}.get(v)
 
 class Tables(HTMLParser):
     def __init__(self):
@@ -102,16 +129,24 @@ def apply_bulletin(data, label, fad, dff, warn, published, uscis_chart, today):
 
 def run(today=None):
     today = today or datetime.date.today().isoformat()
-    data = json.loads(DATA.read_text()); changed = False
+    data = json.loads(DATA.read_text()); changed = False; mirror = None
     for _ in range(3):  # catch up if a month was missed
         label = month_label(month_index(data["current"]["month"]) + 1)
-        html = fetch(bulletin_url(label))
-        if not html: break
-        try: fad, dff, warn, pub = parse_bulletin(html)
-        except ValueError as e:
-            print(f"{label}: page found but not parseable ({e}). Leaving data unchanged."); break
-        data = apply_bulletin(data, label, fad, dff, warn, pub, parse_uscis(fetch(USCIS_URL), label), today)
-        print(f"Updated to {label}"); changed = True
+        html = fetch(bulletin_url(label)); source = "travel.state.gov"
+        if html:
+            try: fad, dff, warn, pub = parse_bulletin(html)
+            except ValueError as e:
+                print(f"{label}: page found but not parseable ({e}). Leaving data unchanged."); break
+            uscis = parse_uscis(fetch(USCIS_URL), label)
+        else:  # blocked or not published: try the public-domain copy of the same bulletins
+            if mirror is None: mirror = load_mirror()
+            key = f"{label.split()[1]}-{MONTHS.index(label.split()[0]) + 1:02d}"
+            got = mirror.get(key)
+            if not got or not got[1]: break
+            fad, dff = got; warn = data["current"].get("warn", True); pub = None; source = "public-domain mirror"
+            uscis = parse_uscis(fetch(USCIS_URL), label) or mirror_uscis(key)
+        data = apply_bulletin(data, label, fad, dff, warn, pub, uscis, today)
+        print(f"Updated to {label} (from {source})"); changed = True
     if changed: DATA.write_text(json.dumps(data, indent=1) + "\n")
     else: print("No new bulletin yet.")
 
