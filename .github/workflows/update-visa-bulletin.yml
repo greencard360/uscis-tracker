@@ -2,20 +2,33 @@ name: Update visa bulletin data
 on:
   schedule:
     - cron: "23 */6 * * *"
+  push:
+    paths:
+      - "scripts/build_history.py"
+      - ".github/workflows/update-visa-bulletin.yml"
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: bulletin-data
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python scripts/update_bulletin.py
+      - name: Current bulletin and forecast data
+        run: python scripts/update_bulletin.py
+      - name: Chart history (backfills on first run, then adds each new month)
+        continue-on-error: true
+        working-directory: scripts
+        run: python build_history.py
       - name: Commit if the data changed
         run: |
           git config user.name "bulletin-bot"
           git config user.email "bulletin-bot@users.noreply.github.com"
-          git add data/visa-bulletin.json
+          git add data/visa-bulletin.json data/visa-history.json
           git diff --cached --quiet || (git commit -m "Update visa bulletin data" && git push)
