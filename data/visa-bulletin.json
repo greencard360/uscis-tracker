@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "current": {
+  "month": "December 2026",
+  "asOf": "2026-12-19",
+  "published": "November 13, 2026",
+  "fad": {
+   "EB1": {
+    "ROW": "C",
+    "CN": "2023-08-01",
+    "IN": "2023-02-01",
+    "MX": "C",
+    "PH": "C"
+   },
+   "EB2": {
+    "ROW": "2025-04-01",
+    "CN": "2021-10-01",
+    "IN": "2013-11-01",
+    "MX": "2025-04-01",
+    "PH": "2025-04-01"
+   },
+   "EB3": {
+    "ROW": "2024-06-15",
+    "CN": "2022-01-22",
+    "IN": "2014-01-22",
+    "MX": "2024-06-15",
+    "PH": "2023-08-15"
+   }
+  },
+  "dff": {
+   "EB1": {
+    "ROW": "C",
+    "CN": "2024-07-01",
+    "IN": "2024-07-01",
+    "MX": "C",
+    "PH": "C"
+   },
+   "EB2": {
+    "ROW": "2026-03-15",
+    "CN": "2023-01-01",
+    "IN": "2015-01-15",
+    "MX": "2026-03-15",
+    "PH": "2026-03-15"
+   },
+   "EB3": {
+    "ROW": "2024-08-01",
+    "CN": "2024-04-01",
+    "IN": "2015-01-15",
+    "MX": "2024-08-01",
+    "PH": "2024-01-01"
+   }
+  },
+  "uscisChart": "Dates for Filing",
+  "uscisNote": "USCIS directed employment-based adjustment filers to the Dates for Filing chart for December 2026. Its January choice was not posted when this snapshot was made.",
+  "warn": true
+ },
+ "moves": {
+  "EB1|ROW": [
+   0,
+   0
+  ],
+  "EB1|CN": [
+   0,
+   0
+  ],
+  "EB1|IN": [
+   0,
+   0
+  ],
+  "EB1|MX": [
+   0,
+   0
+  ],
+  "EB1|PH": [
+   0,
+   0
+  ],
+  "EB2|ROW": [
+   3,
+   0
+  ],
+  "EB2|CN": [
+   0,
+   0
+  ],
+  "EB2|IN": [
+   0,
+   0
+  ],
+  "EB2|MX": [
+   3,
+   0
+  ],
+  "EB2|PH": [
+   3,
+   0
+  ],
+  "EB3|ROW": [
+   1,
+   0
+  ],
+  "EB3|CN": [
+   0,
+   0
+  ],
+  "EB3|IN": [
+   0,
+   0
+  ],
+  "EB3|MX": [
+   1,
+   0
+  ],
+  "EB3|PH": [
+   0,
+   0
+  ]
+ },
+ "history": []
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fd8"/><stop offset="1" stop-color="#b9c3f3"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c75c"/><stop offset=".55" stop-color="#d9a13a"/><stop offset="1" stop-color="#b9792a"/></linearGradient>
+<linearGradient id="verd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6f62"/><stop offset=".5" stop-color="#5fa58f"/><stop offset="1" stop-color="#2f6f62"/></linearGradient>
+</defs>
+<rect width="1000" height="1000" fill="url(#sky)"/>
+<!-- torch handle -->
+<path d="M452 560h96l24 300H428z" fill="url(#verd)"/><rect x="408" y="850" width="184" height="46" rx="20" fill="#2a6256"/><rect x="440" y="892" width="120" height="40" rx="16" fill="url(#verd)"/>
+<path d="M438 690h124v30H438zM432 770h136v28H432z" fill="#2a6256"/>
+<!-- balcony -->
+<path d="M330 470h340l-46 100H376z" fill="url(#verd)"/>
+<rect x="318" y="438" width="364" height="40" rx="14" fill="#2a6256"/>
+<g fill="#2a6256"><rect x="352" y="400" width="14" height="42" rx="5"/><rect x="408" y="400" width="14" height="42" rx="5"/><rect x="464" y="400" width="14" height="42" rx="5"/><rect x="520" y="400" width="14" height="42" rx="5"/><rect x="576" y="400" width="14" height="42" rx="5"/><rect x="632" y="400" width="14" height="42" rx="5"/></g>
+<!-- flame -->
+<path d="M500 90c60 70 150 120 150 210 0 70-52 120-110 120h-80c-60 0-90-50-90-100 0-60 40-90 70-140 10 30 30 50 50 60-6-60 0-110 10-150z" fill="url(#gold)"/>
+<path d="M455 205c-20 40-50 70-50 115 0 40 24 70 60 70-20-30-14-64 4-96 12-22 -2-60-14-89z" fill="#fff" opacity=".28"/>
+<!-- sparks -->
+<g fill="#fff"><path d="M770 250l12 30 30 12-30 12-12 30-12-30-30-12 30-12z"/><path d="M230 330l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M810 430l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
+</svg>
