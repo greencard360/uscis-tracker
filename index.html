@@ -136,6 +136,13 @@ tr.fxon td{background:color-mix(in srgb,var(--ac) 8%,transparent)}tr.fxcat td{fo
 .evj{margin:0 18px 14px;padding:12px;background:var(--sub);border-radius:8px;font:12px/1.5 var(--mono);overflow:auto;max-height:240px}.btn:disabled{opacity:.4;cursor:default}
 @media(max-width:860px){.evg{grid-template-columns:1fr}.evg>div+div{border-left:0}}
 .sampbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--ac) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}
+/* visa bulletin card: the headline feature of the side panel */
+.sp.vbcard{border-top:3px solid var(--ac);box-shadow:0 1px 3px #0000000d,0 8px 24px -12px color-mix(in srgb,var(--ac) 35%,transparent)}
+.sp .vbh{align-items:center;gap:12px;padding:16px 18px;background:color-mix(in srgb,var(--ac) 6%,var(--panel));border-bottom:1px solid var(--line)}
+.vbi{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--ac);color:var(--ink-on)}
+.vbt{flex:1;min-width:0}.sp .vbh .vbt h3{margin:0;font-size:18px;font-weight:650;letter-spacing:-.3px;line-height:1.2}
+.vbq{font-size:13px;color:var(--mute);margin-top:2px}.vbm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:8px;font-size:13px}.vbm b{font-weight:600}
+.vbf{grid-template-columns:1fr}
 /* onboarding, dialogs, misc */
 .onb{max-width:560px;margin:10vh auto 0}.onb h1{font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-1px}.onb p{color:var(--mute);font-size:16px}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;width:min(620px,94vw);box-shadow:0 24px 60px -20px #0006}dialog::backdrop{background:#0008}
@@ -379,7 +386,7 @@ function vbRes(v){
   return res}
 function vbCard(c){S.vb=S.vb||{};const v=S.vb[c.receipt]||(S.vb[c.receipt]={cat:'',cty:'',pd:''}),stale=Math.floor((Date.now()-isoU(VB.asOf))/864e5);
   const opt=(arr,cur,ph)=>`<option value="">${ph}</option>`+arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
-  return`<div class="panel sp"><div class="sh"><div><div class="eyebrow">Visa Bulletin</div><h3>${VB.month} bulletin</h3></div><span class="chip ${VB.nextPublished?'wait':'info'}">${VB.nextPublished?VB.next+' is out':'Latest published'}</span></div>
+  return`<div class="panel sp vbcard"><div class="sh vbh"><div class="vbi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M9 15.2l2 2 4-4"/></svg></div><div class="vbt"><h3>Visa Bulletin</h3><div class="vbq">Is your priority date current?</div><div class="vbm"><b>${VB.month}</b><span class="chip ${VB.nextPublished?'wait':'info'}">${VB.nextPublished?VB.next+' is out':'Latest published'}</span></div></div></div>
   <div class="vbnote ${stale>35?'warn':''}"><div>${stale>35?`<b>This snapshot is ${stale} days old.</b> A newer bulletin has probably been published. Check the official bulletin before relying on these dates.`:`<b>${VB.next} bulletin:</b> ${VB.nextPublished?'published. Open the official bulletin for the new cutoffs.':'not confirmed as published in the sources checked on '+fmtI(VB.asOf)+'. It usually appears in the second half of the month.'}`}</div></div>
   <div class="sb"><div class="vbf"><div><label for="vbc">Category</label><select id="vbc">${opt(CATS,v.cat,'Select…')}</select></div><div><label for="vbt">Country of birth</label><select id="vbt">${opt(CTYS,v.cty,'Select…')}</select></div>${subSel('vbs',v,true)}<div class="full"><label for="vbd">Your priority date (on your I-797 approval notice)</label><input type="date" id="vbd" class="pii" min="1950-01-01" max="2100-12-31" value="${esc(v.pd)}"><div class="vberr" id="vbe" role="alert"></div></div></div><div id="vbres">${vbRes(v)}</div>
   <ul class="vbw">${VB.watch.map(w=>`<li>${w}</li>`).join('')}<li><b>Which chart USCIS uses:</b> ${esc(VB.uscisNote)}</li></ul>
