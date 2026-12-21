@@ -1,0 +1,25 @@
+name: Update I-485 inventory
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bulletin-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/update_inventory.py
+      - name: Commit if the data changed
+        run: |
+          git config user.name "bulletin-bot"
+          git config user.email "bulletin-bot@users.noreply.github.com"
+          git add data/inventory.json
+          git diff --cached --quiet || (git commit -m "Update I-485 inventory" && git push)
