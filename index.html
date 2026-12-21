@@ -98,7 +98,7 @@ background:color-mix(in srgb,var(--c,var(--cc,var(--mute))) 11%,transparent);col
 .main-nav{width:auto;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0;flex:1;min-width:0}
 .main-nav::-webkit-scrollbar{display:none}
 .main-nav button{padding:9px 15px;display:flex;align-items:center;gap:7px;font-size:13px}
-.main-nav button.on{color:var(--ac);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent),0 1px 2px #0001}
+.main-nav{overflow-x:auto}.main-nav button{flex:none;white-space:nowrap}.main-nav button.on{color:var(--ac);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent),0 1px 2px #0001}
 .navico{font-size:15px;line-height:1;opacity:.8}
 .more-views{display:flex;align-items:center;gap:7px;flex:none;color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
 .more-views select{max-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 28px 9px 10px;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer}
@@ -422,7 +422,7 @@ function narrative(c,st){const l=c.events[c.events.length-1],m=S.labels[l.code]|
 function renderRail(){const ids=Object.keys(S.cases),pdi=`<div class="ci pdi ${S.pdt&&!S.cases[S.sel]?'on':''}"><button class="pdopen" id="pdopen"><span class="pip k-x"></span><span class="ct"><b>Priority date tracker</b><small>No case needed</small></span></button><button class="pdsw" id="pdsw" role="switch" aria-checked="${!!S.pdt}" aria-label="Priority date tracker"></button></div>`;
   $('#list').innerHTML=pdi+(ids.length?ids.map(id=>{const c=S.cases[id],l=c.events[c.events.length-1],n=(c.newKeys||[]).length;return`<button class="ci ${id===S.sel?'on':''}" data-id="${esc(id)}"><span class="pip k-${kind(l.code)||'x'}"></span><span class="ct"><b class="pii">${esc(id)}</b><small>${esc(c.form||'Case')} · ${days(Date.now()-l.t)}d since last event</small></span>${n?`<span class="bdg">${n}</span>`:''}</button>`}).join(''):'<p class="rm">No cases yet.</p>');
   $('#pdopen').onclick=pdOn;$('#pdsw').onclick=()=>S.pdt?pdOff():pdOn();
-  document.querySelectorAll('button.ci').forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;pick=null;save();render()})}
+  document.querySelectorAll('button.ci').forEach(b=>b.onclick=()=>{if(!S.cases[S.sel])tab=S.tab='o';S.sel=b.dataset.id;pick=null;save();render()})}
 function lanes(c){const ev=c.events,n=ev.length,t0=ev[0].t,T=Math.max(1,Math.max(Date.now(),ev[n-1].t)-t0),nw=new Set(c.newKeys||[]),lastL=laneOf(ev[n-1].code),dm=docMarks(c);
   const used=LANES.filter(l=>l==='Receipt'||l==='Decision'||ev.some(e=>laneOf(e.code)===l)||dm.some(x=>x.lane===l));let h='';
   used.forEach(l=>{let prev=-1,mk='';ev.forEach((e,i)=>{if(laneOf(e.code)!==l)return;const f=(e.t-t0)/T,lo=prev>=0&&f-prev<.09;prev=f;
@@ -444,7 +444,7 @@ function fullTL(c,raw){
   const up=docMarks(c).find(x=>x.type==='Record updated');if(up)it.push({t:up.t,title:'Case record updated',lab:'Update',code:'UPDATED',desc:'The case record was updated after the latest event, with no new event code. USCIS does not say what changed or why.',meta:'Source: updatedAtTimestamp field'});
   const ap=getAppt(c);if(ap)it.push({t:ap.t,title:apLab(c)+' appointment',lab:'Upcoming',code:ap.t>Date.now()?'UPCOMING':'PAST',fut:ap.t>Date.now(),desc:`A ${apKind(c)==='bio'?'fingerprint (biometrics)':'interview'} appointment is set for ${fmt(ap.t)}. ${(S.apk||{})[c.receipt]?'You marked this type yourself.':'USCIS data does not state the type, so this is a best guess; you can change it on the appointment banner.'} Confirm on your notice.`,meta:'Source: '+ap.p});
   it.sort((a,b)=>b.t-a.t);if(raw)return{it,TN,CV};
-  return`<div class="panel p-f"><div class="ph"><h2>Full timeline</h2><span class="meta">${it.length} entries, newest first</span><button class="btn sm pri" id="fexp">Export as image</button></div><div class="pb"><ol class="ftl">${it.map(x=>{const tn=x.bad?'bad':TN[x.lab]||'mute';return`<li class="${x.fut?'fut':''}" style="--cc:var(${CV[tn]})"><div class="fd"><b>${x.utc?fmtU(x.t):fmt(x.t,false)}</b><span>${x.utc?'UTC':tm(x.t)}</span></div><i class="fdot"></i><div class="fcard"><div class="fh"><b>${esc(x.title)}</b><span class="fb">${esc(x.code)}</span></div><span class="chip2">${esc(x.fut?'Upcoming':x.lab)}</span><p>${esc(x.desc)}</p><small class="pii">${esc(x.meta)}</small></div></li>`}).join('')}</ol></div></div>`}
+  return`<div class="panel p-f"><div class="ph"><h2>Timeline</h2><span class="meta">${it.length} entries, newest first</span><button class="btn sm pri" id="fexp">Export as image</button></div><div class="pb"><ol class="ftl">${it.map(x=>{const tn=x.bad?'bad':TN[x.lab]||'mute';return`<li class="${x.fut?'fut':''}" style="--cc:var(${CV[tn]})"><div class="fd"><b>${x.utc?fmtU(x.t):fmt(x.t,false)}</b><span>${x.utc?'UTC':tm(x.t)}</span></div><i class="fdot"></i><div class="fcard"><div class="fh"><b>${esc(x.title)}</b><span class="fb">${esc(x.code)}</span></div><span class="chip2">${esc(x.fut?'Upcoming':x.lab)}</span><p>${esc(x.desc)}</p><small class="pii">${esc(x.meta)}</small></div></li>`}).join('')}</ol></div></div>`}
 function pipe(c,intEv,hasInt){const ev=c.events,ks=l=>l==='Filed'?(filedT(c)?[{t:filedT(c)}]:[]):ev.filter(e=>laneOf(e.code)===l),bioAp=!!getAppt(c)&&apKind(c)==='bio',found=l=>l==='Interview'?!!hasInt:l==='Biometrics'?(ks(l).length>0||bioAp):ks(l).length>0;
   const shown=[['Filed','Filed'],['Receipt','Receipt'],['Biometrics','Fingerprints'],['Evidence','Evidence'],['Interview','Interview'],['Decision','Decision']].filter(([l])=>l!=='Evidence'||found(l));
   let cur=-1;shown.forEach(([l],i)=>{if(found(l))cur=i});
@@ -641,14 +641,14 @@ function renderMain(){const c=S.cases[S.sel],m=$('#main');
     <div class="tabs main-nav" role="tablist" aria-label="Primary sections">
       <button role="tab" data-k="o" class="${tab==='o'?'on':''}"><span class="navico">⌂</span>Overview</button>
       <button role="tab" data-k="t" class="${tab==='t'?'on':''}"><span class="navico">◷</span>Activity</button>
+      <button role="tab" data-k="f" class="${tab==='f'?'on':''}"><span class="navico">☰</span>Timeline</button>
       <button role="tab" data-k="x" class="${tab==='x'?'on':''}"><span class="navico">✧</span>Insights</button>
       <button role="tab" data-k="y" class="${tab==='y'?'on':''}"><span class="navico">♧</span>Family</button>
       <button role="tab" data-k="a" class="${tab==='a'?'on':''}"><span class="navico">◴</span>Forecast</button>
       <button role="tab" data-k="c" class="${tab==='c'?'on':''}"><span class="navico">▥</span>Charts</button>
     </div>
     <label class="more-views"><span>More views</span><select id="moreView" aria-label="More case views">
-      <option value="" ${['o','t','x','y','a','c'].includes(tab)?'selected':''}>More views…</option>
-      <option value="f" ${tab==='f'?'selected':''}>All events</option>
+      <option value="" ${['o','t','f','x','y','a','c'].includes(tab)?'selected':''}>More views…</option>
       <option value="d" ${tab==='d'?'selected':''}>Documents &amp; data</option>
     </select></label>
   </div>
@@ -666,7 +666,7 @@ function renderMain(){const c=S.cases[S.sel],m=$('#main');
   const apf=()=>{const q=$('#flt').value.toLowerCase();flt=$('#flt').value;document.querySelectorAll('tr[data-i]').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};$('#flt').oninput=apf;apf();
   aiBind(c);
   chDraw();m.dataset.tab=tab;
-  const syncNav=()=>{document.querySelectorAll('.main-nav button').forEach(b=>{const on=b.dataset.k===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});const mv=$('#moreView');if(mv)mv.value=['o','t','x','y','a','c'].includes(tab)?'':tab};
+  const syncNav=()=>{document.querySelectorAll('.main-nav button').forEach(b=>{const on=b.dataset.k===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});const mv=$('#moreView');if(mv)mv.value=['o','t','f','x','y','a','c'].includes(tab)?'':tab};
   document.querySelectorAll('.main-nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;m.dataset.tab=tab;syncNav();window.scrollTo({top:0,behavior:'smooth'})});
   if($('#moreView'))$('#moreView').onchange=e=>{if(!e.target.value)return;tab=e.target.value;m.dataset.tab=tab;syncNav();window.scrollTo({top:0,behavior:'smooth'})};
   syncNav();
