@@ -1,4 +1,4 @@
-/* Sidebar dashboards: Bulletin Signals, Backlog Radar, Queue Map. */
+/* Sidebar dashboards: Bulletin Signals, Backlog Radar, I-485 Tracker, I-765 Tracker, What If. */
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
 let H=null,Q=null,O=null,view=null,chart='f',rc=null,alt=null;
@@ -12,7 +12,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.wg{display:grid;gap:10px;g
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
 const nav=document.createElement('div');nav.id='dnav';
-nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 Office Insights'],['map','🗺️ Queue Map'],['sea','🍂 Season Patterns'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
+nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 I-485 Tracker'],['ead','💼 I-765 Tracker'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
@@ -59,7 +59,7 @@ function whatif(me){if(!H)return card('What If','Visa Bulletin history has not l
     <p class="fine">Cutoffs are for the ${b} bulletin. This month USCIS uses the ${esc(VB.uscisChart)} chart. Passing a cutoff does not mean you are eligible. Changing category or keeping a priority date has legal conditions, so ask an immigration attorney.</p>`)}
 const kv=(k,v)=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`;
 const YC=['#4c6ef5','#e8590c','#2b9a66','#9c36b5','#868e96'];
-function compareYears(){if(!O)return card('Office Insights','Office data has not loaded.');
+function compareYears(){if(!O)return card('I-485 Tracker','Office data has not loaded.');
   const qs=Object.keys(O.quarters).sort(),all=[...new Set(qs.map(k=>k.slice(0,6)))],code=O.quarters[qs.at(-1)][S.office]?S.office:'TOT',cat=S.ocat??1,c=cat*4;
   let ys=(S.oyears||[]).filter(y=>all.includes(y)).sort();if(!ys.length)ys=all.slice(-2);
   const color=y=>YC[all.indexOf(y)%YC.length],cats=['Family','Employment','Humanitarian','Other','Total'],N=['Received','Approved','Denied','Pending'];
@@ -112,7 +112,7 @@ function snapshot(){const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.q
     <div class="ot-a"><small>SHORT ANSWER</small><p><b>${f(at(q,19))}</b> I-485s were pending at the end of ${q}. In that quarter, <b>${f(at(q,17))}</b> were approved and <b>${f(at(q,18))}</b> denied.${rank?` By pending cases, this office ranks <b>${rank} of ${ranked.length}</b> (1 has the most).`:''}</p></div><div class="qk">${tags.map(t=>qcBadge(...t)).join('')}</div></div></div>
    <div class="ot-g">${tiles}</div><div class="ot-g">${versus('Approved share of decisions, 12 months',me.share,us.share,pc,100,'Not your chance of approval.')}${versus('Months to clear at the past year’s pace',me.months,us.months,mo,Math.max(me.months||0,us.months||0,1),'Our estimate, not a USCIS processing time.')}</div>`
    +card('Approved and denied by quarter',`<div class="qk">${qcBadge('ok','●','Approved')}${qcBadge('up','●','Denied')}</div>${chart}`)+card(`By category, ${q}`,table('Category',cats))+card('Quarter by quarter',table('Quarter',hist)+'<p class="fine">Pending: ▲ rose and ▼ fell compared with the previous loaded quarter.</p>')+card('By fiscal year (October to September)',table('Fiscal year',fy)+'<p class="fine">Pending is the count at the end of the last loaded quarter; do not add it up. n/a means withheld by USCIS or not available. Source: USCIS I-485 quarterly reports.</p>')}
-function office(){if(!O)return card('Office Insights','Office data has not loaded.');const v=S.oview||'snap';
+function office(){if(!O)return card('I-485 Tracker','Office data has not loaded.');const v=S.oview||'snap';
   return `<p>${[['snap','Snapshot'],['years','Compare years']].map(([k,l])=>`<button class="btn sm ${k===v?'pri':''}" data-v="${k}">${l}</button>`).join(' ')}</p>`+(v==='years'?compareYears():snapshot())}
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   if(!H||!INV||!q)return card('Backlog Radar','Needs bulletin history, inventory data and quarterly data. One of them has not loaded.');
@@ -133,7 +133,8 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
   return card(`Queue Map: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,grid('48px repeat(12,minmax(46px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+cells)+`<p class="fine">Pending I-485s by priority date month, as of ${esc(INV.asOf)}. Outlined: your month. ⚑ Final Action cutoff. 📄 Dates for Filing cutoff. · count withheld by USCIS.</p>`)}
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
-  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,off:office,sea:season,what:whatif}[view](me)}
+  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,off:office,ead:window.i765View||(()=>card('I-765 Tracker','i765.js has not loaded. Check that it is next to index.html.')),what:whatif}[view](me)}
+window.redrawDash=draw;
 dash.onclick=e=>{const z=e.target.closest('[data-wk],[data-ws],[data-wr]');if(z){const{wk,wv,ws,wr}=z.dataset;
   if(wk)alt[wk]=wv;else if(wr)alt=null;else if(alt.pd){const d=new Date(alt.pd+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+ +ws);alt.pd=d.toISOString().slice(0,10)}draw();return}
 const w=e.target.dataset.v;if(w){S.oview=w;save();draw();return}
