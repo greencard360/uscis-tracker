@@ -7,7 +7,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#dash{grid-column:2/-1;min-
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
 const nav=document.createElement('div');nav.id='dnav';
-nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 Office Insights'],['map','🗺️ Queue Map'],['dist','📏 Distance to Cutoff'],['sea','🍂 Season Patterns'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
+nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 Office Insights'],['map','🗺️ Queue Map'],['sea','🍂 Season Patterns'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
@@ -27,14 +27,6 @@ function signals(me){if(!H)return card('Bulletin Signals','Visa Bulletin history
   return `<p><button class="btn sm ${chart==='f'?'pri':''}" data-c="f">Final Action</button> <button class="btn sm ${chart==='d'?'pri':''}" data-c="d">Dates for Filing</button></p>`+card(`This month: ${b} compared with ${a}`,top)+card(`Monthly movement: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,heat+'<p class="fine">▲ advanced, ▼ moved back, ■ no change. Past movement does not predict the next bulletin.</p>')}
 const toggle=()=>`<p><button class="btn sm ${chart==='f'?'pri':''}" data-c="f">Final Action</button> <button class="btn sm ${chart==='d'?'pri':''}" data-c="d">Dates for Filing</button></p>`;
 const who=x=>`${x.cat.replace('EB','EB-')}, ${CSHORT[x.cty]}`;
-// months still to go; 0 once passed; null when there is no usable cutoff
-function gap(x,m){const v=cut(m,chart,x.cat,x.cty);if(v==='C'||(/^\d{4}-/.test(v)&&x.pd<v))return 0;return /^\d{4}-/.test(v)?Math.max(.1,(Date.parse(x.pd)-Date.parse(v))/864e5/30.4):null}
-function distance(me){if(!H||!me.pd)return card('Distance to Cutoff','Needs bulletin history and your priority date.');
-  const list=months().slice(-24).map(m=>[m,gap(me,m)]),now=list.at(-1)[1],then=list.at(-13)?.[1];
-  const max=Math.max(1,...list.map(x=>x[1]||0)),m1=n=>n.toFixed(1);
-  const head=now===null?'No cutoff listed this month':now===0?'✓ Your date has passed the cutoff':m1(now)+' months of priority dates to go';
-  const trend=now===null||then==null?'':Math.abs(then-now)<.5?qcBadge('flat','■','About the same as a year ago'):now<then?qcBadge('ok','▼',m1(then-now)+' months closer than a year ago'):qcBadge('up','▲',m1(now-then)+' months farther than a year ago');
-  return toggle()+card('Distance to Cutoff',`<div class="qn">${head}</div><p>${trend}</p>${list.map(([m,g])=>`<div class="qr"><span>${m}</span><i><u class="${g===0?'ok':'me'}" style="width:${g===0?100:(g||0)/max*100}%"></u></i><b>${g===null?'n/a':g===0?'✓':m1(g)}</b></div>`).join('')}<p class="fine">Green ✓ means your date was past that month’s cutoff. The gap is measured in priority dates, not in waiting time.</p>`)}
 function season(me){if(!H)return card('Season Patterns','Visa Bulletin history has not loaded.');
   const ms=months(),r=Array.from({length:12},()=>({a:0,s:0,b:0}));
   for(let i=1;i<ms.length;i++){const d=move(cut(ms[i-1],chart,me.cat,me.cty),cut(ms[i],chart,me.cat,me.cty),ms[i-1],ms[i]),x=r[+ms[i].slice(5)-1];x[d>0?'a':d<0?'b':'s']++}
@@ -50,19 +42,26 @@ function whatif(me){if(!H)return card('What If','Visa Bulletin history has not l
   const sel=(k,list,label)=>`<select data-w="${k}" aria-label="${k}">${list.map(v=>`<option value="${v}" ${alt[k]===v?'selected':''}>${label(v)}</option>`).join('')}</select>`;
   return card('What If',`<p>Compare with: ${sel('cat',K,v=>v.replace('EB','EB-'))} ${sel('cty',C,v=>CSHORT[v])} <input type="date" data-w="pd" aria-label="priority date" value="${alt.pd||''}"></p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${col('Current details',me)}${col('What if',alt)}</div><p class="fine">Nothing here changes your saved details. Cutoffs are for ${b}. Changing category or keeping a priority date has legal conditions, so check with an immigration attorney.</p>`)}
 const kv=(k,v)=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`;
+const YC=['#4c6ef5','#e8590c','#2b9a66','#9c36b5','#868e96'];
 function office(){if(!O)return card('Office Insights','Office data has not loaded.');
-  const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.quarters[q][S.office]?S.office:'TOT',cat=S.ocat??1,c=cat*4;
-  const cats=['Family','Employment','Humanitarian','Other','Total'];
-  const get=(k,o=code)=>{const v=O.quarters[k][o];return v?v.slice(c,c+4):[null,null,null,null]};
-  const f=n=>n==null?'n/a':nf(n),share=([,a,d])=>a==null||d==null||!(a+d)?'n/a':(d/(a+d)*100).toFixed(1)+'%';
-  const [r,a,d,p]=get(q),done=a==null||d==null?null:a+d;
-  const flow=r==null||done==null?'':r>done?qcBadge('up','▲',nf(r-done)+' more received than decided'):qcBadge('ok','▼',nf(done-r)+' more decided than received');
-  const opts=Object.keys(O.quarters[q]).sort((x,y)=>x==='TOT'?-1:y==='TOT'?1:O.names[x].localeCompare(O.names[y])).map(k=>`<option value="${k}" ${k===code?'selected':''}>${esc(O.names[k])}${k==='TOT'?'':' ('+k+')'}</option>`).join('');
-  const bars=(i,t)=>{const max=Math.max(1,...qs.map(k=>get(k)[i]||0));return qs.map(k=>{const n=get(k)[i];return`<div class="qr"><span>${k}</span><i><u class="${t}" style="width:${(n||0)/max*100}%"></u></i><b>${f(n)}</b></div>`}).join('')};
-  const tiles=[['📥 Received',r],['✓ Approved',a],['✕ Denied',d],['⏳ Pending',p]].map(([l,n])=>`<div class="qt"><small>${l}</small><div class="qn">${f(n)}</div></div>`).join('');
-  return `<p><label>Office <select data-o="office">${opts}</select></label> ${cats.map((x,i)=>`<button class="btn sm ${i===cat?'pri':''}" data-cat="${i}">${x}</button>`).join(' ')}</p>`
-   +card(`${esc(O.names[code])}: ${cats[cat]}, ${q}`,`<p>${flow}</p><div class="qg">${tiles}</div><p class="meta">Denials as a share of decisions: <b>${share(get(q))}</b> (all offices ${share(get(q,'TOT'))})</p>`)
-   +card('Pending at quarter end',bars(3,'me'))+card('Approved',bars(1,'ok'))+card('Denied',bars(2,'up')+`<p class="fine">Only loaded quarters are shown, so there may be gaps between them. n/a means withheld by USCIS or not reported. These are broad categories, not EB-1, EB-2 or EB-3. A denial share is not your chance of denial.</p>`)}
+  const qs=Object.keys(O.quarters).sort(),all=[...new Set(qs.map(k=>k.slice(0,6)))],code=O.quarters[qs.at(-1)][S.office]?S.office:'TOT',cat=S.ocat??1,c=cat*4;
+  let ys=(S.oyears||[]).filter(y=>all.includes(y)).sort();if(!ys.length)ys=all.slice(-2);
+  const color=y=>YC[all.indexOf(y)%YC.length],cats=['Family','Employment','Humanitarian','Other','Total'],N=['Received','Approved','Denied','Pending'];
+  const val=(k,i,o=code)=>O.quarters[k]?.[o]?.[c+i]??null,f=n=>n==null?'n/a':nf(n),short=n=>n==null?'':new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n);
+  const opts=Object.keys(O.quarters[qs.at(-1)]).sort((x,y)=>x==='TOT'?-1:y==='TOT'?1:O.names[x].localeCompare(O.names[y])).map(k=>`<option value="${k}" ${k===code?'selected':''}>${esc(O.names[k])}${k==='TOT'?'':' ('+k+')'}</option>`).join('');
+  const years=all.map(y=>`<button class="btn sm ${ys.includes(y)?'pri':''}" data-y="${y}" aria-pressed="${ys.includes(y)}">${ys.includes(y)?'✓ ':''}${y}</button>`).join(' ');
+  const summary=ys.map(y=>{const have=qs.filter(k=>k.startsWith(y));
+    const sum=i=>{const v=have.map(k=>val(k,i));return v.includes(null)?null:v.reduce((t,n)=>t+n,0)};
+    const ap=sum(1),de=sum(2);
+    return`<div class="qt" style="border-top:4px solid ${color(y)}"><h3>${y}</h3><p class="meta">${have.length} of 4 quarters</p>${kv('📥 Received',f(sum(0)))}${kv('✓ Approved',f(ap))}${kv('✕ Denied',f(de))}${kv('⏳ Pending, '+have.at(-1).slice(-2),f(val(have.at(-1),3)))}${kv('Denial share',ap!=null&&de!=null&&ap+de?(de/(ap+de)*100).toFixed(1)+'%':'n/a')}</div>`}).join('');
+  const chart=i=>{const max=Math.max(1,...ys.flatMap(y=>[1,2,3,4].map(n=>val(y+' Q'+n,i)||0)));
+    return card(i===3?'Pending at quarter end':N[i],`<div style="display:flex;gap:10px;align-items:flex-end">${[1,2,3,4].map(n=>`<div style="flex:1;min-width:0;text-align:center"><div style="display:flex;gap:2px;align-items:flex-end;height:150px;border-bottom:1px solid var(--line)">${ys.map(y=>{const v=val(y+' Q'+n,i);return`<div title="${y} Q${n}: ${f(v)}" style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><small style="font-size:10px">${ys.length<4?short(v):''}</small><span style="height:${(v||0)/max*85}%;background:${color(y)};border-radius:4px 4px 0 0"></span></div>`}).join('')}</div><small>Q${n}</small></div>`).join('')}</div>`)};
+  const table=`<details><summary>All numbers</summary><div style="overflow-x:auto">${grid(`90px repeat(4,minmax(80px,1fr))`,'<b>Quarter</b>'+N.map(x=>`<b>${x}</b>`).join('')+qs.filter(k=>ys.includes(k.slice(0,6))).map(k=>`<b>${k}</b>`+N.map((_,i)=>`<span>${f(val(k,i))}</span>`).join('')).join(''))}</div></details>`;
+  const two='display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))';
+  return `<div class="panel qc"><div class="pb"><p><label>Office <select data-o="office">${opts}</select></label></p><p>${cats.map((x,i)=>`<button class="btn sm ${i===cat?'pri':''}" data-cat="${i}">${x}</button>`).join(' ')}</p><p>Fiscal years (pick one or more): ${years}</p></div></div>`
+   +card(`${esc(O.names[code])}: ${cats[cat]}`,`<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">${summary}</div>`)
+   +`<div class="qk">${ys.map(y=>`<span class="qb" style="color:${color(y)}">● ${y}</span>`).join('')}</div><div style="${two}">${[0,1,2,3].map(chart).join('')}</div>`+table
+   +'<p class="fine">Fiscal years run October to September. Yearly totals for years with fewer than 4 quarters are partial, so compare them with care. n/a means withheld or not loaded. Denial share is not your chance of denial.</p>'}
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   if(!H||!INV||!q)return card('Backlog Radar','Needs bulletin history, inventory data and quarterly data. One of them has not loaded.');
   const ms=months(),b=ms.at(-1),a=ms.at(-13),c=rc||me.cty;
@@ -82,8 +81,9 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
   return card(`Queue Map: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,grid('48px repeat(12,minmax(46px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+cells)+`<p class="fine">Pending I-485s by priority date month, as of ${esc(INV.asOf)}. Outlined: your month. ⚑ Final Action cutoff. 📄 Dates for Filing cutoff. · count withheld by USCIS.</p>`)}
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
-  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,off:office,dist:distance,sea:season,what:whatif}[view](me)}
-dash.onclick=e=>{const n=e.target.dataset.cat;if(n){S.ocat=+n;save();draw();return}const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
+  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,off:office,sea:season,what:whatif}[view](me)}
+dash.onclick=e=>{const y=e.target.dataset.y;if(y){const all=[...new Set(Object.keys(O.quarters).sort().map(k=>k.slice(0,6)))];let v=(S.oyears||[]).filter(k=>all.includes(k));if(!v.length)v=all.slice(-2);
+  v=v.includes(y)?v.filter(k=>k!==y):[...v,y];S.oyears=v.length?v:[y];save();draw();return}const n=e.target.dataset.cat;if(n){S.ocat=+n;save();draw();return}const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
 dash.onchange=e=>{if(e.target.dataset.o){S.office=e.target.value;save();draw();return}const k=e.target.dataset.w;if(k){alt[k]=e.target.value;draw()}};
 nav.parentElement.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){view=d.dataset.d;draw()}else if(e.target.closest('button')){view=null;draw()}},true);
 // Details edited on a case also drive the tracker analytics and dashboards.
