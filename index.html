@@ -683,9 +683,9 @@ function renderMain(){const c=S.cases[S.sel],m=$('#main');
 /* ===== VISA BULLETIN SNAPSHOT — FALLBACK SNAPSHOT, refreshed automatically when hosted (source: travel.state.gov and uscis.gov/visabulletininfo) =====
    Dates are ISO (YYYY-MM-DD). 'C' = Current. null = not in this snapshot (the card tells the user to check the bulletin).
    Country keys: ROW = all other countries, CN = China mainland-born, IN = India, MX = Mexico, PH = Philippines. */
-const VB={month:'December 2026',asOf:'2026-12-19',next:'January 2027',nextPublished:false,live:false,warn:true,uscisChart:'Dates for Filing',uscisNote:'USCIS directed employment-based adjustment filers to the Dates for Filing chart for December 2026. Its January choice was not posted when this snapshot was made.',
-  fad:{EB1:{ROW:'C',CN:'2023-08-01',IN:'2023-02-01',MX:'C',PH:'C'},EB2:{ROW:'2025-04-01',CN:'2021-10-01',IN:'2013-11-01',MX:'2025-04-01',PH:'2025-04-01'},EB3:{ROW:'2024-06-15',CN:'2022-01-22',IN:'2014-01-22',MX:'2024-06-15',PH:'2023-08-15'}},
-  dff:{EB1:{ROW:'C',CN:'2024-07-01',IN:'2024-07-01',MX:'C',PH:'C'},EB2:{ROW:'2026-03-15',CN:'2023-01-01',IN:'2015-01-15',MX:'2026-03-15',PH:'2026-03-15'},EB3:{ROW:'2024-08-01',CN:'2024-04-01',IN:'2015-01-15',MX:'2024-08-01',PH:'2024-01-01'}},
+const VB={month:'January 2027',asOf:'2026-12-22',next:'February 2027',nextPublished:false,live:false,warn:true,uscisChart:'Dates for Filing',uscisNote:"USCIS's choice of chart for January 2027 was not confirmed yet. Showing Dates for Filing, last month's choice.",
+  fad:{EB1:{ROW:'C',CN:'2023-10-01',IN:'2023-06-01',MX:'C',PH:'C'},EB2:{ROW:'2026-01-01',CN:'2022-04-01',IN:'2014-03-01',MX:'2026-01-01',PH:'2026-01-01'},EB3:{ROW:'2024-08-15',CN:'2023-06-22',IN:'2014-05-22',MX:'2024-08-15',PH:'2023-11-15'}},
+  dff:{EB1:{ROW:'C',CN:'2024-07-01',IN:'2024-07-01',MX:'C',PH:'C'},EB2:{ROW:'2026-08-15',CN:'2023-01-01',IN:'2015-01-15',MX:'2026-08-15',PH:'2026-08-15'},EB3:{ROW:'2024-11-01',CN:'2024-04-01',IN:'2015-01-15',MX:'2024-11-01',PH:'2024-01-01'}},
   watch:[],fc:{}};
 /* Built-in snapshot above is only a fallback. When hosted, loadBulletin() replaces it with data/visa-bulletin.json, which a scheduled GitHub Action refreshes as soon as a new bulletin is posted. */
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],mIdx=s=>{const[m,y]=s.split(' ');return+y*12+MN.indexOf(m)},mName=i=>MN[i%12]+' '+Math.floor(i/12);
@@ -734,7 +734,7 @@ function qlCard(){const L=[['Check case status',VBL.status],['Processing times',
   return`<div class="panel sp"><div class="sh"><div><div class="eyebrow">Shortcuts</div><h3>Useful USCIS links</h3></div></div><div class="sb"><ul class="ql">${L.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}<span aria-hidden="true">↗</span></a></li>`).join('')}</ul><p class="vbhint" style="margin-top:10px">You must tell USCIS within 10 days of moving. Use the AR-11 link above.</p></div></div>`}
 
 /* ===== AI FORECAST: next-bulletin estimate. Runs in the browser from the VB snapshot above, nothing is sent anywhere. ===== */
-const MOVE={'EB2|ROW':[3,0],'EB2|MX':[3,0],'EB2|PH':[3,0],'EB3|ROW':[1,0],'EB3|MX':[1,0]}; /* months moved in the Nov and Dec 2026 bulletins, per public reporting */
+const MOVE={'EB1|ROW':[0,0],'EB1|CN':[0,2],'EB1|IN':[0,4],'EB1|MX':[0,0],'EB1|PH':[0,0],'EB2|ROW':[0,9],'EB2|CN':[0,6],'EB2|IN':[0,4],'EB2|MX':[0,9],'EB2|PH':[0,9],'EB3|ROW':[0,2],'EB3|CN':[0,17],'EB3|IN':[0,4],'EB3|MX':[0,2],'EB3|PH':[0,3]}; /* months moved in the Dec 2026 and Jan 2027 bulletins */
 const FSTEP={ROW:[30,90],MX:[30,90],PH:[30,90],CN:[20,60],IN:[15,60]}; /* typical [advance, retrogress] size in days */
 const SUBS={EB1:[['EB1A','EB-1A'],['EB1B','EB-1B'],['EB1C','EB-1C']],EB2:[['EB2PERM','EB-2 PERM'],['EB2NIW','EB-2 NIW']]},CSHORT={ROW:'Rest of world',CN:'China',IN:'India',MX:'Mexico',PH:'Philippines'};
 const subSel=(id,v,full)=>SUBS[v.cat]?`<div${full?' class="full"':''}><label for="${id}">Type (optional)</label><select id="${id}"><option value="">Not specified</option>${SUBS[v.cat].map(([k,l])=>`<option value="${k}" ${k===v.sub?'selected':''}>${l}</option>`).join('')}</select></div>`:'';
