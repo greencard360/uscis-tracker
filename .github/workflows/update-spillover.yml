@@ -1,0 +1,31 @@
+name: Update spillover data
+on:
+  schedule:
+    - cron: "41 7 * * 1"
+  push:
+    paths: ["data/incoming/**", "scripts/update_spillover.py"]
+  workflow_dispatch: {}
+permissions:
+  pages: write
+  contents: write
+concurrency:
+  group: bulletin-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 scripts/update_spillover.py
+      - name: Commit and republish if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "spillover-bot"
+          git config user.email "spillover-bot@users.noreply.github.com"
+          git add data/spillover.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update spillover data" && git pull --rebase && git push
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
