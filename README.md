@@ -41,3 +41,7 @@ Unofficial tool. Not affiliated with USCIS or DHS, and not legal advice. Rely on
 
 ## License
 MIT
+
+## Spillover Tracker
+
+`spillover.js` reads `data/spillover.json`. `.github/workflows/update-spillover.yml` runs weekly and adds new limits and category usage. If travel.state.gov blocks it, upload the saved bulletin (.html) or `TableV_FY2025.pdf` to `data/incoming/`. The `aos` figures are updated by hand.
