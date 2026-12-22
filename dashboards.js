@@ -43,7 +43,7 @@ function whatif(me){if(!H)return card('What If','Visa Bulletin history has not l
   return card('What If',`<p>Compare with: ${sel('cat',K,v=>v.replace('EB','EB-'))} ${sel('cty',C,v=>CSHORT[v])} <input type="date" data-w="pd" aria-label="priority date" value="${alt.pd||''}"></p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${col('Current details',me)}${col('What if',alt)}</div><p class="fine">Nothing here changes your saved details. Cutoffs are for ${b}. Changing category or keeping a priority date has legal conditions, so check with an immigration attorney.</p>`)}
 const kv=(k,v)=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`;
 const YC=['#4c6ef5','#e8590c','#2b9a66','#9c36b5','#868e96'];
-function office(){if(!O)return card('Office Insights','Office data has not loaded.');
+function compareYears(){if(!O)return card('Office Insights','Office data has not loaded.');
   const qs=Object.keys(O.quarters).sort(),all=[...new Set(qs.map(k=>k.slice(0,6)))],code=O.quarters[qs.at(-1)][S.office]?S.office:'TOT',cat=S.ocat??1,c=cat*4;
   let ys=(S.oyears||[]).filter(y=>all.includes(y)).sort();if(!ys.length)ys=all.slice(-2);
   const color=y=>YC[all.indexOf(y)%YC.length],cats=['Family','Employment','Humanitarian','Other','Total'],N=['Received','Approved','Denied','Pending'];
@@ -62,6 +62,28 @@ function office(){if(!O)return card('Office Insights','Office data has not loade
    +card(`${esc(O.names[code])}: ${cats[cat]}`,`<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">${summary}</div>`)
    +`<div class="qk">${ys.map(y=>`<span class="qb" style="color:${color(y)}">● ${y}</span>`).join('')}</div><div style="${two}">${[0,1,2,3].map(chart).join('')}</div>`+table
    +'<p class="fine">Fiscal years run October to September. Yearly totals for years with fewer than 4 quarters are partial, so compare them with care. n/a means withheld or not loaded. Denial share is not your chance of denial.</p>'}
+function snapshot(){const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.quarters[q][S.office]?S.office:'TOT';
+  const row=(k,o=code)=>O.quarters[k]?.[o]||null,at=(k,i,o)=>row(k,o)?.[i]??null,f=n=>n==null?'n/a':nf(n),sum=v=>v.includes(null)?null:v.reduce((t,n)=>t+n,0);
+  const prior=k=>'FY'+(+k.slice(2,6)-1)+k.slice(6),num=k=>+k.slice(2,6)*4+ +k.slice(-1),year=qs.filter(k=>num(q)-num(k)<4);
+  // 12-month pace and approval share, only with four loaded quarters
+  const stats=o=>{if(year.length<4)return{};const a=sum(year.map(k=>at(k,17,o))),d=sum(year.map(k=>at(k,18,o))),p=at(q,19,o);
+    return{months:a!=null&&d!=null&&a+d&&p!=null?p/((a+d)/12):null,share:a!=null&&d!=null&&a+d?a/(a+d)*100:null}};
+  const mine=stats(code),us=stats('TOT'),m=v=>v==null?'n/a':v<1&&v>0?'under 1 month':Math.round(v)+' months',pc=v=>v==null?'n/a':v.toFixed(1)+'%';
+  const ranked=Object.keys(O.quarters[q]).filter(k=>k!=='TOT'&&at(q,19,k)!=null).sort((x,y)=>at(q,19,y)-at(q,19,x)),rank=ranked.indexOf(code)+1;
+  const yoy=i=>{const n=at(q,i),o=at(prior(q),i);if(n==null||!o)return qcBadge('flat','–','No year-earlier comparison');const d=(n-o)/o*100;
+    return qcBadge(d>0?'me':d<0?'up':'flat',d>0?'▲':d<0?'▼':'■',Math.abs(d).toFixed(0)+'% vs a year earlier')};
+  const opts=Object.keys(O.quarters[q]).sort((x,y)=>x==='TOT'?-1:y==='TOT'?1:O.names[x].localeCompare(O.names[y])).map(k=>`<option value="${k}" ${k===code?'selected':''}>${esc(O.names[k])}${k==='TOT'?'':' ('+k+')'}</option>`).join('');
+  const table=(head,body)=>`<div style="overflow-x:auto">${grid('minmax(110px,1.4fr) repeat(4,minmax(80px,1fr))',[head,...ys4].map(x=>`<b>${x}</b>`).join('')+body)}</div>`,ys4=['Received','Approved','Denied','Pending'];
+  const line=(label,v)=>`<b>${label}</b>`+v.map(n=>`<span>${f(n)}</span>`).join('');
+  const cats=[['Total',16],['Family',0],['Employment',4],['Humanitarian',8],['Other',12]].map(([l,c])=>line(l,[0,1,2,3].map(i=>at(q,c+i)))).join('');
+  const hist=qs.slice(-12).reverse().map(k=>line(k,[16,17,18,19].map(i=>at(k,i)))).join('');
+  const fy=[...new Set(qs.map(k=>k.slice(0,6)))].reverse().map(y=>{const h=qs.filter(k=>k.startsWith(y));return line(y+(h.length<4?` (${h.length} qtrs)`:''),[...[16,17,18].map(i=>sum(h.map(k=>at(k,i)))),at(h.at(-1),19)])}).join('');
+  return `<div class="panel qc"><div class="pb"><label>Office <select data-o="office">${opts}</select></label></div></div>`
+   +card(`${esc(O.names[code])}: snapshot, ${q}`,`<div class="qn">${f(at(q,19))} pending</div><p class="meta">All I-485 categories at quarter end.${rank?` Ranked ${rank} of ${ranked.length} by pending cases (1 has the most).`:''}</p><div class="qg">${[['📥 Received',16],['✓ Approved',17],['✕ Denied',18],['⏳ Pending',19]].map(([l,i])=>`<div class="qt"><small>${l}</small><div class="qn">${f(at(q,i))}</div>${yoy(i)}</div>`).join('')}</div>
+     <div class="qg"><div class="qt"><small>Months to clear at the past year’s pace</small><div class="qn">${m(mine.months)}</div><p class="meta">All offices: ${m(us.months)}</p></div><div class="qt"><small>Approved share of decisions, 12 months</small><div class="qn">${pc(mine.share)}</div><p class="meta">All offices: ${pc(us.share)}</p></div></div><p class="fine">Months to clear is our estimate: pending divided by the average monthly decisions. It is not a USCIS processing time or your wait.</p>`)
+   +card(`By category, ${q}`,table('Category',cats))+card('Last 12 loaded quarters',table('Quarter',hist))+card('By fiscal year',table('Fiscal year',fy)+'<p class="fine">Pending is the count at the last loaded quarter of each year. n/a means withheld or unavailable. Source: USCIS I-485 quarterly reports.</p>')}
+function office(){if(!O)return card('Office Insights','Office data has not loaded.');const v=S.oview||'snap';
+  return `<p>${[['snap','Snapshot'],['years','Compare years']].map(([k,l])=>`<button class="btn sm ${k===v?'pri':''}" data-v="${k}">${l}</button>`).join(' ')}</p>`+(v==='years'?compareYears():snapshot())}
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   if(!H||!INV||!q)return card('Backlog Radar','Needs bulletin history, inventory data and quarterly data. One of them has not loaded.');
   const ms=months(),b=ms.at(-1),a=ms.at(-13),c=rc||me.cty;
@@ -82,7 +104,8 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
   dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,off:office,sea:season,what:whatif}[view](me)}
-dash.onclick=e=>{const y=e.target.dataset.y;if(y){const all=[...new Set(Object.keys(O.quarters).sort().map(k=>k.slice(0,6)))];let v=(S.oyears||[]).filter(k=>all.includes(k));if(!v.length)v=all.slice(-2);
+dash.onclick=e=>{const w=e.target.dataset.v;if(w){S.oview=w;save();draw();return}
+const y=e.target.dataset.y;if(y){const all=[...new Set(Object.keys(O.quarters).sort().map(k=>k.slice(0,6)))];let v=(S.oyears||[]).filter(k=>all.includes(k));if(!v.length)v=all.slice(-2);
   v=v.includes(y)?v.filter(k=>k!==y):[...v,y];S.oyears=v.length?v:[y];save();draw();return}const n=e.target.dataset.cat;if(n){S.ocat=+n;save();draw();return}const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
 dash.onchange=e=>{if(e.target.dataset.o){S.office=e.target.value;save();draw();return}const k=e.target.dataset.w;if(k){alt[k]=e.target.value;draw()}};
 nav.parentElement.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){view=d.dataset.d;draw()}else if(e.target.closest('button')){view=null;draw()}},true);
