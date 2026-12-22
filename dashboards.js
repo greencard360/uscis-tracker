@@ -11,8 +11,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>.wg{display:grid;gap:10px;g
 #dash[hidden]{display:none}#dnav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}#dnav button.on{background:var(--sub);font-weight:600}
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
+const IC={'sig': '<path d="M5 20v-6M12 20V4M19 20V10"/>', 'rad': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>', 'off': '<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/>', 'spill': '<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>', 'ead': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>', 'what': '<path d="M4 7h14l-3-3M20 17H6l3 3"/>'};
 const nav=document.createElement('div');nav.id='dnav';
-nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 I-485 Tracker'],['spill','🌊 Spillover Tracker'],['ead','💼 I-765 Tracker'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
+nav.innerHTML='<p class="meta">Insights</p>'+[['sig','Bulletin Signals'],['rad','Backlog Radar'],['off','I-485 Tracker'],['spill','Spillover Tracker'],['ead','I-765 Tracker'],['what','What If']].map(([k,l])=>`<button data-d="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
