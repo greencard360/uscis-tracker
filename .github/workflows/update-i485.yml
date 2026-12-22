@@ -1,0 +1,24 @@
+name: Update I-485 office data
+on:
+  push:
+    paths: ["data/i485/**", "scripts/build_i485.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 && python scripts/build_i485.py
+      - run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data/i485.json
+          if ! git diff --cached --quiet; then git commit -m "Update I-485 office data" && git pull --rebase && git push; fi
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
