@@ -6,10 +6,13 @@ on:
     paths:
       - "scripts/build_history.py"
       - ".github/workflows/update-visa-bulletin.yml"
+      - "scripts/update_bulletin.py"
+      - "data/incoming/**"
   workflow_dispatch: {}
 permissions:
   pages: write
   contents: write
+  issues: write
 concurrency:
   group: bulletin-data
   cancel-in-progress: false
@@ -39,3 +42,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Open an issue if the next bulletin is late
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          want=$(date -u -d "$(date -u +%Y-%m-01) +1 month" "+%B %Y")
+          have=$(jq -r .current.month data/visa-bulletin.json)
+          title="Visa bulletin needed: $want"
+          if [ "$(date -u +%-d)" -ge 16 ] && [ "$have" != "$want" ]; then
+            if [ "$(gh issue list --state all --search "\"$title\" in:title" --json number --jq length)" = "0" ]; then
+              gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body "If travel.state.gov has published it, save the page (Ctrl+S) as an .html file and upload it to data/incoming/. The site then updates itself." \
+              || gh issue create --title "$title" --body "Save the official bulletin page as .html and upload it to data/incoming/."
+            fi
+          fi
