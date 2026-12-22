@@ -2,7 +2,9 @@
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
 let H=null,Q=null,O=null,view=null,chart='f',rc=null,alt=null;
-document.head.insertAdjacentHTML('beforeend',`<style>.ot-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-bottom:16px}.ot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+document.head.insertAdjacentHTML('beforeend',`<style>.wg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.wb{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:var(--panel);color:inherit;font:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.wb.on{border:2px solid var(--ac);background:var(--sub);padding:11px}.wk{color:var(--q);font-weight:600}
+.ot-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-bottom:16px}.ot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .ot-a{border-left:4px solid var(--ac);background:var(--sub);border-radius:8px;padding:10px 14px}.ot-a p{margin:4px 0;font-size:16px}
 .ot-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ot-t th,.ot-t td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.ot-t th:first-child{text-align:left}.ot-t td.oc,.ot-t .oc{color:var(--q);font-weight:600}.ot-t thead th{font-size:12px;color:var(--mute)}.ot-t tbody tr:nth-child(even){background:var(--sub)}
 #dash{grid-column:2/-1;min-width:0;padding:28px 32px}@media(max-width:860px){#dash{grid-column:1/-1;padding:16px}}
@@ -37,13 +39,24 @@ function season(me){if(!H)return card('Season Patterns','Visa Bulletin history h
   return toggle()+card(`Season Patterns: ${who(me)}`,`<div class="qk">${qcBadge('ok','▲','Advanced')}${qcBadge('flat','■','No change')}${qcBadge('up','▼','Moved back')}</div>${[9,10,11,0,1,2,3,4,5,6,7,8].map(i=>{const x=r[i],n=x.a+x.s+x.b||1,seg=(v,c)=>`<u class="${c}" style="width:${v/n*100}%"></u>`;return`<div class="qr"><span>${names[i]}${i===9?' (new FY)':''}</span><i style="display:flex">${seg(x.a,'ok')}${seg(x.s,'flat')}${seg(x.b,'up')}</i><b>▲${x.a} ■${x.s} ▼${x.b}</b></div>`}).join('')}<p class="fine">Counts of bulletins from ${ms[1]} to ${ms.at(-1)}, listed in fiscal-year order. Each month has only a few years behind it, so treat this as history, not a forecast.</p>`)}
 function whatif(me){if(!H)return card('What If','Visa Bulletin history has not loaded.');
   alt=alt||{cat:me.cat==='EB2'?'EB3':'EB2',cty:me.cty,pd:me.pd};
-  const ms=months(),b=ms.at(-1),a=ms.at(-13);
-  const col=(t,x)=>{const g=INV?.groups[x.cty+'|'+x.cat],my=(x.pd||'').slice(0,7),f=cut(b,'f',x.cat,x.cty),d=cut(b,'d',x.cat,x.cty),old=cut(a,'f',x.cat,x.cty);
-    const passed=v=>v==='C'||(!!v&&/^\d{4}-/.test(v)&&x.pd<v)?'✓ Passed':'⏳ Not yet';
-    const mv=old!==f&&[old,f].some(v=>!/^\d{4}-/.test(v))?'Cannot compare':(move(old,f,a,b)/30.4).toFixed(1)+' months';
-    return`<div class="qt"><h3>${t}</h3><p class="meta">${who(x)}, ${x.pd?fmtI(x.pd):'no date'}</p>${kv('Final Action',show(f))}${kv('Your date',passed(f))}${kv('Dates for Filing',show(d))}${kv('Your date',passed(d))}${kv('Moved in 12 months',mv)}${kv('I-485s ahead',g&&my&&+my.slice(0,4)>=INV.firstYear?nf(ahead(g,my).n)+'+':'Not available')}</div>`};
-  const sel=(k,list,label)=>`<select data-w="${k}" aria-label="${k}">${list.map(v=>`<option value="${v}" ${alt[k]===v?'selected':''}>${label(v)}</option>`).join('')}</select>`;
-  return card('What If',`<p>Compare with: ${sel('cat',K,v=>v.replace('EB','EB-'))} ${sel('cty',C,v=>CSHORT[v])} <input type="date" data-w="pd" aria-label="priority date" value="${alt.pd||''}"></p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${col('Current details',me)}${col('What if',alt)}</div><p class="fine">Nothing here changes your saved details. Cutoffs are for ${b}. Changing category or keeping a priority date has legal conditions, so check with an immigration attorney.</p>`)}
+  const ms=months(),b=ms.at(-1),a=ms.at(-13),isDate=v=>/^\d{4}-/.test(v),passed=(v,pd)=>v==='C'||(isDate(v)&&!!pd&&pd<v);
+  const facts=x=>{const f=cut(b,'f',x.cat,x.cty),d=cut(b,'d',x.cat,x.cty),old=cut(a,'f',x.cat,x.cty),g=INV?.groups[x.cty+'|'+x.cat],my=(x.pd||'').slice(0,7),q=Object.keys(Q?.waiting||{}).sort().pop();
+    return{f,d,fa:passed(f,x.pd),fl:passed(d,x.pd),mv:old!==f&&[old,f].some(v=>!isDate(v))?null:move(old,f,a,b)/30.4,
+      ahead:g&&my&&+my.slice(0,4)>=INV.firstYear?ahead(g,my).n:null,wait:Q?.waiting?.[q]?.[x.cty]?.[x.cat]??null}};
+  const m=facts(me),w=facts(alt),yes=ok=>ok?qcBadge('ok','✓','Passed'):qcBadge('up','⏳','Not yet');
+  const block=(k,v,title,sub,ok)=>`<button class="wb ${alt[k]===v?'on':''}" data-wk="${k}" data-wv="${v}" aria-pressed="${alt[k]===v}"><b>${title}${me[k]===v?' ★':''}</b><small>${sub}</small><small class="${ok?'ok':'up'} wk">${ok?'✓ Date passed':'⏳ Not yet'}</small></button>`;
+  const cats=K.map(v=>{const c=cut(b,'f',v,alt.cty);return block('cat',v,v.replace('EB','EB-'),show(c),passed(c,alt.pd))}).join('');
+  const ctys=C.map(v=>{const c=cut(b,'f',alt.cat,v);return block('cty',v,CSHORT[v],show(c),passed(c,alt.pd))}).join('');
+  const n=v=>v==null?'n/a':nf(v),mv=v=>v==null?qcBadge('flat','?','Cannot compare'):Math.abs(v)<.5?qcBadge('flat','■','Little or none'):v>0?qcBadge('ok','▲',v.toFixed(0)+' months forward'):qcBadge('up','▼',(-v).toFixed(0)+' months back');
+  const verdict=m.fa===w.fa&&m.fl===w.fl?['flat','■','Same filing and approval position']:(+w.fa+ +w.fl)>(+m.fa+ +m.fl)?['ok','▲','The scenario passes more cutoffs']:(+w.fa+ +w.fl)<(+m.fa+ +m.fl)?['up','▼','The scenario passes fewer cutoffs']:['me','↔','The scenario passes different cutoffs'];
+  const diff=m.ahead!=null&&w.ahead!=null&&m.ahead!==w.ahead?qcBadge(w.ahead<m.ahead?'ok':'up',w.ahead<m.ahead?'▼':'▲',nf(Math.abs(w.ahead-m.ahead))+(w.ahead<m.ahead?' fewer':' more')+' I-485s listed ahead'):'';
+  const rows=[['Final Action cutoff',show(m.f),show(w.f)],['Your date for approval',yes(m.fa),yes(w.fa)],['Dates for Filing cutoff',show(m.d),show(w.d)],['Your date on filing chart',yes(m.fl),yes(w.fl)],['Cutoff movement, 12 months',mv(m.mv),mv(w.mv)],['Pending I-485s ahead',n(m.ahead),n(w.ahead)],['Approved petitions waiting',n(m.wait),n(w.wait)]];
+  return `<div class="panel qc"><div class="pb"><h2 style="margin:0 0 4px;font-size:26px">What if my details were different?</h2><p class="meta">Pick a scenario below. ★ marks your current choice. Nothing is saved.</p>
+    <p><b>1. Category</b></p><div class="wg">${cats}</div><p><b>2. Country of chargeability</b></p><div class="wg">${ctys}</div>
+    <p><b>3. Priority date</b></p><p><input type="date" data-w="pd" aria-label="Scenario priority date" value="${alt.pd||''}"> ${[[-12,'1 year earlier'],[-6,'6 months earlier'],[6,'6 months later'],[12,'1 year later']].map(([v,l])=>`<button class="btn sm" data-ws="${v}">${l}</button>`).join(' ')} <button class="btn sm" data-wr="1">Reset</button></p></div></div>`
+   +card('Result',`<div class="ot-a"><small>SHORT ANSWER</small><p>${who(alt)}, ${alt.pd?fmtI(alt.pd):'no date'}: approval cutoff <b>${w.fa?'passed':'not passed'}</b>, filing chart cutoff <b>${w.fl?'passed':'not passed'}</b>.</p></div><div class="qk">${qcBadge(...verdict)}${diff}</div>
+    <div style="overflow-x:auto"><table class="ot-t"><thead><tr><th>Compare</th><th>Current<br>${who(me)}<br>${me.pd?fmtI(me.pd):''}</th><th>What if<br>${who(alt)}<br>${alt.pd?fmtI(alt.pd):''}</th></tr></thead><tbody>${rows.map(([l,x,y])=>`<tr><th>${l}</th><td>${x}</td><td>${y}</td></tr>`).join('')}</tbody></table></div>
+    <p class="fine">Cutoffs are for the ${b} bulletin. This month USCIS uses the ${esc(VB.uscisChart)} chart. Passing a cutoff does not mean you are eligible. Changing category or keeping a priority date has legal conditions, so ask an immigration attorney.</p>`)}
 const kv=(k,v)=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`;
 const YC=['#4c6ef5','#e8590c','#2b9a66','#9c36b5','#868e96'];
 function compareYears(){if(!O)return card('Office Insights','Office data has not loaded.');
@@ -121,7 +134,9 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
   dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,off:office,sea:season,what:whatif}[view](me)}
-dash.onclick=e=>{const w=e.target.dataset.v;if(w){S.oview=w;save();draw();return}
+dash.onclick=e=>{const z=e.target.closest('[data-wk],[data-ws],[data-wr]');if(z){const{wk,wv,ws,wr}=z.dataset;
+  if(wk)alt[wk]=wv;else if(wr)alt=null;else if(alt.pd){const d=new Date(alt.pd+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+ +ws);alt.pd=d.toISOString().slice(0,10)}draw();return}
+const w=e.target.dataset.v;if(w){S.oview=w;save();draw();return}
 const y=e.target.dataset.y;if(y){const all=[...new Set(Object.keys(O.quarters).sort().map(k=>k.slice(0,6)))];let v=(S.oyears||[]).filter(k=>all.includes(k));if(!v.length)v=all.slice(-2);
   v=v.includes(y)?v.filter(k=>k!==y):[...v,y];S.oyears=v.length?v:[y];save();draw();return}const n=e.target.dataset.cat;if(n){S.ocat=+n;save();draw();return}const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
 dash.onchange=e=>{if(e.target.dataset.o){S.office=e.target.value;save();draw();return}const k=e.target.dataset.w;if(k){alt[k]=e.target.value;draw()}};
