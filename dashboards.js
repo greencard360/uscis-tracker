@@ -125,6 +125,36 @@ function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   const bar=(l,n,t)=>n===null?`<div class="qr"><span>${l}</span><i></i><b>No data</b></div>`:`<div class="qr"><span>${l}</span><i><u class="${t}" style="width:${n/max*100}%"></u></i><b>${nf(n)}</b></div>`;
   const chips=C.map(x=>`<button class="btn sm ${x===c?'pri':''}" data-r="${x}" aria-pressed="${x===c}">${CSHORT[x]}${x===me.cty?' ★':''}</button>`).join(' ');
   return `<p>${chips}</p>`+card(`Backlog Radar: ${CSHORT[c]}`,`<p class="meta">How many are waiting, and has the line moved in the past year?</p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${data.map(d=>`<div class="qt"${d.k===me.cat&&c===me.cty?' style="border:2px solid var(--ac)"':''}><h3>${d.k.replace('EB','EB-')}${d.k===me.cat&&c===me.cty?' ★ You':''}</h3>${badge(d)}<p class="meta">Final Action cutoff: <b>${show(d.y)}</b></p>${bar('Waiting for a visa',d.w,'up')}${bar('I-485 pending',d.p,'me')}</div>`).join('')}</div><p class="fine">Waiting for a visa: approved petitions, primary applicants only (${q}). I-485 pending: as of ${esc(INV.asOf)}. These can overlap, so do not add them. Movement compares ${a} with ${b} and does not predict what comes next.</p>`)}
+function radarMore(me){if(!H||!INV)return'';
+  const c=rc||me.cty,t=chart==='d'?'d':'f',ms=months(),last=ms.at(-1),col={EB1:'var(--ac)',EB2:'var(--ok)',EB3:'var(--warn)'},nm=k=>k.replace('EB','EB-');
+  const inv=k=>INV.groups[c+'|'+k],tot=g=>g.prior[0]+Object.values(g.months).reduce((s,v)=>s+v[0],0),pd=(me.pd||'').slice(0,7);
+  const ahead=g=>g&&pd?g.prior[0]+Object.entries(g.months).reduce((s,[m,v])=>s+(m<pd?v[0]:0),0):null;
+  const moved=(k,a,b)=>{const x=cut(a,t,k,c),y=cut(b,t,k,c);return x!==y&&(x==='C'||y==='C'||rank(x,a)===null||rank(y,b)===null)?null:Math.round(move(x,y,a,b)/30.4)};
+  const mv=d=>d===null?'<td>n/a</td>':`<td style="color:var(--${d<0?'warn':d>0?'ok':'mute'})">${d>0?'▲ +':d<0?'▼ ':''}${d} mo</td>`;
+  const table=`<div style="overflow-x:auto"><table class="ot-t"><thead><tr><th>Category</th><th>Final Action</th><th>Dates for Filing</th><th>1 yr</th><th>3 yr</th><th>5 yr</th><th>Pending I-485</th><th>Ahead of your date</th></tr></thead><tbody>${K.map(k=>{const g=inv(k),n=ahead(g);return`<tr><th>${nm(k)}</th><td>${show(cut(last,'f',k,c))}</td><td>${show(cut(last,'d',k,c))}</td>${[13,37,61].map(i=>mv(ms.length>=i?moved(k,ms.at(-i),last):null)).join('')}<td>${g?nf(tot(g)):'n/a'}</td><td>${n===null?'n/a':nf(n)}</td></tr>`}).join('')}</tbody></table></div>`;
+  // cutoff history: x = bulletin month, y = cutoff date (Current plots at the bulletin month)
+  const pts=K.map(k=>ms.map(m=>rank(cut(m,t,k,c),m))),vals=pts.flat().filter(v=>v!==null);
+  let line='<p class="meta">No history to plot.</p>';
+  if(vals.length){const lo=Math.min(...vals),hi=Math.max(...vals,lo+864e5),X=i=>52+i/Math.max(1,ms.length-1)*578,Y=v=>220-(v-lo)/(hi-lo)*205,yr=v=>new Date(v).getUTCFullYear();
+    const gridY=[0,.25,.5,.75,1].map(f=>{const v=lo+(hi-lo)*f;return`<line x1="52" x2="630" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${new Date(v).toISOString().slice(0,7)}</text>`}).join('');
+    const gridX=ms.map((m,i)=>m.endsWith('-01')?`<text x="${X(i)}" y="240" text-anchor="middle">${m.slice(0,4)}</text>`:'').join('');
+    const lines=K.map((k,j)=>{let d='',pen='M';pts[j].forEach((v,i)=>{if(v===null){pen='M';return}d+=pen+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen='L'});
+      const dots=pts[j].map((v,i)=>v===null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="transparent"><title>${nm(k)}, ${ms[i]} bulletin: ${show(cut(ms[i],t,k,c))}</title></circle>`).join('');return`<path d="${d}" fill="none" stroke="${col[k]}" stroke-width="2.5"/>${dots}`}).join('');
+    const mine=Date.parse(me.pd),ml=mine>=lo&&mine<=hi?`<line x1="52" x2="630" y1="${Y(mine)}" y2="${Y(mine)}" stroke="currentColor" stroke-dasharray="5 4"/><text x="630" y="${Y(mine)-5}" text-anchor="end">Your priority date</text>`:'';
+    line=`<svg viewBox="0 0 640 248" role="img" aria-label="Cutoff date history">${gridY}${gridX}${ml}${lines}</svg>`}
+  const legend=K.map(k=>`<span style="margin-right:14px"><b style="color:${col[k]}">●</b> ${nm(k)}</span>`).join('');
+  const toggle=[['f','Final Action'],['d','Dates for Filing']].map(([v,l])=>`<button class="btn sm ${v===t?'pri':''}" data-c="${v}" aria-pressed="${v===t}">${l}</button>`).join(' ');
+  // movement by fiscal year: September bulletin to September bulletin
+  const fys=[...new Set(ms.map(m=>+m.slice(0,4)+(+m.slice(5,7)>=10?1:0)))].filter(y=>ms.includes(y-1+'-09'));
+  const heat=grid(`56px repeat(${fys.length},minmax(62px,1fr))`,'<b></b>'+fys.map(y=>`<b>FY${y}</b>`).join('')+K.map(k=>`<b>${nm(k)}</b>`+fys.map(y=>{const end=ms.filter(m=>m<=y+'-09').at(-1),d=moved(k,y-1+'-09',end);return`<span class="${d===null?'':cls(d)}">${d===null?'n/a':(d>0?'+':'')+d+' mo'}</span>`}).join('')).join(''));
+  const years=[...new Set(K.flatMap(k=>Object.keys(inv(k)?.months||{}).map(m=>m.slice(0,4))))].sort();
+  const count=(k,y)=>Object.entries(inv(k)?.months||{}).reduce((s,[m,v])=>s+(m.startsWith(y)?v[0]:0),0),max=Math.max(1,...years.flatMap(y=>K.map(k=>count(k,y))));
+  const bars=`<div style="overflow-x:auto"><div style="display:flex;gap:6px;min-width:${years.length*36}px">${years.map(y=>`<div style="flex:1;text-align:center"><div style="display:flex;gap:2px;height:170px;align-items:flex-end;border-bottom:1px solid var(--line)">${K.map(k=>`<span title="${nm(k)}, ${y}: ${nf(count(k,y))}" style="flex:1;height:${count(k,y)/max*100}%;background:${col[k]}"></span>`).join('')}</div><small style="font-size:10px">${y}</small></div>`).join('')}</div></div>`;
+  return card(`At a glance: ${CSHORT[c]}`,table+`<p class="fine">Movement columns follow the ${t==='d'?'Dates for Filing':'Final Action'} chart. “Ahead of your date” counts listed I-485s with an earlier priority month, as of ${esc(INV.asOf)}.</p>`)
+    +card('Cutoff date history',`<p>${toggle}</p><p>${legend}</p>${line}<p class="fine">A higher line means a later cutoff. A drop is a retrogression.</p>`)
+    +card('Movement by fiscal year',heat+'<p class="fine">Green moved forward, red moved back. The latest year is to date.</p>')
+    +card('Pending I-485s by priority date year',`<p>${legend}</p>${bars}<p class="fine">Listed cases only; earlier years and counts USCIS withholds are not drawn.</p>`)}
+
 function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queue Map','No inventory data for your category and country.');
   const keys=Object.keys(g.months).filter(k=>g.months[k][0]||g.months[k][1]).sort();if(!keys.length)return card('Queue Map','No listed cases.');
   const max=Math.max(1,...keys.map(k=>g.months[k][0])),years=[...new Set(keys.map(k=>k.slice(0,4)))],f=String(VB.fad[me.cat]?.[me.cty]).slice(0,7),d=String(VB.dff[me.cat]?.[me.cty]).slice(0,7),mine=(me.pd||'').slice(0,7);
@@ -133,7 +163,7 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
   return card(`Queue Map: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,grid('48px repeat(12,minmax(46px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+cells)+`<p class="fine">Pending I-485s by priority date month, as of ${esc(INV.asOf)}. Outlined: your month. ⚑ Final Action cutoff. 📄 Dates for Filing cutoff. · count withheld by USCIS.</p>`)}
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
-  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,off:office,ead:window.i765View||(()=>card('I-765 Tracker','i765.js has not loaded. Check that it is next to index.html.')),what:whatif}[view](me)}
+  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:m=>radar(m)+radarMore(m),off:office,ead:window.i765View||(()=>card('I-765 Tracker','i765.js has not loaded. Check that it is next to index.html.')),what:whatif}[view](me)}
 window.redrawDash=draw;
 dash.onclick=e=>{const z=e.target.closest('[data-wk],[data-ws],[data-wr]');if(z){const{wk,wv,ws,wr}=z.dataset;
   if(wk)alt[wk]=wv;else if(wr)alt=null;else if(alt.pd){const d=new Date(alt.pd+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+ +ws);alt.pd=d.toISOString().slice(0,10)}draw();return}
