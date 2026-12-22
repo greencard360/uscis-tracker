@@ -16,6 +16,15 @@ const nav=document.createElement('div');nav.id='dnav';
 nav.innerHTML='<p class="meta">Insights</p>'+[['sig','Bulletin Signals'],['rad','Backlog Radar'],['off','I-485 Tracker'],['spill','Spillover Tracker'],['ead','I-765 Tracker'],['what','What If']].map(([k,l])=>`<button data-d="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
+// Faded Statue of Liberty behind every Insights page, reusing the Priority date tracker artwork.
+if(typeof HEROART==='string'){
+  // inline (not a data URL) so it keeps the page's theme colors; ids renamed to avoid clashing with the original
+  dash.insertAdjacentHTML('afterend',`<div id="dashart">${HEROART.replace(/\bha-/g,'dha-')}</div>`);
+  document.head.insertAdjacentHTML('beforeend',`<style>#dash{position:relative;z-index:1}
+#dashart{position:fixed;z-index:0;right:0;bottom:0;width:min(640px,55vw);aspect-ratio:360/230;opacity:.45;pointer-events:none}#dashart svg{width:100%;height:100%}
+#dash[hidden]+#dashart{display:none}
+#dash .panel,#dash .ot{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+@media(max-width:860px){#dashart{width:90vw;opacity:.22}}</style>`)}
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
 const grid=(cols,cells)=>`<div class="dg" style="grid-template-columns:${cols}">${cells}</div>`;
 const months=()=>Object.keys(H.months).sort();
