@@ -1,13 +1,13 @@
 /* Sidebar dashboards: Bulletin Signals, Backlog Radar, Queue Map. */
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
-let H=null,Q=null,view=null,chart='f',rc=null;
+let H=null,Q=null,view=null,chart='f',rc=null,alt=null;
 document.head.insertAdjacentHTML('beforeend',`<style>#dash{grid-column:2/-1;min-width:0;padding:28px 32px}@media(max-width:860px){#dash{grid-column:1/-1;padding:16px}}
 #dash[hidden]{display:none}#dnav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}#dnav button.on{background:var(--sub);font-weight:600}
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
 const nav=document.createElement('div');nav.id='dnav';
-nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['map','🗺️ Queue Map']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
+nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['map','🗺️ Queue Map'],['dist','📏 Distance to Cutoff'],['sea','🍂 Season Patterns'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
@@ -25,6 +25,31 @@ function signals(me){if(!H)return card('Bulletin Signals','Visa Bulletin history
   const years=[...new Set(ms.map(m=>m.slice(0,4)))];
   const heat=grid('48px repeat(12,minmax(34px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+years.map(y=>`<b>${y}</b>`+[...MON].map((_,i)=>{const m=y+'-'+String(i+1).padStart(2,'0'),n=ms.indexOf(m);if(n<1)return'<span></span>';const p=ms[n-1],d=move(cut(p,chart,me.cat,me.cty),cut(m,chart,me.cat,me.cty),p,m);return`<span class="${cls(d)}" title="${m}: ${d} days">${d>0?'▲':d<0?'▼':'■'}</span>`}).join('')).join(''));
   return `<p><button class="btn sm ${chart==='f'?'pri':''}" data-c="f">Final Action</button> <button class="btn sm ${chart==='d'?'pri':''}" data-c="d">Dates for Filing</button></p>`+card(`This month: ${b} compared with ${a}`,top)+card(`Monthly movement: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,heat+'<p class="fine">▲ advanced, ▼ moved back, ■ no change. Past movement does not predict the next bulletin.</p>')}
+const toggle=()=>`<p><button class="btn sm ${chart==='f'?'pri':''}" data-c="f">Final Action</button> <button class="btn sm ${chart==='d'?'pri':''}" data-c="d">Dates for Filing</button></p>`;
+const who=x=>`${x.cat.replace('EB','EB-')}, ${CSHORT[x.cty]}`;
+// months still to go; 0 once passed; null when there is no usable cutoff
+function gap(x,m){const v=cut(m,chart,x.cat,x.cty);if(v==='C'||(/^\d{4}-/.test(v)&&x.pd<v))return 0;return /^\d{4}-/.test(v)?Math.max(.1,(Date.parse(x.pd)-Date.parse(v))/864e5/30.4):null}
+function distance(me){if(!H||!me.pd)return card('Distance to Cutoff','Needs bulletin history and your priority date.');
+  const list=months().slice(-24).map(m=>[m,gap(me,m)]),now=list.at(-1)[1],then=list.at(-13)?.[1];
+  const max=Math.max(1,...list.map(x=>x[1]||0)),m1=n=>n.toFixed(1);
+  const head=now===null?'No cutoff listed this month':now===0?'✓ Your date has passed the cutoff':m1(now)+' months of priority dates to go';
+  const trend=now===null||then==null?'':Math.abs(then-now)<.5?qcBadge('flat','■','About the same as a year ago'):now<then?qcBadge('ok','▼',m1(then-now)+' months closer than a year ago'):qcBadge('up','▲',m1(now-then)+' months farther than a year ago');
+  return toggle()+card('Distance to Cutoff',`<div class="qn">${head}</div><p>${trend}</p>${list.map(([m,g])=>`<div class="qr"><span>${m}</span><i><u class="${g===0?'ok':'me'}" style="width:${g===0?100:(g||0)/max*100}%"></u></i><b>${g===null?'n/a':g===0?'✓':m1(g)}</b></div>`).join('')}<p class="fine">Green ✓ means your date was past that month’s cutoff. The gap is measured in priority dates, not in waiting time.</p>`)}
+function season(me){if(!H)return card('Season Patterns','Visa Bulletin history has not loaded.');
+  const ms=months(),r=Array.from({length:12},()=>({a:0,s:0,b:0}));
+  for(let i=1;i<ms.length;i++){const d=move(cut(ms[i-1],chart,me.cat,me.cty),cut(ms[i],chart,me.cat,me.cty),ms[i-1],ms[i]),x=r[+ms[i].slice(5)-1];x[d>0?'a':d<0?'b':'s']++}
+  const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return toggle()+card(`Season Patterns: ${who(me)}`,`<div class="qk">${qcBadge('ok','▲','Advanced')}${qcBadge('flat','■','No change')}${qcBadge('up','▼','Moved back')}</div>${[9,10,11,0,1,2,3,4,5,6,7,8].map(i=>{const x=r[i],n=x.a+x.s+x.b||1,seg=(v,c)=>`<u class="${c}" style="width:${v/n*100}%"></u>`;return`<div class="qr"><span>${names[i]}${i===9?' (new FY)':''}</span><i style="display:flex">${seg(x.a,'ok')}${seg(x.s,'flat')}${seg(x.b,'up')}</i><b>▲${x.a} ■${x.s} ▼${x.b}</b></div>`}).join('')}<p class="fine">Counts of bulletins from ${ms[1]} to ${ms.at(-1)}, listed in fiscal-year order. Each month has only a few years behind it, so treat this as history, not a forecast.</p>`)}
+function whatif(me){if(!H)return card('What If','Visa Bulletin history has not loaded.');
+  alt=alt||{cat:me.cat==='EB2'?'EB3':'EB2',cty:me.cty,pd:me.pd};
+  const ms=months(),b=ms.at(-1),a=ms.at(-13);
+  const col=(t,x)=>{const g=INV?.groups[x.cty+'|'+x.cat],my=(x.pd||'').slice(0,7),f=cut(b,'f',x.cat,x.cty),d=cut(b,'d',x.cat,x.cty),old=cut(a,'f',x.cat,x.cty);
+    const passed=v=>v==='C'||(!!v&&/^\d{4}-/.test(v)&&x.pd<v)?'✓ Passed':'⏳ Not yet';
+    const mv=old!==f&&[old,f].some(v=>!/^\d{4}-/.test(v))?'Cannot compare':(move(old,f,a,b)/30.4).toFixed(1)+' months';
+    return`<div class="qt"><h3>${t}</h3><p class="meta">${who(x)}, ${x.pd?fmtI(x.pd):'no date'}</p>${kv('Final Action',show(f))}${kv('Your date',passed(f))}${kv('Dates for Filing',show(d))}${kv('Your date',passed(d))}${kv('Moved in 12 months',mv)}${kv('I-485s ahead',g&&my&&+my.slice(0,4)>=INV.firstYear?nf(ahead(g,my).n)+'+':'Not available')}</div>`};
+  const sel=(k,list,label)=>`<select data-w="${k}" aria-label="${k}">${list.map(v=>`<option value="${v}" ${alt[k]===v?'selected':''}>${label(v)}</option>`).join('')}</select>`;
+  return card('What If',`<p>Compare with: ${sel('cat',K,v=>v.replace('EB','EB-'))} ${sel('cty',C,v=>CSHORT[v])} <input type="date" data-w="pd" aria-label="priority date" value="${alt.pd||''}"></p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${col('Current details',me)}${col('What if',alt)}</div><p class="fine">Nothing here changes your saved details. Cutoffs are for ${b}. Changing category or keeping a priority date has legal conditions, so check with an immigration attorney.</p>`)}
+const kv=(k,v)=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`;
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   if(!H||!INV||!q)return card('Backlog Radar','Needs bulletin history, inventory data and quarterly data. One of them has not loaded.');
   const ms=months(),b=ms.at(-1),a=ms.at(-13),c=rc||me.cty;
@@ -44,8 +69,9 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
   return card(`Queue Map: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,grid('48px repeat(12,minmax(46px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+cells)+`<p class="fine">Pending I-485s by priority date month, as of ${esc(INV.asOf)}. Outlined: your month. ⚑ Final Action cutoff. 📄 Dates for Filing cutoff. · count withheld by USCIS.</p>`)}
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
-  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap}[view](me)}
+  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap,dist:distance,sea:season,what:whatif}[view](me)}
 dash.onclick=e=>{const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
+dash.onchange=e=>{const k=e.target.dataset.w;if(k){alt[k]=e.target.value;draw()}};
 nav.parentElement.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){view=d.dataset.d;draw()}else if(e.target.closest('button')){view=null;draw()}},true);
 // Details edited on a case also drive the tracker analytics and dashboards.
 const sync=e=>{if(!e.composedPath().some(n=>n.id==='insp'||n.id==='main'))return;
