@@ -1,7 +1,7 @@
 /* Sidebar dashboards: Bulletin Signals, Backlog Radar, Queue Map. */
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
-let H=null,Q=null,view=null,chart='f';
+let H=null,Q=null,view=null,chart='f',rc=null;
 document.head.insertAdjacentHTML('beforeend',`<style>#dash{grid-column:2/-1;min-width:0;padding:28px 32px}@media(max-width:860px){#dash{grid-column:1/-1;padding:16px}}
 #dash[hidden]{display:none}#dnav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}#dnav button.on{background:var(--sub);font-weight:600}
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
@@ -27,15 +27,15 @@ function signals(me){if(!H)return card('Bulletin Signals','Visa Bulletin history
   return `<p><button class="btn sm ${chart==='f'?'pri':''}" data-c="f">Final Action</button> <button class="btn sm ${chart==='d'?'pri':''}" data-c="d">Dates for Filing</button></p>`+card(`This month: ${b} compared with ${a}`,top)+card(`Monthly movement: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,heat+'<p class="fine">▲ advanced, ▼ moved back, ■ no change. Past movement does not predict the next bulletin.</p>')}
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
   if(!H||!INV||!q)return card('Backlog Radar','Needs bulletin history, inventory data and quarterly data. One of them has not loaded.');
-  const ms=months(),b=ms.at(-1),a=ms.at(-13),pts=[],skip=[];
-  C.forEach(c=>K.forEach(k=>{const g=INV.groups[c+'|'+k],x=cut(a,'f',k,c),y=cut(b,'f',k,c),name=`${CSHORT[c]} ${k.replace('EB','EB-')}`;
-    if(!g||(x!==y&&(rank(x,a)===null||rank(y,b)===null||x==='C'||y==='C'))){skip.push(name);return}
-    pts.push({c,k,name,x:move(x,y,a,b)/30.4,y:g.prior[0]+Object.values(g.months).reduce((t,v)=>t+v[0],0),w:Q.waiting[q][c]?.[k]||0})}));
-  const lo=Math.min(0,...pts.map(p=>p.x)),hi=Math.max(1,...pts.map(p=>p.x)),my=Math.max(1,...pts.map(p=>p.y)),mw=Math.max(1,...pts.map(p=>p.w));
-  const X=v=>90+(v-lo)/(hi-lo)*580,Y=v=>370-v/my*320,col={ROW:'#2a9d8f',CN:'#e76f51',IN:'#4c6ef5',MX:'#8ab17d',PH:'#b56576'};
-  const svg=`<svg viewBox="0 0 740 430" role="img" aria-label="Bubble chart of backlog and cutoff movement"><path d="M60 20V390H720" fill="none" stroke="currentColor" opacity=".3"/><text x="8" y="14">Pending I-485s (top ${nf(my)})</text><text x="400" y="422" text-anchor="middle">Cutoff movement in 12 months (${Math.round(lo)} to ${Math.round(hi)} months)</text>${pts.sort((p,r)=>r.w-p.w).map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${5+Math.sqrt(p.w/mw)*38}" fill="${col[p.c]}" fill-opacity=".45" stroke="${p.c===me.cty&&p.k===me.cat?'currentColor':col[p.c]}" stroke-width="${p.c===me.cty&&p.k===me.cat?3:1}"><title>${p.name}: ${nf(p.y)} pending, ${nf(p.w)} approved waiting, ${p.x.toFixed(1)} months</title></circle><text x="${X(p.x)}" y="${Y(p.y)+4}" text-anchor="middle">${p.c} ${p.k.slice(2)}</text>`).join('')}</svg>`;
-  const rows=grid('repeat(4,minmax(80px,1fr))','<b>Group</b><b>Pending I-485</b><b>Approved waiting</b><b>Moved (months)</b>'+[...pts].sort((p,r)=>r.w-p.w).map(p=>`<span>${p.name}</span><span>${nf(p.y)}</span><span>${nf(p.w)}</span><span>${p.x.toFixed(1)}</span>`).join(''));
-  return card('Backlog Radar',svg+`<p class="fine">Bubble size: approved petitions awaiting a visa (${q}, primary applicants). Height: pending I-485s as of ${esc(INV.asOf)}. Final Action movement ${a} to ${b}. The two counts may overlap, so do not add them.${skip.length?' Not plotted: '+skip.join(', ')+'.':''}</p>`+rows)}
+  const ms=months(),b=ms.at(-1),a=ms.at(-13),c=rc||me.cty;
+  const data=K.map(k=>{const g=INV.groups[c+'|'+k],x=cut(a,'f',k,c),y=cut(b,'f',k,c);
+    const unknown=x!==y&&(rank(x,a)===null||rank(y,b)===null||x==='C'||y==='C');
+    return{k,y,mv:unknown?null:Math.round(move(x,y,a,b)/30.4),p:g?g.prior[0]+Object.values(g.months).reduce((t,v)=>t+v[0],0):null,w:Q.waiting[q][c]?.[k]??null}});
+  const max=Math.max(1,...data.flatMap(d=>[d.p||0,d.w||0]));
+  const badge=d=>{const [t,l]=d.mv===null?['flat',d.y==='C'?'✓ Now current':'? Cannot compare']:d.y==='C'?['ok','✓ Current']:d.mv>0?['ok',`▲ Moved ${d.mv} months forward`]:d.mv<0?['up',`▼ Moved ${-d.mv} months back`]:['up','■ Under a month of movement'];return`<span class="qb ${t}">${l}</span>`};
+  const bar=(l,n,t)=>n===null?`<div class="qr"><span>${l}</span><i></i><b>No data</b></div>`:`<div class="qr"><span>${l}</span><i><u class="${t}" style="width:${n/max*100}%"></u></i><b>${nf(n)}</b></div>`;
+  const chips=C.map(x=>`<button class="btn sm ${x===c?'pri':''}" data-r="${x}" aria-pressed="${x===c}">${CSHORT[x]}${x===me.cty?' ★':''}</button>`).join(' ');
+  return `<p>${chips}</p>`+card(`Backlog Radar: ${CSHORT[c]}`,`<p class="meta">How many are waiting, and has the line moved in the past year?</p><div class="qg" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${data.map(d=>`<div class="qt"${d.k===me.cat&&c===me.cty?' style="border:2px solid var(--ac)"':''}><h3>${d.k.replace('EB','EB-')}${d.k===me.cat&&c===me.cty?' ★ You':''}</h3>${badge(d)}<p class="meta">Final Action cutoff: <b>${show(d.y)}</b></p>${bar('Waiting for a visa',d.w,'up')}${bar('I-485 pending',d.p,'me')}</div>`).join('')}</div><p class="fine">Waiting for a visa: approved petitions, primary applicants only (${q}). I-485 pending: as of ${esc(INV.asOf)}. These can overlap, so do not add them. Movement compares ${a} with ${b} and does not predict what comes next.</p>`)}
 function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queue Map','No inventory data for your category and country.');
   const keys=Object.keys(g.months).filter(k=>g.months[k][0]||g.months[k][1]).sort();if(!keys.length)return card('Queue Map','No listed cases.');
   const max=Math.max(1,...keys.map(k=>g.months[k][0])),years=[...new Set(keys.map(k=>k.slice(0,4)))],f=String(VB.fad[me.cat]?.[me.cty]).slice(0,7),d=String(VB.dff[me.cat]?.[me.cty]).slice(0,7),mine=(me.pd||'').slice(0,7);
@@ -45,7 +45,7 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
   dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap}[view](me)}
-dash.onclick=e=>{const c=e.target.dataset.c;if(c){chart=c;draw()}};
+dash.onclick=e=>{const{c,r}=e.target.dataset;if(c)chart=c;if(r)rc=r;if(c||r)draw()};
 nav.parentElement.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){view=d.dataset.d;draw()}else if(e.target.closest('button')){view=null;draw()}},true);
 // Details edited on a case also drive the tracker analytics and dashboards.
 const sync=e=>{if(!e.composedPath().some(n=>n.id==='insp'||n.id==='main'))return;
