@@ -96,7 +96,8 @@ function snapshot(){const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.q
   if(rank)tags.push(rank<=ranked.length/3?['up','●','High pending volume']:rank<=ranked.length*2/3?['me','●','Medium pending volume']:['ok','●','Low pending volume']);
   const spark=(i,col)=>{const v=last.map(k=>at(k,i)),max=Math.max(1,...v.map(n=>n||0));let pen=false;
     const d=v.map((n,x)=>{if(n==null){pen=false;return''}const p=(pen?'L':'M')+(x*100/Math.max(1,v.length-1)).toFixed(1)+' '+(28-n/max*26).toFixed(1);pen=true;return p}).join('');
-    return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="height:34px" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+    const h=chReg({W:100,H:30,L:0,R:0,T:2,B:2,n:v.length,X:x=>x*100/Math.max(1,v.length-1)},last.map(String),[{a:v,n:'Value',f:n=>n.toLocaleString('en-US')}]);
+    return`<svg ${h} viewBox="0 0 100 30" preserveAspectRatio="none" style="height:34px;touch-action:pan-y" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
   const tiles=[['Received',16,'var(--ac)'],['Approved',17,'var(--ok)'],['Denied',18,'var(--warn)'],['Pending',19,'var(--mute)']].map(([l,i,c])=>`<div class="ot" style="border-top:3px solid ${c}"><small class="meta">${l}</small><div class="qn">${f(at(q,i))}</div>${delta(i)}${spark(i,c)}</div>`).join('');
   const versus=(title,x,y,fmt,max,note)=>`<div class="ot"><b>${title}</b>${[[code==='TOT'?'All offices':'This office',x,'me'],['All offices',y,'flat']].slice(0,code==='TOT'?1:2).map(([l,v,c])=>`<div class="qr"><span>${l}</span><i><u class="${c}" style="width:${v==null?0:Math.min(100,v/max*100)}%"></u></i><b>${fmt(v)}</b></div>`).join('')}<small class="meta">${note}</small></div>`;
   const max=Math.max(1,...last.flatMap(k=>[at(k,17)||0,at(k,18)||0]));
@@ -141,7 +142,7 @@ function radarMore(me){if(!H||!INV)return'';
     const lines=K.map((k,j)=>{let d='',pen='M';pts[j].forEach((v,i)=>{if(v===null){pen='M';return}d+=pen+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen='L'});
       const dots=pts[j].map((v,i)=>v===null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="transparent"><title>${nm(k)}, ${ms[i]} bulletin: ${show(cut(ms[i],t,k,c))}</title></circle>`).join('');return`<path d="${d}" fill="none" stroke="${col[k]}" stroke-width="2.5"/>${dots}`}).join('');
     const mine=Date.parse(me.pd),ml=mine>=lo&&mine<=hi?`<line x1="52" x2="630" y1="${Y(mine)}" y2="${Y(mine)}" stroke="currentColor" stroke-dasharray="5 4"/><text x="630" y="${Y(mine)-5}" text-anchor="end">Your priority date</text>`:'';
-    line=`<svg viewBox="0 0 640 248" role="img" aria-label="Cutoff date history">${gridY}${gridX}${ml}${lines}</svg>`}
+    line=`<svg ${chReg({W:640,H:248,L:52,R:10,T:15,B:28,n:ms.length,X},ms.map(m=>m+' bulletin'),K.map((k,j)=>({a:pts[j],n:nm(k),f:(v,i)=>show(cut(ms[i],t,k,c))})))} viewBox="0 0 640 248" role="img" aria-label="Cutoff date history">${gridY}${gridX}${ml}${lines}</svg>`}
   const legend=K.map(k=>`<span style="margin-right:14px"><b style="color:${col[k]}">●</b> ${nm(k)}</span>`).join('');
   const toggle=[['f','Final Action'],['d','Dates for Filing']].map(([v,l])=>`<button class="btn sm ${v===t?'pri':''}" data-c="${v}" aria-pressed="${v===t}">${l}</button>`).join(' ');
   // movement by fiscal year: September bulletin to September bulletin
