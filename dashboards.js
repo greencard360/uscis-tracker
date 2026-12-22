@@ -1,4 +1,4 @@
-/* Sidebar dashboards: Bulletin Signals, Backlog Radar, I-485 Tracker, I-765 Tracker, What If. */
+/* Sidebar dashboards: Bulletin Signals, Backlog Radar, I-485 Tracker, Spillover Tracker, I-765 Tracker, What If. */
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
 let H=null,Q=null,O=null,view=null,chart='f',rc=null,alt=null;
@@ -12,7 +12,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.wg{display:grid;gap:10px;g
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
 const nav=document.createElement('div');nav.id='dnav';
-nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 I-485 Tracker'],['ead','💼 I-765 Tracker'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
+nav.innerHTML='<p class="meta">Insights</p>'+[['sig','📶 Bulletin Signals'],['rad','🫧 Backlog Radar'],['off','🏢 I-485 Tracker'],['spill','🌊 Spillover Tracker'],['ead','💼 I-765 Tracker'],['what','🔀 What If']].map(([k,l])=>`<button data-d="${k}">${l}</button>`).join('');
 $('#list').after(nav);
 const dash=document.createElement('div');dash.id='dash';dash.hidden=true;$('#main').after(dash);
 const card=(t,b)=>`<div class="panel qc"><div class="ph"><h2>${t}</h2></div><div class="pb">${b}</div></div>`;
@@ -164,7 +164,7 @@ function qmap(me){const g=INV?.groups[me.cty+'|'+me.cat];if(!g)return card('Queu
   return card(`Queue Map: ${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}`,grid('48px repeat(12,minmax(46px,1fr))','<b></b>'+[...MON].map(x=>`<b>${x}</b>`).join('')+cells)+`<p class="fine">Pending I-485s by priority date month, as of ${esc(INV.asOf)}. Outlined: your month. ⚑ Final Action cutoff. 📄 Dates for Filing cutoff. · count withheld by USCIS.</p>`)}
 function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$('#insp').style.display=view?'none':'';
   nav.querySelectorAll('button').forEach(b=>b.className=b.dataset.d===view?'on':'');if(!view)return;
-  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:m=>radar(m)+radarMore(m),off:office,ead:window.i765View||(()=>card('I-765 Tracker','i765.js has not loaded. Check that it is next to index.html.')),what:whatif}[view](me)}
+  dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:m=>radar(m)+radarMore(m),off:office,spill:window.spillView||(()=>card('Spillover Tracker','spillover.js has not loaded. Check that it is next to index.html.')),ead:window.i765View||(()=>card('I-765 Tracker','i765.js has not loaded. Check that it is next to index.html.')),what:whatif}[view](me)}
 window.redrawDash=draw;
 dash.onclick=e=>{const z=e.target.closest('[data-wk],[data-ws],[data-wr]');if(z){const{wk,wv,ws,wr}=z.dataset;
   if(wk)alt[wk]=wv;else if(wr)alt=null;else if(alt.pd){const d=new Date(alt.pd+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+ +ws);alt.pd=d.toISOString().slice(0,10)}draw();return}
