@@ -58,6 +58,18 @@ def mirror_uscis(key):
     except ValueError: v = None
     return {"final_action": "Final Action Dates", "dates_for_filing": "Dates for Filing"}.get(v)
 
+INCOMING = DATA.parent / "incoming"   # official pages saved from a browser and uploaded to GitHub
+
+def saved_pages():
+    return [p.read_text("utf-8", "replace") for p in sorted(INCOMING.glob("*.htm*"))]
+
+def saved_bulletin(label):
+    want = f"visa bulletin for {label}".lower()
+    for h in saved_pages():
+        t = re.search(r"<title[^>]*>(.*?)</title>", h, re.I | re.S)
+        if t and want in " ".join(t[1].split()).lower(): return h
+    return None
+
 class Tables(HTMLParser):
     def __init__(self):
         super().__init__(); self.tables = []; self.row = None; self.cell = None; self.depth = 0
@@ -130,9 +142,19 @@ def apply_bulletin(data, label, fad, dff, warn, published, uscis_chart, today):
 def run(today=None):
     today = today or datetime.date.today().isoformat()
     data = json.loads(DATA.read_text()); changed = False; mirror = None
+    cur = data["current"]   # USCIS often names its chart after the bulletin: keep checking
+    if "not confirmed" in cur.get("uscisNote", ""):
+        m, y = cur["month"].split()
+        chart = next(filter(None, (parse_uscis(h, cur["month"]) for h in [fetch(USCIS_URL), *saved_pages()])), None) \
+                or mirror_uscis(f"{y}-{MONTHS.index(m) + 1:02d}")
+        if chart:
+            cur.update(uscisChart=chart, asOf=today, uscisNote=f"USCIS directed employment-based adjustment filers to the {chart} chart for {cur['month']}.")
+            changed = True
     for _ in range(3):  # catch up if a month was missed
         label = month_label(month_index(data["current"]["month"]) + 1)
         html = fetch(bulletin_url(label)); source = "travel.state.gov"
+        if not html or f"visa bulletin for {label}".lower() not in html.lower():  # blocked or error page
+            html = saved_bulletin(label); source = "saved page in data/incoming"
         if html:
             try: fad, dff, warn, pub = parse_bulletin(html)
             except ValueError as e:
