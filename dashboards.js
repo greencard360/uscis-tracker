@@ -2,7 +2,10 @@
 (()=>{
 const C=['ROW','CN','IN','MX','PH'],K=['EB1','EB2','EB3'],MON='JFMAMJJASOND';
 let H=null,Q=null,O=null,view=null,chart='f',rc=null,alt=null;
-document.head.insertAdjacentHTML('beforeend',`<style>#dash{grid-column:2/-1;min-width:0;padding:28px 32px}@media(max-width:860px){#dash{grid-column:1/-1;padding:16px}}
+document.head.insertAdjacentHTML('beforeend',`<style>.ot-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-bottom:16px}.ot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ot-a{border-left:4px solid var(--ac);background:var(--sub);border-radius:8px;padding:10px 14px}.ot-a p{margin:4px 0;font-size:16px}
+.ot-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ot-t th,.ot-t td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.ot-t th:first-child{text-align:left}.ot-t thead th{font-size:12px;color:var(--mute)}.ot-t tbody tr:nth-child(even){background:var(--sub)}
+#dash{grid-column:2/-1;min-width:0;padding:28px 32px}@media(max-width:860px){#dash{grid-column:1/-1;padding:16px}}
 #dash[hidden]{display:none}#dnav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}#dnav button.on{background:var(--sub);font-weight:600}
 .dg{display:grid;gap:4px;font-size:12px;overflow-x:auto}.dg>*{padding:7px 4px;text-align:center;border-radius:6px;background:var(--sub);white-space:nowrap}
 .dg .adv{background:color-mix(in srgb,var(--ok) 25%,transparent)}.dg .back{background:color-mix(in srgb,var(--warn) 35%,transparent)}.dg .mine{outline:2px solid var(--ac);outline-offset:-2px}#dash svg{width:100%;height:auto;fill:currentColor;font-size:12px}</style>`);
@@ -62,26 +65,31 @@ function compareYears(){if(!O)return card('Office Insights','Office data has not
    +card(`${esc(O.names[code])}: ${cats[cat]}`,`<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">${summary}</div>`)
    +`<div class="qk">${ys.map(y=>`<span class="qb" style="color:${color(y)}">● ${y}</span>`).join('')}</div><div style="${two}">${[0,1,2,3].map(chart).join('')}</div>`+table
    +'<p class="fine">Fiscal years run October to September. Yearly totals for years with fewer than 4 quarters are partial, so compare them with care. n/a means withheld or not loaded. Denial share is not your chance of denial.</p>'}
-function snapshot(){const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.quarters[q][S.office]?S.office:'TOT';
-  const row=(k,o=code)=>O.quarters[k]?.[o]||null,at=(k,i,o)=>row(k,o)?.[i]??null,f=n=>n==null?'n/a':nf(n),sum=v=>v.includes(null)?null:v.reduce((t,n)=>t+n,0);
-  const prior=k=>'FY'+(+k.slice(2,6)-1)+k.slice(6),num=k=>+k.slice(2,6)*4+ +k.slice(-1),year=qs.filter(k=>num(q)-num(k)<4);
-  // 12-month pace and approval share, only with four loaded quarters
-  const stats=o=>{if(year.length<4)return{};const a=sum(year.map(k=>at(k,17,o))),d=sum(year.map(k=>at(k,18,o))),p=at(q,19,o);
-    return{months:a!=null&&d!=null&&a+d&&p!=null?p/((a+d)/12):null,share:a!=null&&d!=null&&a+d?a/(a+d)*100:null}};
-  const mine=stats(code),us=stats('TOT'),m=v=>v==null?'n/a':v<1&&v>0?'under 1 month':Math.round(v)+' months',pc=v=>v==null?'n/a':v.toFixed(1)+'%';
+function snapshot(){const qs=Object.keys(O.quarters).sort(),q=qs.at(-1),code=O.quarters[q][S.office]?S.office:'TOT',last=qs.slice(-12);
+  const at=(k,i,o=code)=>O.quarters[k]?.[o]?.[i]??null,f=n=>n==null?'n/a':nf(n),sum=v=>v.includes(null)?null:v.reduce((t,n)=>t+n,0);
+  const num=k=>+k.slice(2,6)*4+ +k.slice(-1),year=qs.filter(k=>num(q)-num(k)<4),prior='FY'+(+q.slice(2,6)-1)+q.slice(6),name=esc(O.names[code]);
+  const stats=o=>{if(year.length<4)return{};const x=sum(year.map(k=>at(k,17,o))),d=sum(year.map(k=>at(k,18,o))),p=at(q,19,o),ok=x!=null&&d!=null&&x+d>0;
+    return{share:ok?x/(x+d)*100:null,months:ok&&p!=null?p/((x+d)/12):null}};
+  const me=stats(code),us=stats('TOT'),mo=v=>v==null?'n/a':v>0&&v<1?'<1 mo':Math.round(v)+' mo',pc=v=>v==null?'n/a':v.toFixed(1)+'%';
   const ranked=Object.keys(O.quarters[q]).filter(k=>k!=='TOT'&&at(q,19,k)!=null).sort((x,y)=>at(q,19,y)-at(q,19,x)),rank=ranked.indexOf(code)+1;
-  const yoy=i=>{const n=at(q,i),o=at(prior(q),i);if(n==null||!o)return qcBadge('flat','–','No year-earlier comparison');const d=(n-o)/o*100;
-    return qcBadge(d>0?'me':d<0?'up':'flat',d>0?'▲':d<0?'▼':'■',Math.abs(d).toFixed(0)+'% vs a year earlier')};
+  const delta=i=>{const n=at(q,i),o=at(prior,i);if(n==null||!o)return'<small class="meta">no year-earlier figure</small>';const d=(n-o)/o*100;return`<small><b>${d>0?'▲':d<0?'▼':'■'} ${Math.abs(d).toFixed(0)}%</b> vs a year earlier</small>`};
+  const spark=(i,col)=>{const v=last.map(k=>at(k,i)),max=Math.max(1,...v.map(n=>n||0));let pen=false;
+    const d=v.map((n,x)=>{if(n==null){pen=false;return''}const p=(pen?'L':'M')+(x*100/Math.max(1,v.length-1)).toFixed(1)+' '+(28-n/max*26).toFixed(1);pen=true;return p}).join('');
+    return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="height:34px" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+  const tiles=[['Received',16,'var(--ac)'],['Approved',17,'var(--ok)'],['Denied',18,'var(--warn)'],['Pending',19,'var(--mute)']].map(([l,i,c])=>`<div class="ot" style="border-top:3px solid ${c}"><small class="meta">${l}</small><div class="qn">${f(at(q,i))}</div>${delta(i)}${spark(i,c)}</div>`).join('');
+  const versus=(title,x,y,fmt,max,note)=>`<div class="ot"><b>${title}</b>${[[code==='TOT'?'All offices':'This office',x,'me'],['All offices',y,'flat']].slice(0,code==='TOT'?1:2).map(([l,v,c])=>`<div class="qr"><span>${l}</span><i><u class="${c}" style="width:${v==null?0:Math.min(100,v/max*100)}%"></u></i><b>${fmt(v)}</b></div>`).join('')}<small class="meta">${note}</small></div>`;
+  const max=Math.max(1,...last.flatMap(k=>[at(k,17)||0,at(k,18)||0]));
+  const chart=`<div style="overflow-x:auto"><div style="display:flex;gap:8px;min-width:${last.length*40}px">${last.map(k=>`<div style="flex:1;text-align:center"><div style="display:flex;gap:2px;height:160px;align-items:flex-end;border-bottom:1px solid var(--line)">${[[17,'var(--ok)','Approved'],[18,'var(--warn)','Denied']].map(([i,c,l])=>`<span title="${k} ${l}: ${f(at(k,i))}" style="flex:1;height:${(at(k,i)||0)/max*100}%;background:${c};border-radius:3px 3px 0 0"></span>`).join('')}</div><small>${k.slice(6)}<br>${k.slice(0,6)}</small></div>`).join('')}</div></div>`;
+  const table=(first,rows)=>`<div style="overflow-x:auto"><table class="ot-t"><thead><tr><th>${first}</th><th>Received</th><th>Approved</th><th>Denied</th><th>Pending</th></tr></thead><tbody>${rows.map(([l,v])=>`<tr><th>${l}</th>${v.map(n=>`<td>${f(n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cats=[['Family-based',0],['Employment-based',4],['Humanitarian',8],['Other',12],['Total',16]].map(([l,c])=>[l,[0,1,2,3].map(i=>at(q,c+i))]);
+  const hist=last.slice().reverse().map(k=>[k,[16,17,18,19].map(i=>at(k,i))]);
+  const fy=[...new Set(qs.map(k=>k.slice(0,6)))].reverse().map(y=>{const h=qs.filter(k=>k.startsWith(y));return[y+(h.length<4?` <small>(${h.length} of 4 qtrs)</small>`:''),[...[16,17,18].map(i=>sum(h.map(k=>at(k,i)))),at(h.at(-1),19)]]});
   const opts=Object.keys(O.quarters[q]).sort((x,y)=>x==='TOT'?-1:y==='TOT'?1:O.names[x].localeCompare(O.names[y])).map(k=>`<option value="${k}" ${k===code?'selected':''}>${esc(O.names[k])}${k==='TOT'?'':' ('+k+')'}</option>`).join('');
-  const table=(head,body)=>`<div style="overflow-x:auto">${grid('minmax(110px,1.4fr) repeat(4,minmax(80px,1fr))',[head,...ys4].map(x=>`<b>${x}</b>`).join('')+body)}</div>`,ys4=['Received','Approved','Denied','Pending'];
-  const line=(label,v)=>`<b>${label}</b>`+v.map(n=>`<span>${f(n)}</span>`).join('');
-  const cats=[['Total',16],['Family',0],['Employment',4],['Humanitarian',8],['Other',12]].map(([l,c])=>line(l,[0,1,2,3].map(i=>at(q,c+i)))).join('');
-  const hist=qs.slice(-12).reverse().map(k=>line(k,[16,17,18,19].map(i=>at(k,i)))).join('');
-  const fy=[...new Set(qs.map(k=>k.slice(0,6)))].reverse().map(y=>{const h=qs.filter(k=>k.startsWith(y));return line(y+(h.length<4?` (${h.length} qtrs)`:''),[...[16,17,18].map(i=>sum(h.map(k=>at(k,i)))),at(h.at(-1),19)])}).join('');
-  return `<div class="panel qc"><div class="pb"><label>Office <select data-o="office">${opts}</select></label></div></div>`
-   +card(`${esc(O.names[code])}: snapshot, ${q}`,`<div class="qn">${f(at(q,19))} pending</div><p class="meta">All I-485 categories at quarter end.${rank?` Ranked ${rank} of ${ranked.length} by pending cases (1 has the most).`:''}</p><div class="qg">${[['📥 Received',16],['✓ Approved',17],['✕ Denied',18],['⏳ Pending',19]].map(([l,i])=>`<div class="qt"><small>${l}</small><div class="qn">${f(at(q,i))}</div>${yoy(i)}</div>`).join('')}</div>
-     <div class="qg"><div class="qt"><small>Months to clear at the past year’s pace</small><div class="qn">${m(mine.months)}</div><p class="meta">All offices: ${m(us.months)}</p></div><div class="qt"><small>Approved share of decisions, 12 months</small><div class="qn">${pc(mine.share)}</div><p class="meta">All offices: ${pc(us.share)}</p></div></div><p class="fine">Months to clear is our estimate: pending divided by the average monthly decisions. It is not a USCIS processing time or your wait.</p>`)
-   +card(`By category, ${q}`,table('Category',cats))+card('Last 12 loaded quarters',table('Quarter',hist))+card('By fiscal year',table('Fiscal year',fy)+'<p class="fine">Pending is the count at the last loaded quarter of each year. n/a means withheld or unavailable. Source: USCIS I-485 quarterly reports.</p>')}
+  return `<div class="panel qc"><div class="pb"><label>Office <select data-o="office">${opts}</select></label>
+    <h2 style="margin:14px 0 6px;font-size:26px">${name}: received, approved and pending</h2><p class="meta">Form I-485 · ${q} · official USCIS data${code==='TOT'?'':' · office code '+code}</p>
+    <div class="ot-a"><small>SHORT ANSWER</small><p><b>${f(at(q,19))}</b> I-485s were pending at the end of ${q}. In that quarter, <b>${f(at(q,17))}</b> were approved and <b>${f(at(q,18))}</b> denied.${rank?` By pending cases, this office ranks <b>${rank} of ${ranked.length}</b> (1 has the most).`:''}</p></div></div></div>
+   <div class="ot-g">${tiles}</div><div class="ot-g">${versus('Approved share of decisions, 12 months',me.share,us.share,pc,100,'Not your chance of approval.')}${versus('Months to clear at the past year’s pace',me.months,us.months,mo,Math.max(me.months||0,us.months||0,1),'Our estimate, not a USCIS processing time.')}</div>`
+   +card('Approved and denied by quarter',`<div class="qk">${qcBadge('ok','●','Approved')}${qcBadge('up','●','Denied')}</div>${chart}`)+card(`By category, ${q}`,table('Category',cats))+card('Quarter by quarter',table('Quarter',hist))+card('By fiscal year (October to September)',table('Fiscal year',fy)+'<p class="fine">Pending is the count at the end of the last loaded quarter; do not add it up. n/a means withheld by USCIS or not available. Source: USCIS I-485 quarterly reports.</p>')}
 function office(){if(!O)return card('Office Insights','Office data has not loaded.');const v=S.oview||'snap';
   return `<p>${[['snap','Snapshot'],['years','Compare years']].map(([k,l])=>`<button class="btn sm ${k===v?'pri':''}" data-v="${k}">${l}</button>`).join(' ')}</p>`+(v==='years'?compareYears():snapshot())}
 function radar(me){const q=Object.keys(Q?.waiting||{}).sort().pop();
