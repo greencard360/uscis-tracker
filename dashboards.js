@@ -47,6 +47,10 @@ function draw(){const me=vbGet(PDC);dash.hidden=!view;$('#main').style.display=$
   dash.innerHTML=`<p class="meta">${me.cat.replace('EB','EB-')}, ${CSHORT[me.cty]}, priority date ${fmtI(me.pd)}. Change these in the Priority date tracker.</p>`+{sig:signals,rad:radar,map:qmap}[view](me)}
 dash.onclick=e=>{const c=e.target.dataset.c;if(c){chart=c;draw()}};
 nav.parentElement.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){view=d.dataset.d;draw()}else if(e.target.closest('button')){view=null;draw()}},true);
+// Details edited on a case also drive the tracker analytics and dashboards.
+const sync=e=>{if(!e.composedPath().some(n=>n.id==='insp'||n.id==='main'))return;
+  setTimeout(()=>{const c=S.cases[S.sel];if(c&&!c.sample&&S.vb?.[S.sel]){S.vb.__pd=Object.assign({},S.vb[S.sel]);save()}qcDraw();draw()})};
+document.addEventListener('change',sync,true);
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 Promise.all([get('data/visa-history.json'),get('data/quarterly.json')]).then(([h,q])=>{H=h;Q=q;draw()});
 })();
