@@ -2,7 +2,7 @@
  "schema": 1,
  "current": {
   "month": "January 2027",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "published": "December 17, 2026",
   "fad": {
    "EB1": {
@@ -51,7 +51,7 @@
    }
   },
   "uscisChart": "Dates for Filing",
-  "uscisNote": "USCIS's choice of chart for January 2027 was not confirmed yet. Showing Dates for Filing, last month's choice.",
+  "uscisNote": "USCIS directed employment-based adjustment filers to the Dates for Filing chart for January 2027.",
   "warn": true
  },
  "moves": {
